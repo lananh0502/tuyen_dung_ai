@@ -203,9 +203,22 @@ File sao lưu `*_backup.sql` và thư mục `uploads/` chứa dữ liệu cá nh
 
 Host `127.0.0.1`, cổng `3307`, database `tuyen_dung_ai`, user `dacn`, mật khẩu như `DACN_MYSQL_PASSWORD`.
 
+## Kiểm thử
+
+```powershell
+mvn test
+```
+
+Unit test (JUnit 5, Mockito, AssertJ) chạy không cần database hay Gemini:
+
+| Lớp test | Nội dung |
+|---|---|
+| `HoSoUngTuyenServiceTest` | Toàn bộ các cặp trạng thái hồ sơ: 8 bước chuyển hợp lệ được chấp nhận và ghi lịch sử, mọi bước chuyển còn lại bị từ chối mà không thay đổi dữ liệu; không đề nghị tuyển khi còn lịch phỏng vấn; từ chối hồ sơ thì hủy lịch; phân quyền nhân viên phụ trách/quản trị/ứng viên; rút hồ sơ |
+| `XuLyDanhGiaAiServiceTest` | Kiểm tra kết quả Gemini trước khi lưu: điểm ngoài 0–100, điểm dạng chuỗi, thiếu trường, phản hồi không phải JSON, JSON bọc trong Markdown, lỗi gọi API; xử lý lại yêu cầu thất bại; chặn xử lý trùng; phân quyền |
+
 ## Hạn chế và hướng phát triển
 
-- Chưa có kiểm thử tự động.
+- Mới có unit test cho tầng service; chưa có test tích hợp với database và test giao diện.
 - Đánh giá AI chạy đồng bộ trong request, chưa có hàng đợi xử lý nền.
 - Tệp tải lên lưu trên đĩa cục bộ, chưa dùng dịch vụ lưu trữ riêng.
 - Chưa gửi email thông báo lịch phỏng vấn và kết quả.
