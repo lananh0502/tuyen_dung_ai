@@ -11,7 +11,7 @@ import {
 import { layChiTietTin } from "../../services/tinTuyenDungService";
 import { api } from "../../services/apiClient";
 import { useAuth } from "../../contexts/useAuth";
-import { salary, workTypes, dateTime } from "../../utils/format";
+import { salary, workTypes, dateTime, kyHieuPhongBan } from "../../utils/format";
 import { Loading, ErrorBox } from "../../components/common/Feedback";
 export default function ChiTietTin() {
   const { id } = useParams(),
@@ -119,7 +119,7 @@ export default function ChiTietTin() {
         <div>
           <section className="panel detail-head">
             <div className="department-logo">
-              {(job.tenPhongBan || "TD").slice(0, 2).toUpperCase()}
+              {kyHieuPhongBan(job.tenPhongBan)}
             </div>
             <div>
               <h1>{job.tieuDe}</h1>

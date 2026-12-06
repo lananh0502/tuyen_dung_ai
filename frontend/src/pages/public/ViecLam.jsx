@@ -9,7 +9,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { timKiemTin } from "../../services/tinTuyenDungService";
-import { salary, workTypes, dateTime } from "../../utils/format";
+import { salary, workTypes, dateTime, kyHieuPhongBan } from "../../utils/format";
 import { Loading, ErrorBox, Empty } from "../../components/common/Feedback";
 import TrangChu from "./TrangChu";
 
@@ -124,7 +124,7 @@ export default function ViecLam({ home = false }) {
             {result.noiDung.map((job, index) => (
               <article className="job-card" key={job.idTinTuyenDung}>
                 <div className={`department-logo tone-${index % 3}`}>
-                  {(job.tenPhongBan || "TD").slice(0, 2).toUpperCase()}
+                  {kyHieuPhongBan(job.tenPhongBan)}
                 </div>
                 <div className="job-main">
                   <Link

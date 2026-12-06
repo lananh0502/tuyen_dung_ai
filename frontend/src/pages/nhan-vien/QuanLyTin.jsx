@@ -297,6 +297,7 @@ export default function QuanLyTin() {
                   <option value="TOAN_THOI_GIAN">Toàn thời gian</option>
                   <option value="BAN_THOI_GIAN">Bán thời gian</option>
                   <option value="THUC_TAP">Thực tập</option>
+                  <option value="HOP_DONG">Hợp đồng</option>
                 </select>
               </label>
 

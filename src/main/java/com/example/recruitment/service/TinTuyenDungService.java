@@ -61,6 +61,7 @@ public class TinTuyenDungService {
                                 .orElseThrow(() -> new ResponseStatusException(
                                                 org.springframework.http.HttpStatus.NOT_FOUND,
                                                 "Khong tim thay phong ban"));
+                kiemTraPhongBanHoatDong(phongBan);
                 if (request.getLuongToiThieu() != null
                                 && request.getLuongToiDa() != null
                                 && request.getLuongToiThieu()
@@ -140,6 +141,8 @@ public class TinTuyenDungService {
                         if (tin.getTrangThai() == TinTuyenDung.TrangThai.DANG_MO) {
                                 throw new RuntimeException("Tin da dang mo");
                         }
+
+                        kiemTraPhongBanHoatDong(tin.getPhongBan());
 
                         if (tin.getHanNopHoSo() == null
                                         || !tin.getHanNopHoSo().isAfter(hienTai)) {
@@ -282,10 +285,19 @@ public class TinTuyenDungService {
                                 .toList();
         }
 
+        private static void kiemTraPhongBanHoatDong(PhongBan phongBan) {
+                if (phongBan.getTrangThai() != PhongBan.TrangThai.HOAT_DONG) {
+                        throw new ResponseStatusException(
+                                        HttpStatus.BAD_REQUEST,
+                                        "Phong ban da ngung hoat dong, khong the dang tin");
+                }
+        }
+
+        // Chi phong ban dang hoat dong moi duoc chon khi dang tin
         @Transactional(readOnly = true)
         public List<Map<String, Object>> layPhongBanDangTin() {
                 return phongBanRepository
-                                .findAll(org.springframework.data.domain.Sort.by("tenPhongBan"))
+                                .findByTrangThaiOrderByTenPhongBanAsc(PhongBan.TrangThai.HOAT_DONG)
                                 .stream()
                                 .map(phongBan -> {
                                         Map<String, Object> data = new LinkedHashMap<>();

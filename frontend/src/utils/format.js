@@ -23,6 +23,21 @@ export function salary(job) {
     new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 }).format(
       Number(value),
     );
-  if (a != null && b != null) return `${format(a)} – ${format(b)} ${unit}`;
+  if (a != null && b != null)
+    return Number(a) === Number(b)
+      ? `${format(a)} ${unit}`
+      : `${format(a)} – ${format(b)} ${unit}`;
   return `${a != null ? "Từ" : "Đến"} ${format(a ?? b)} ${unit}`;
+}
+
+// Ky hieu 2 chu cai cho phong ban: bo chu "Phong" o dau, lay chu cai dau cua 2 tu dau tien.
+// "Phong Phat trien phan mem" -> "PT", "Phong Marketing" -> "MA".
+export function kyHieuPhongBan(tenPhongBan) {
+  const tu = (tenPhongBan || "")
+    .replace(/^\s*phòng\s+/i, "")
+    .split(/\s+/)
+    .filter((t) => /\p{L}/u.test(t));
+  if (tu.length === 0) return "TD";
+  const kyHieu = tu.length === 1 ? tu[0].slice(0, 2) : tu[0][0] + tu[1][0];
+  return kyHieu.toUpperCase();
 }
