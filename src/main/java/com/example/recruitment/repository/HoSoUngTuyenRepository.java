@@ -12,6 +12,8 @@ public interface HoSoUngTuyenRepository
                         Long idTinTuyenDung,
                         Long idUngVien);
 
+        boolean existsByTinTuyenDungIdTinTuyenDung(Long idTinTuyenDung);
+
         List<HoSoUngTuyen> findAllByOrderByNgayNopDesc();
 
         List<HoSoUngTuyen> findByUngVienIdUngVienOrderByNgayNopDesc(

@@ -43,3 +43,9 @@
 .hr-tin-page .ut-table td {
   font-size: 13px;
 }
+/* Nut Sua, Xoa, Mo/Dong tren cung mot hang */
+.hr-tin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

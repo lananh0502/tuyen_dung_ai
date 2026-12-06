@@ -37,6 +37,36 @@ public class TinTuyenDungController {
                                 .body(response);
         }
 
+        @PutMapping("/{id}")
+        @PreAuthorize("hasAnyRole('NHAN_VIEN_TUYEN_DUNG', 'QUAN_TRI')")
+        public ResponseEntity<TinTuyenDungResponse> capNhatTin(
+                        @PathVariable("id") Long id,
+                        @Valid @RequestBody DangTinRequest request,
+                        Authentication authentication) {
+
+                return ResponseEntity.ok(tinService.capNhatTin(
+                                id,
+                                request,
+                                authentication.getName(),
+                                laQuanTri(authentication)));
+        }
+
+        @DeleteMapping("/{id}")
+        @PreAuthorize("hasAnyRole('NHAN_VIEN_TUYEN_DUNG', 'QUAN_TRI')")
+        public ResponseEntity<Void> xoaTin(
+                        @PathVariable("id") Long id,
+                        Authentication authentication) {
+
+                tinService.xoaTin(id, authentication.getName(), laQuanTri(authentication));
+                return ResponseEntity.noContent().build();
+        }
+
+        private static boolean laQuanTri(Authentication authentication) {
+                return authentication.getAuthorities()
+                                .stream()
+                                .anyMatch(quyen -> quyen.getAuthority().equals("ROLE_QUAN_TRI"));
+        }
+
         @GetMapping("/dang-mo")
         public ResponseEntity<?> layDanhSachDangMo() {
                 return ResponseEntity.ok(

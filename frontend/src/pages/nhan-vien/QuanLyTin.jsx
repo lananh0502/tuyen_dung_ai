@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Search, Plus, RefreshCw, X } from "lucide-react";
+import { Search, Plus, RefreshCw, X, Pencil, Trash2 } from "lucide-react";
 import { api } from "../../services/apiClient";
 import "../ung-vien/UngTuyen.css";
 import "./QuanLyTin.css";
@@ -24,6 +24,29 @@ const MAU_FORM = {
   soLuongTuyen: "1",
   hanNopHoSo: "",
 };
+
+// Chuyen gia tri tu API (vd "2026-12-31T23:59:00") sang dang input datetime-local
+function choInputNgay(value) {
+  return typeof value === "string" ? value.slice(0, 16) : "";
+}
+
+// Dien form tu tin dang co de sua
+function formTuTin(tin) {
+  return {
+    idPhongBan: String(tin.idPhongBan ?? ""),
+    tieuDe: tin.tieuDe ?? "",
+    moTa: tin.moTa ?? "",
+    yeuCau: tin.yeuCau ?? "",
+    quyenLoi: tin.quyenLoi ?? "",
+    diaDiem: tin.diaDiem ?? "",
+    hinhThucLamViec: tin.hinhThucLamViec || "TOAN_THOI_GIAN",
+    luongToiThieu: tin.luongToiThieu == null ? "" : String(tin.luongToiThieu),
+    luongToiDa: tin.luongToiDa == null ? "" : String(tin.luongToiDa),
+    donViTienTe: tin.donViTienTe || "VND",
+    soLuongTuyen: String(tin.soLuongTuyen ?? 1),
+    hanNopHoSo: choInputNgay(tin.hanNopHoSo),
+  };
+}
 
 function hienNgay(value) {
   if (!value) return "—";
@@ -55,6 +78,8 @@ export default function QuanLyTin() {
   const [loiForm, setLoiForm] = useState("");
   const [dangLuu, setDangLuu] = useState(false);
   const [idDangXuLy, setIdDangXuLy] = useState(null);
+  // null: tao tin moi; co gia tri: dang sua tin nay
+  const [tinDangSua, setTinDangSua] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -98,7 +123,51 @@ export default function QuanLyTin() {
     setForm((old) => ({ ...old, [name]: value }));
   }
 
-  async function taoTin(event) {
+  function moFormTao() {
+    setTinDangSua(null);
+    setForm({ ...MAU_FORM });
+    setLoiForm("");
+    setMoForm(true);
+  }
+
+  function moFormSua(tin) {
+    setTinDangSua(tin);
+    setForm(formTuTin(tin));
+    setLoiForm("");
+    setThongBao("");
+    setMoForm(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function dongForm() {
+    setMoForm(false);
+    setTinDangSua(null);
+    setForm({ ...MAU_FORM });
+  }
+
+  async function xoaTin(tin) {
+    const dongY = window.confirm(
+      `Xóa hẳn tin nháp "${tin.tieuDe}"? Thao tác này không hoàn tác được.`
+    );
+    if (!dongY) return;
+
+    setIdDangXuLy(tin.idTinTuyenDung);
+    setLoi("");
+    setThongBao("");
+
+    try {
+      await api(`/tin-tuyen-dung/${tin.idTinTuyenDung}`, { method: "DELETE" });
+      setThongBao(`Đã xóa tin nháp "${tin.tieuDe}".`);
+      if (tinDangSua?.idTinTuyenDung === tin.idTinTuyenDung) dongForm();
+      setLanTai((value) => value + 1);
+    } catch (error) {
+      setLoi(error.message || "Không xóa được tin.");
+    } finally {
+      setIdDangXuLy(null);
+    }
+  }
+
+  async function luuTin(event) {
     event.preventDefault();
     if (dangLuu) return;
 
@@ -140,21 +209,32 @@ export default function QuanLyTin() {
             : form.hanNopHoSo,
       };
 
-      const ketQua = await api("/tin-tuyen-dung", {
-        method: "POST",
-        body,
-      });
+      if (tinDangSua) {
+        await api(`/tin-tuyen-dung/${tinDangSua.idTinTuyenDung}`, {
+          method: "PUT",
+          body,
+        });
+        setThongBao(
+          `Đã cập nhật tin #${tinDangSua.idTinTuyenDung}. ` +
+          "Hồ sơ đã nộp vẫn giữ nội dung tin tại thời điểm nộp."
+        );
+      } else {
+        const ketQua = await api("/tin-tuyen-dung", {
+          method: "POST",
+          body,
+        });
+        setThongBao(
+          `Đã tạo tin #${ketQua.idTinTuyenDung}. ` +
+          "Bấm “Mở tin” để công khai tuyển dụng."
+        );
+      }
 
-      setThongBao(
-        `Đã tạo tin #${ketQua.idTinTuyenDung}. ` +
-        "Bấm “Mở tin” để công khai tuyển dụng."
-      );
-
-      setForm({ ...MAU_FORM });
-      setMoForm(false);
+      dongForm();
       setLanTai((value) => value + 1);
     } catch (error) {
-      setLoiForm(error.message || "Không tạo được tin.");
+      setLoiForm(
+        error.message || (tinDangSua ? "Không cập nhật được tin." : "Không tạo được tin.")
+      );
     } finally {
       setDangLuu(false);
     }
@@ -216,10 +296,7 @@ export default function QuanLyTin() {
           className="ut-button ut-primary"
           type="button"
           disabled={dangTai || dangLuu || idDangXuLy !== null}
-          onClick={() => {
-            setLoiForm("");
-            setMoForm((value) => !value);
-          }}
+          onClick={() => (moForm ? dongForm() : moFormTao())}
         >
           {moForm ? <X size={17} /> : <Plus size={17} />}
           {moForm ? "Đóng form" : "Tạo tin tuyển dụng"}
@@ -237,8 +314,12 @@ export default function QuanLyTin() {
       )}
 
       {moForm && (
-        <form className="ut-panel ut-apply hr-tin-form" onSubmit={taoTin}>
-          <h2>Tạo tin tuyển dụng</h2>
+        <form className="ut-panel ut-apply hr-tin-form" onSubmit={luuTin}>
+          <h2>
+            {tinDangSua
+              ? `Sửa tin #${tinDangSua.idTinTuyenDung}`
+              : "Tạo tin tuyển dụng"}
+          </h2>
 
           {loiForm && (
             <div className="ut-alert ut-error" role="alert">{loiForm}</div>
@@ -260,6 +341,15 @@ export default function QuanLyTin() {
                       {item.tenPhongBan}
                     </option>
                   ))}
+                  {/* Tin dang sua thuoc phong da ngung hoat dong: van giu duoc phong cu */}
+                  {tinDangSua &&
+                    !phongBan.some(
+                      (item) => item.idPhongBan === tinDangSua.idPhongBan
+                    ) && (
+                      <option value={tinDangSua.idPhongBan}>
+                        {tinDangSua.tenPhongBan} (ngừng hoạt động)
+                      </option>
+                    )}
                 </select>
               </label>
 
@@ -397,16 +487,20 @@ export default function QuanLyTin() {
               className="ut-button"
               type="button"
               disabled={dangLuu}
-              onClick={() => setMoForm(false)}
+              onClick={dongForm}
             >
               Hủy
             </button>
             <button
               className="ut-button ut-primary"
               type="submit"
-              disabled={dangLuu || phongBan.length === 0}
+              disabled={dangLuu || (phongBan.length === 0 && !tinDangSua)}
             >
-              {dangLuu ? "Đang lưu..." : "Lưu tin tuyển dụng"}
+              {dangLuu
+                ? "Đang lưu..."
+                : tinDangSua
+                  ? "Lưu thay đổi"
+                  : "Lưu tin tuyển dụng"}
             </button>
           </footer>
         </form>
@@ -488,6 +582,31 @@ export default function QuanLyTin() {
                       </span>
                     </td>
                     <td>
+                      <div className="hr-tin-actions">
+                      {tin.trangThai !== "DA_DONG" && (
+                        <button
+                          className="ut-button ut-small"
+                          type="button"
+                          title="Sửa nội dung tin"
+                          disabled={dangTai || dangLuu || idDangXuLy !== null}
+                          onClick={() => moFormSua(tin)}
+                        >
+                          <Pencil size={14} />
+                          Sửa
+                        </button>
+                      )}
+                      {tin.trangThai === "BAN_NHAP" && (
+                        <button
+                          className="ut-button ut-small ut-red"
+                          type="button"
+                          title="Chỉ xóa được tin nháp chưa có hồ sơ"
+                          disabled={dangTai || dangLuu || idDangXuLy !== null}
+                          onClick={() => xoaTin(tin)}
+                        >
+                          <Trash2 size={14} />
+                          Xóa
+                        </button>
+                      )}
                       <button
                         className={`ut-button ut-small ${
                           tin.trangThai === "DANG_MO"
@@ -506,6 +625,7 @@ export default function QuanLyTin() {
                             ? "Đóng tin"
                             : "Mở tin"}
                       </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

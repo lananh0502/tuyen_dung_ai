@@ -5,6 +5,7 @@ import com.example.recruitment.dto.TinTuyenDungResponse;
 import com.example.recruitment.model.NguoiDung;
 import com.example.recruitment.model.PhongBan;
 import com.example.recruitment.model.TinTuyenDung;
+import com.example.recruitment.repository.HoSoUngTuyenRepository;
 import com.example.recruitment.repository.NguoiDungRepository;
 import com.example.recruitment.repository.PhongBanRepository;
 import com.example.recruitment.repository.TinTuyenDungRepository;
@@ -34,14 +35,17 @@ public class TinTuyenDungService {
         private final TinTuyenDungRepository tinRepository;
         private final PhongBanRepository phongBanRepository;
         private final NguoiDungRepository nguoiDungRepository;
+        private final HoSoUngTuyenRepository hoSoUngTuyenRepository;
 
         public TinTuyenDungService(
                         TinTuyenDungRepository tinRepository,
                         PhongBanRepository phongBanRepository,
-                        NguoiDungRepository nguoiDungRepository) {
+                        NguoiDungRepository nguoiDungRepository,
+                        HoSoUngTuyenRepository hoSoUngTuyenRepository) {
                 this.tinRepository = tinRepository;
                 this.phongBanRepository = phongBanRepository;
                 this.nguoiDungRepository = nguoiDungRepository;
+                this.hoSoUngTuyenRepository = hoSoUngTuyenRepository;
         }
 
         @Transactional
@@ -56,24 +60,110 @@ public class TinTuyenDungService {
                                                 org.springframework.http.HttpStatus.NOT_FOUND,
                                                 "Khong tim thay nhan vien"));
 
-                PhongBan phongBan = phongBanRepository
-                                .findById(request.getIdPhongBan())
-                                .orElseThrow(() -> new ResponseStatusException(
-                                                org.springframework.http.HttpStatus.NOT_FOUND,
-                                                "Khong tim thay phong ban"));
+                PhongBan phongBan = timPhongBan(request.getIdPhongBan());
                 kiemTraPhongBanHoatDong(phongBan);
+
+                TinTuyenDung tin = new TinTuyenDung();
+                tin.setNhanVienTuyenDung(nhanVien);
+                ganNoiDung(tin, request, phongBan);
+
+                return chuyenResponse(tinRepository.save(tin));
+        }
+
+        /**
+         * Sua noi dung tin (ban nhap hoac dang mo). Ho so da nop khong bi anh huong vi moi ho so
+         * da luu ban chup tin tai thoi diem nop (ban_chup_tin_tuyen_dung).
+         */
+        @Transactional
+        public TinTuyenDungResponse capNhatTin(
+                        Long idTin,
+                        DangTinRequest request,
+                        String idNguoiDung,
+                        boolean laQuanTri) {
+
+                TinTuyenDung tin = timTinDuocQuanLy(idTin, idNguoiDung, laQuanTri);
+
+                if (tin.getTrangThai() == TinTuyenDung.TrangThai.DA_DONG) {
+                        throw new ResponseStatusException(
+                                        HttpStatus.BAD_REQUEST,
+                                        "Tin da dong, khong the sua");
+                }
+
+                PhongBan phongBan = timPhongBan(request.getIdPhongBan());
+
+                // Giu nguyen phong ban cu thi van sua duoc; chuyen sang phong khac thi phong do phai hoat dong
+                if (!phongBan.getIdPhongBan().equals(tin.getPhongBan().getIdPhongBan())) {
+                        kiemTraPhongBanHoatDong(phongBan);
+                }
+
+                ganNoiDung(tin, request, phongBan);
+
+                return chuyenResponse(tinRepository.save(tin));
+        }
+
+        /**
+         * Chi xoa han duoc ban nhap chua co ho so. Tin da dang dung "Dong tin" (xoa mem) de giu lich su
+         * tuyen dung.
+         */
+        @Transactional
+        public void xoaTin(
+                        Long idTin,
+                        String idNguoiDung,
+                        boolean laQuanTri) {
+
+                TinTuyenDung tin = timTinDuocQuanLy(idTin, idNguoiDung, laQuanTri);
+
+                if (tin.getTrangThai() != TinTuyenDung.TrangThai.BAN_NHAP) {
+                        throw new ResponseStatusException(
+                                        HttpStatus.BAD_REQUEST,
+                                        "Chi xoa duoc tin ban nhap; tin da dang hay dong tin");
+                }
+
+                if (hoSoUngTuyenRepository.existsByTinTuyenDungIdTinTuyenDung(idTin)) {
+                        throw new ResponseStatusException(
+                                        HttpStatus.CONFLICT,
+                                        "Tin da co ho so ung tuyen, khong the xoa");
+                }
+
+                tinRepository.delete(tin);
+        }
+
+        private TinTuyenDung timTinDuocQuanLy(Long idTin, String idNguoiDung, boolean laQuanTri) {
+                // Khoa dong (SELECT ... FOR UPDATE) de sua/xoa khong chay xen voi dong/mo tin
+                TinTuyenDung tin = tinRepository.timDeCapNhat(idTin)
+                                .orElseThrow(() -> new ResponseStatusException(
+                                                HttpStatus.NOT_FOUND,
+                                                "Khong tim thay tin tuyen dung"));
+
+                Long idHienTai = Long.valueOf(idNguoiDung);
+
+                if (!laQuanTri && !idHienTai.equals(tin.getNhanVienTuyenDung().getIdNguoiDung())) {
+                        throw new AccessDeniedException("Ban khong co quyen thay doi tin nay");
+                }
+
+                return tin;
+        }
+
+        private PhongBan timPhongBan(Long idPhongBan) {
+                return phongBanRepository
+                                .findById(idPhongBan)
+                                .orElseThrow(() -> new ResponseStatusException(
+                                                HttpStatus.NOT_FOUND,
+                                                "Khong tim thay phong ban"));
+        }
+
+        /** Kiem tra va gan noi dung tin, dung chung cho tao moi va sua. */
+        private static void ganNoiDung(TinTuyenDung tin, DangTinRequest request, PhongBan phongBan) {
                 if (request.getLuongToiThieu() != null
                                 && request.getLuongToiDa() != null
                                 && request.getLuongToiThieu()
                                                 .compareTo(request.getLuongToiDa()) > 0) {
 
                         throw new ResponseStatusException(
-                                        org.springframework.http.HttpStatus.BAD_REQUEST,
+                                        HttpStatus.BAD_REQUEST,
                                         "Luong toi thieu khong duoc lon hon luong toi da");
                 }
-                TinTuyenDung tin = new TinTuyenDung();
                 tin.setPhongBan(phongBan);
-                tin.setNhanVienTuyenDung(nhanVien);
                 tin.setTieuDe(request.getTieuDe().trim());
                 tin.setMoTa(request.getMoTa());
                 tin.setYeuCau(request.getYeuCau());
@@ -82,20 +172,19 @@ public class TinTuyenDungService {
                 tin.setHinhThucLamViec(request.getHinhThucLamViec());
                 tin.setLuongToiThieu(request.getLuongToiThieu());
                 tin.setLuongToiDa(request.getLuongToiDa());
-                tin.setDonViTienTe(request.getDonViTienTe().toUpperCase(java.util.Locale.ROOT));
+                tin.setDonViTienTe(request.getDonViTienTe().toUpperCase(Locale.ROOT));
                 tin.setHanNopHoSo(request.getHanNopHoSo());
                 tin.setSoLuongTuyen(request.getSoLuongTuyen());
+        }
 
-                TinTuyenDung daLuu = tinRepository.save(tin);
-
+        private static TinTuyenDungResponse chuyenResponse(TinTuyenDung tin) {
                 return new TinTuyenDungResponse(
-                                daLuu.getIdTinTuyenDung(),
-                                daLuu.getTieuDe(),
-                                daLuu.getDiaDiem(),
-                                daLuu.getTrangThai(),
-                                daLuu.getPhongBan().getIdPhongBan(),
-                                daLuu.getNhanVienTuyenDung().getIdNguoiDung());
-
+                                tin.getIdTinTuyenDung(),
+                                tin.getTieuDe(),
+                                tin.getDiaDiem(),
+                                tin.getTrangThai(),
+                                tin.getPhongBan().getIdPhongBan(),
+                                tin.getNhanVienTuyenDung().getIdNguoiDung());
         }
 
         @Transactional(readOnly = true)
@@ -122,7 +211,7 @@ public class TinTuyenDungService {
                         boolean laQuanTri,
                         boolean moTin) {
 
-                TinTuyenDung tin = tinRepository.findById(idTin)
+                TinTuyenDung tin = tinRepository.timDeCapNhat(idTin)
                                 .orElseThrow(() -> new RuntimeException(
                                                 "Khong tim thay tin tuyen dung"));
 
