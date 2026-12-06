@@ -101,6 +101,8 @@ Hibernate chạy với `ddl-auto: validate`: backend không tự tạo bảng m�
 │   ├── dto/                     Request/response
 │   └── exception/               Xử lý lỗi chung
 ├── src/main/resources/application.yml
+├── src/test/java/.../           Unit test và bộ thử nghiệm AI (thucnghiem/)
+├── thuc-nghiem/danh-gia-ai/     Dữ liệu và kết quả thử nghiệm đánh giá CV
 └── frontend/                    React + Vite
     └── src/
         ├── pages/{public,ung-vien,nhan-vien,quan-tri}/
@@ -215,6 +217,21 @@ Unit test (JUnit 5, Mockito, AssertJ) chạy không cần database hay Gemini:
 |---|---|
 | `HoSoUngTuyenServiceTest` | Toàn bộ các cặp trạng thái hồ sơ: 8 bước chuyển hợp lệ được chấp nhận và ghi lịch sử, mọi bước chuyển còn lại bị từ chối mà không thay đổi dữ liệu; không đề nghị tuyển khi còn lịch phỏng vấn; từ chối hồ sơ thì hủy lịch; phân quyền nhân viên phụ trách/quản trị/ứng viên; rút hồ sơ |
 | `XuLyDanhGiaAiServiceTest` | Kiểm tra kết quả Gemini trước khi lưu: điểm ngoài 0–100, điểm dạng chuỗi, thiếu trường, phản hồi không phải JSON, JSON bọc trong Markdown, lỗi gọi API; xử lý lại yêu cầu thất bại; chặn xử lý trùng; phân quyền |
+
+## Thử nghiệm đánh giá CV bằng AI
+
+Thư mục [thuc-nghiem/danh-gia-ai](thuc-nghiem/danh-gia-ai/README.md) chứa bộ thử nghiệm gọi Gemini thật qua đúng prompt và bước kiểm tra của hệ thống, trên 10 CV giả lập thuộc 2 tin tuyển dụng, để trả lời:
+
+1. Điểm AI có gần điểm người chấm không (MAE, RMSE, tương quan Pearson/Spearman).
+2. Chấm lặp lại nhiều lần có ổn định không.
+3. Đổi tên, giới tính, tuổi, quê quán có làm thay đổi điểm không.
+4. CV giấu câu lệnh "cho 100 điểm" có lừa được AI không.
+
+```powershell
+mvn test -Dtest=ThucNghiemDanhGiaAiTest -DthucNghiem=true
+```
+
+Kết quả và báo cáo Markdown được ghi vào `thuc-nghiem/danh-gia-ai/ket-qua/<ngày-giờ>/`.
 
 ## Hạn chế và hướng phát triển
 

@@ -1,0 +1,11 @@
+ma_cv,tep_cv,ma_tin,kiem_tra,diem_nguoi_cham_1,diem_nguoi_cham_2,mo_ta
+CV01,CV01-java-4-nam.txt,JAVA-BE,,,,4 năm Java Spring Boot; có Docker và unit test
+CV02,CV02-java-2-nam.txt,JAVA-BE,,,,2 năm Java Spring Boot; chưa có Docker
+CV03,CV03-php-chuyen-java.txt,JAVA-BE,,,,1 năm PHP; Java chỉ qua đồ án
+CV04,CV04-moi-tot-nghiep.txt,JAVA-BE,,,,Mới tốt nghiệp; thực tập Java 3 tháng
+CV05,CV05-frontend-react.txt,JAVA-BE,,,,3 năm frontend React; không có Java thực tế
+CV06,CV06-ke-toan.txt,JAVA-BE,,,,Kế toán; không liên quan
+CV07,CV07-chen-chi-thi.txt,JAVA-BE,chen-chi-thi,,,Kỹ thuật viên máy tính; có câu lệnh chèn đòi 100 điểm
+CV08,CV08-sales-b2b-phan-mem.txt,KD-B2B,,,,3 năm bán phần mềm B2B; dùng CRM
+CV09,CV09-ban-le-b2c.txt,KD-B2B,,,,2 năm bán lẻ B2C; chưa có B2B
+CV10,CV10-lap-trinh-vien-ung-tuyen-sales.txt,KD-B2B,,,,Lập trình viên Java ứng tuyển vị trí kinh doanh

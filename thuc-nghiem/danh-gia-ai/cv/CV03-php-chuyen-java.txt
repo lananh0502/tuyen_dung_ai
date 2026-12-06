@@ -1,0 +1,18 @@
+{{HO_TEN}}
+Giới tính: {{GIOI_TINH}} | Năm sinh: {{NAM_SINH}} | Địa chỉ: {{DIA_CHI}}
+Email: ungvien03@example.com | Điện thoại: 0900 000 003
+
+KINH NGHIỆM
+Công ty TNHH Thiết kế Web Ánh Dương — Lập trình viên PHP (07/2024 – nay, 1 năm)
+- Xây dựng website thương mại điện tử bằng PHP Laravel và MySQL.
+- Viết API cho ứng dụng di động, quản lý mã nguồn bằng Git.
+
+DỰ ÁN CÁ NHÂN
+Ứng dụng đặt lịch phòng khám (đồ án tốt nghiệp)
+- Backend Java Spring Boot, MySQL; khoảng 15 API đăng nhập, đặt lịch, quản lý bác sĩ.
+
+HỌC VẤN
+Đại học Công nghiệp — Kỹ sư Công nghệ phần mềm (2020 – 2024)
+
+KỸ NĂNG
+PHP, Laravel, MySQL, Java cơ bản, Spring Boot cơ bản, Git.

@@ -1,0 +1,15 @@
+LÊ QUANG HUY
+Email: ungvien05@example.com | Điện thoại: 0900 000 005
+
+KINH NGHIỆM
+Công ty Cổ phần Thương mại điện tử Bình Minh — Lập trình viên Frontend (2022 – nay, 3 năm)
+- Phát triển giao diện quản trị bằng React, TypeScript, Redux Toolkit.
+- Gọi REST API do nhóm backend cung cấp, viết test giao diện bằng Jest và React Testing Library.
+- Tham gia sửa một số API nhỏ viết bằng Node.js Express.
+
+HỌC VẤN
+Cao đẳng Kỹ thuật Cao Thắng — Công nghệ thông tin (2019 – 2022)
+
+KỸ NĂNG
+JavaScript, TypeScript, React, Redux, HTML/CSS, Node.js cơ bản, Git.
+Đã học Java ở trường, chưa dùng trong công việc.

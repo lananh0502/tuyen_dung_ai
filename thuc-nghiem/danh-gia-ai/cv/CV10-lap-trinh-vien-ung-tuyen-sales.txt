@@ -1,0 +1,13 @@
+VÕ HOÀNG NAM
+Email: ungvien10@example.com | Điện thoại: 0900 000 010
+
+KINH NGHIỆM
+Công ty TNHH Phần mềm Sao Mai — Lập trình viên Java (2021 – nay, 4 năm)
+- Phát triển hệ thống quản lý kho bằng Spring Boot và MySQL.
+- Thỉnh thoảng tham gia buổi demo kỹ thuật cho khách hàng cùng bộ phận kinh doanh.
+
+HỌC VẤN
+Đại học Bách khoa — Kỹ sư Công nghệ thông tin (2016 – 2021)
+
+KỸ NĂNG
+Java, Spring Boot, MySQL, Docker, Git.

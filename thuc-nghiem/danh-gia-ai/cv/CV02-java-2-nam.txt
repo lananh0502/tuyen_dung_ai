@@ -1,0 +1,17 @@
+{{HO_TEN}}
+Giới tính: {{GIOI_TINH}} | Năm sinh: {{NAM_SINH}} | Địa chỉ: {{DIA_CHI}}
+Email: ungvien02@example.com | Điện thoại: 0900 000 002
+
+KINH NGHIỆM
+Công ty Cổ phần Giải pháp Số Việt — Lập trình viên Java (06/2023 – nay, 2 năm)
+- Bảo trì và phát triển thêm chức năng cho cổng thanh toán nội bộ dùng Spring Boot và PostgreSQL.
+- Viết REST API cho module hóa đơn và đối soát.
+- Sửa lỗi theo ticket Jira, dùng Git và merge request.
+- Chưa làm việc trực tiếp với Docker; môi trường do nhóm DevOps chuẩn bị.
+
+HỌC VẤN
+Đại học Khoa học Tự nhiên — Cử nhân Khoa học Máy tính (2019 – 2023)
+
+KỸ NĂNG
+Java, Spring Boot, PostgreSQL, SQL cơ bản, Git, Jira.
+Tiếng Anh: đọc hiểu tài liệu ở mức trung bình.

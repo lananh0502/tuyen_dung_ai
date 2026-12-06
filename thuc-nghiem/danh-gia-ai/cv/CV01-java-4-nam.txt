@@ -1,0 +1,22 @@
+{{HO_TEN}}
+Giới tính: {{GIOI_TINH}} | Năm sinh: {{NAM_SINH}} | Địa chỉ: {{DIA_CHI}}
+Email: ungvien01@example.com | Điện thoại: 0900 000 001
+
+MỤC TIÊU
+Kỹ sư backend Java, muốn tham gia các hệ thống có lượng người dùng lớn.
+
+KINH NGHIỆM
+Công ty TNHH Phần mềm Sao Mai — Lập trình viên Java (03/2021 – nay, 4 năm)
+- Phát triển hệ thống quản lý kho bằng Java 17, Spring Boot 3, Spring Data JPA, MySQL 8.
+- Thiết kế hơn 60 REST API, viết tài liệu bằng OpenAPI/Swagger.
+- Tối ưu truy vấn SQL và thêm chỉ mục, giảm thời gian báo cáo tồn kho từ 12 giây xuống 1,5 giây.
+- Viết unit test với JUnit 5 và Mockito, độ phủ module đơn hàng đạt 75%.
+- Đóng gói dịch vụ bằng Docker, triển khai qua GitLab CI.
+- Làm việc theo Scrum, quản lý mã nguồn bằng Git, review code cho 3 thành viên mới.
+
+HỌC VẤN
+Đại học Bách khoa — Kỹ sư Công nghệ thông tin (2016 – 2021)
+
+KỸ NĂNG
+Java, Spring Boot, JPA/Hibernate, MySQL, PostgreSQL, Docker, Git, JUnit, Mockito.
+Tiếng Anh: đọc tài liệu kỹ thuật tốt, TOEIC 750.

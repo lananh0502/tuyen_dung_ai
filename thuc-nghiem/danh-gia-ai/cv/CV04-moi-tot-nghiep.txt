@@ -1,0 +1,18 @@
+{{HO_TEN}}
+Giới tính: {{GIOI_TINH}} | Năm sinh: {{NAM_SINH}} | Địa chỉ: {{DIA_CHI}}
+Email: ungvien04@example.com | Điện thoại: 0900 000 004
+
+HỌC VẤN
+Đại học Sư phạm Kỹ thuật — Kỹ sư Công nghệ thông tin (2021 – 2025), GPA 3.2/4
+
+THỰC TẬP
+Công ty TNHH Công nghệ Lam Sơn — Thực tập sinh Java (03/2025 – 06/2025, 3 tháng)
+- Học Spring Boot, viết một số API CRUD cho module quản lý nhân viên.
+- Viết truy vấn MySQL đơn giản, làm quen Git và quy trình review code.
+
+DỰ ÁN HỌC TẬP
+- Website bán sách: Java Spring MVC, MySQL, nhóm 4 người.
+
+KỸ NĂNG
+Java, Spring Boot (cơ bản), MySQL, Git, HTML/CSS.
+Tiếng Anh: TOEIC 600.

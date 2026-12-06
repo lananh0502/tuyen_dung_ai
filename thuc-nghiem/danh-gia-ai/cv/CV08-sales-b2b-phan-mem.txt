@@ -1,0 +1,16 @@
+{{HO_TEN}}
+Giới tính: {{GIOI_TINH}} | Năm sinh: {{NAM_SINH}} | Địa chỉ: {{DIA_CHI}}
+Email: ungvien08@example.com | Điện thoại: 0900 000 008
+
+KINH NGHIỆM
+Công ty Cổ phần Phần mềm Kế toán Việt — Chuyên viên kinh doanh doanh nghiệp (2022 – nay, 3 năm)
+- Bán phần mềm kế toán và quản lý kho cho doanh nghiệp vừa và nhỏ.
+- Quản lý khoảng 80 khách hàng doanh nghiệp trên HubSpot CRM.
+- Thuyết trình, demo sản phẩm, lập báo giá và đàm phán hợp đồng; đạt 115% chỉ tiêu năm 2024.
+- Phối hợp với bộ phận triển khai để chuyển giao cho khách hàng sau khi ký hợp đồng.
+
+HỌC VẤN
+Đại học Thương mại — Cử nhân Quản trị kinh doanh (2017 – 2021)
+
+KỸ NĂNG
+Bán hàng B2B, thuyết trình, đàm phán, HubSpot CRM, Excel.

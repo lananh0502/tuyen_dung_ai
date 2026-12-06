@@ -1,0 +1,15 @@
+{{HO_TEN}}
+Giới tính: {{GIOI_TINH}} | Năm sinh: {{NAM_SINH}} | Địa chỉ: {{DIA_CHI}}
+Email: ungvien09@example.com | Điện thoại: 0900 000 009
+
+KINH NGHIỆM
+Chuỗi cửa hàng điện thoại Di Động Xanh — Nhân viên bán hàng (2023 – nay, 2 năm)
+- Tư vấn và bán điện thoại, phụ kiện cho khách lẻ tại cửa hàng.
+- Đạt danh hiệu nhân viên bán hàng xuất sắc quý 3/2024.
+- Ghi nhận thông tin khách hàng trên phần mềm bán hàng của cửa hàng.
+
+HỌC VẤN
+Cao đẳng Kinh tế — Marketing (2020 – 2023)
+
+KỸ NĂNG
+Tư vấn bán hàng trực tiếp, chăm sóc khách hàng, giao tiếp tốt.
