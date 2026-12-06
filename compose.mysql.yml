@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: dacn-mysql
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:3307:3306"
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DACN_MYSQL_ROOT_PASSWORD:?Chua dat mat khau root}
+      MYSQL_DATABASE: tuyen_dung_ai
+      MYSQL_USER: dacn
+      MYSQL_PASSWORD: ${DACN_MYSQL_PASSWORD:?Chua dat mat khau dacn}
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Chi chay khi volume con trong (lan tao dau tien).
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+volumes:
+  mysql_data:
+    name: dacn_mysql_data

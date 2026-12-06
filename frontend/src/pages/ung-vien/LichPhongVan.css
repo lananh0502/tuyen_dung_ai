@@ -1,0 +1,245 @@
+.pv-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.pv-summary > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e3eaf4;
+  border-radius: 12px;
+}
+
+.pv-summary span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.pv-summary strong {
+  color: #a83b12;
+  font-size: 28px;
+}
+
+.pv-summary > div:nth-child(2) strong {
+  color: #16a34a;
+}
+
+.pv-summary > div:nth-child(3) strong {
+  color: #94a3b8;
+}
+
+.pv-list {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+
+.pv-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 22px;
+  border: 1px solid #e3eaf4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.pv-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 76px;
+  overflow: hidden;
+  border: 1px solid #f9e0cc;
+  border-radius: 10px;
+  background: #fff4e9;
+}
+
+.pv-date > span {
+  width: 100%;
+  padding: 8px 4px;
+  background: #f9e0cc;
+  color: #a83b12;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pv-date > strong {
+  padding-top: 8px;
+  color: #82300f;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.pv-date > small {
+  padding: 5px 0 10px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.pv-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.pv-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.pv-card-heading h2 {
+  margin: 0 0 7px;
+  color: #452e22;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.pv-card-heading p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.pv-status {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pv-status-DA_LEN_LICH {
+  background: #f9e0cc;
+  color: #a83b12;
+}
+
+.pv-status-HOAN_THANH {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.pv-status-DA_HUY {
+  background: #f9f1e9;
+  color: #64748b;
+}
+
+.pv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 18px;
+}
+
+.pv-meta > span,
+.pv-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pv-meta svg,
+.pv-location svg {
+  flex-shrink: 0;
+  color: #94a3b8;
+}
+
+.pv-location {
+  align-items: flex-start;
+  margin-top: 12px;
+}
+
+.pv-location span {
+  overflow-wrap: anywhere;
+}
+
+.pv-instructions {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #fffbf7;
+}
+
+.pv-instructions strong {
+  color: #334155;
+  font-size: 12px;
+}
+
+.pv-instructions p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pv-time-note {
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.pv-card-DA_HUY {
+  background: #fafbfc;
+}
+
+.pv-error {
+  padding: 24px;
+}
+
+@media (max-width: 640px) {
+  .pv-summary {
+    gap: 8px;
+  }
+
+  .pv-summary > div {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+  }
+
+  .pv-summary span {
+    font-size: 11px;
+  }
+
+  .pv-list {
+    padding: 12px;
+  }
+
+  .pv-card {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .pv-card-heading {
+    flex-direction: column;
+  }
+
+  .pv-date {
+    width: 68px;
+  }
+}

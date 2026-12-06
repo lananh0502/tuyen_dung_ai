@@ -1,0 +1,174 @@
+.hrai-section {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #edf1f6;
+}
+
+.hrai-heading,
+.hrai-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hrai-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+  color: #263b60;
+}
+
+.hrai-refresh {
+  display: inline-flex;
+  padding: 7px;
+  border: 1px solid #dce4ef;
+  border-radius: 7px;
+  background: #fff;
+  color: #52739e;
+  cursor: pointer;
+}
+
+.hrai-note {
+  color: #78869b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.hrai-start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #a83b12;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hrai-start:hover {
+  background: #82300f;
+}
+
+.hrai-start:disabled,
+.hrai-refresh:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hrai-results {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.hrai-result {
+  padding: 15px;
+  border: 1px solid #e3eaf4;
+  border-radius: 10px;
+  background: #f8faff;
+}
+
+.hrai-result-heading strong {
+  font-size: 12px;
+  color: #52627a;
+}
+
+.hrai-status {
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #64748b;
+  background: #e9eef5;
+}
+
+.hrai-HOAN_THANH {
+  color: #16804a;
+  background: #e2f5e9;
+}
+
+.hrai-DANG_XU_LY {
+  color: #a83b12;
+  background: #fff0e3;
+}
+
+.hrai-CHO_XU_LY {
+  color: #a76b00;
+  background: #fff2ce;
+}
+
+.hrai-THAT_BAI {
+  color: #bd3838;
+  background: #ffe6e6;
+}
+
+.hrai-score {
+  padding: 22px 0;
+  text-align: center;
+  color: #a83b12;
+}
+
+.hrai-score > strong {
+  font-size: 34px;
+  font-weight: 750;
+}
+
+.hrai-score > span {
+  margin-left: 5px;
+  color: #8a98ac;
+  font-size: 14px;
+}
+
+.hrai-score small {
+  display: block;
+  margin-top: 7px;
+  color: #718096;
+  font-size: 11px;
+}
+
+.hrai-text {
+  margin-bottom: 17px;
+}
+
+.hrai-text h4 {
+  margin: 0 0 7px;
+  font-size: 12px;
+  color: #263b60;
+}
+
+.hrai-text p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #52627a;
+}
+
+.hrai-date {
+  display: block;
+  border-top: 1px solid #e3eaf4;
+  padding-top: 10px;
+  font-size: 10px;
+  color: #8a98ac;
+}
+
+.hrai-error {
+  padding: 10px;
+  border-radius: 7px;
+  background: #fff0f0;
+  color: #b93838;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}

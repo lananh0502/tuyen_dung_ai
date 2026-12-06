@@ -1,0 +1,37 @@
+server:
+  port: 8081
+  error:
+    include-message: always
+    include-stacktrace: never
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-seconds: 3600
+  gemini:
+    api-key: ${GEMINI_API_KEY}
+    model: gemini-3.1-flash-lite
+
+spring:
+  application:
+    name: tuyen-dung-ai
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/tuyen_dung_ai
+    username: dacn
+    password: "root"
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB

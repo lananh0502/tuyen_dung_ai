@@ -1,0 +1,29 @@
+target/
+.idea/
+*.iml
+.vscode/
+.env
+# File build
+target/
+node_modules/
+dist/
+*.log
+
+# Key va cau hinh rieng
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+
+# Du lieu ca nhan va backup
+uploads/
+backups/
+*_backup.sql
+*.sql.gz
+*.sql.zip
+cv*.pdf
+
+# IDE
+.idea/
+*.iml

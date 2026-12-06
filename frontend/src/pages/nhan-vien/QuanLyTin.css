@@ -1,0 +1,45 @@
+.hr-tin-form {
+  margin-bottom: 24px;
+}
+
+.hr-tin-sub {
+  display: block;
+  margin-top: 6px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.hr-tin-status {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #f9f1e9;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hr-DANG_MO {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.hr-BAN_NHAP {
+  background: #fff3cf;
+  color: #b7790c;
+}
+
+.hr-DA_DONG {
+  background: #efdfd3;
+  color: #64748b;
+}
+
+.hr-tin-note {
+  color: #b45309;
+  font-size: 13px;
+}
+
+.hr-tin-page .ut-table td {
+  font-size: 13px;
+}
