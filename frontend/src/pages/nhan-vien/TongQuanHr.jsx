@@ -44,7 +44,7 @@ export default function TongQuanHr() {
   const [dangTai, setDangTai] = useState(true);
   const [loi, setLoi] = useState("");
   const [lanTai, setLanTai] = useState(0);
-  const [hienTai, setHienTai] = useState(Date.now());
+  const [hienTai, setHienTai] = useState(() => Date.now());
 
   useEffect(() => {
     const timer = setInterval(() => setHienTai(Date.now()), 60000);

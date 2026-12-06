@@ -100,9 +100,6 @@ export default function HoSoUngTuyenHr() {
     }, [lanTai]);
 
     useEffect(() => {
-        setLichSu([]);
-        setLoiLichSu("");
-
         if (idChon === null) return;
 
         const controller = new AbortController();
@@ -131,7 +128,12 @@ export default function HoSoUngTuyenHr() {
         }
 
         taiLichSu();
-        return () => controller.abort();
+        return () => {
+            controller.abort();
+            // Xoa lich su cu truoc khi chon ho so khac hoac tai lai
+            setLichSu([]);
+            setLoiLichSu("");
+        };
     }, [idChon, lanTai]);
 
     const hoSoChon = danhSach.find(

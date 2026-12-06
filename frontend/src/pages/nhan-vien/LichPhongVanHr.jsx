@@ -82,7 +82,7 @@ export default function LichPhongVanHr() {
   const [thang, setThang] = useState(
     () => new Date(new Date().getFullYear(), new Date().getMonth(), 1)
   );
-  const [hienTai, setHienTai] = useState(Date.now());
+  const [hienTai, setHienTai] = useState(() => Date.now());
 
   useEffect(() => {
     const timer = window.setInterval(() => setHienTai(Date.now()), 30000);

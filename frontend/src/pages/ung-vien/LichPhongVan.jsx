@@ -61,7 +61,7 @@ export default function LichPhongVan() {
   const [tuKhoa, setTuKhoa] = useState("");
   const [trangThai, setTrangThai] = useState("");
   const [lanTai, setLanTai] = useState(0);
-  const [hienTai, setHienTai] = useState(Date.now());
+  const [hienTai, setHienTai] = useState(() => Date.now());
 
   useEffect(() => {
     const timer = window.setInterval(

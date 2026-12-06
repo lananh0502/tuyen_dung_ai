@@ -253,6 +253,7 @@ export default function HoSoCv() {
         } catch (error) {
           throw new Error(
             `Ảnh đã lưu, nhưng chưa hiển thị được: ${error.message}`,
+            { cause: error },
           );
         }
       },
@@ -322,6 +323,7 @@ export default function HoSoCv() {
         } catch (error) {
           throw new Error(
             `CV đã tải lên, nhưng chưa tải lại được danh sách: ${error.message}`,
+            { cause: error },
           );
         }
       },

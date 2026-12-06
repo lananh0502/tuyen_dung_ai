@@ -24,8 +24,6 @@ export default function AnhDaiDien({ user, size = 42 }) {
     const controller = new AbortController();
     let objectUrl;
 
-    setAnh(null);
-
     async function taiAnh() {
       try {
         const blob = await api(
@@ -56,6 +54,8 @@ export default function AnhDaiDien({ user, size = 42 }) {
 
       if (objectUrl) {
         URL.revokeObjectURL(objectUrl);
+        // Bo anh vua thu hoi de khong hien link hong trong luc tai lai
+        setAnh((cu) => (cu?.url === objectUrl ? null : cu));
       }
     };
   }, [id, lanTai]);
