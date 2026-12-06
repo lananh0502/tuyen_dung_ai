@@ -16,8 +16,11 @@ dist/
 application-local.yml
 application-local.yaml
 
-# Du lieu ca nhan va backup
-uploads/
+# Du lieu ca nhan va backup (rieng CV mau trong uploads/cv/mau duoc dua len git)
+uploads/*
+!uploads/cv/
+uploads/cv/*
+!uploads/cv/mau/
 backups/
 *_backup.sql
 *.sql.gz

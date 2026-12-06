@@ -90,7 +90,9 @@ Hibernate chạy với `ddl-auto: validate`: backend không tự tạo bảng m�
 ├── compose.mysql.yml            MySQL 8.4 qua Docker (cổng 3307)
 ├── database/
 │   ├── schema.sql               Cấu trúc bảng
-│   └── seed.sql                 Vai trò và tài khoản quản trị mẫu
+│   ├── seed.sql                 Vai trò và tài khoản quản trị
+│   └── du-lieu-mau.sql          Dữ liệu trình diễn (sinh tự động, xem "Dữ liệu mẫu")
+├── uploads/cv/mau/              File PDF của CV mẫu
 ├── src/main/java/com/example/recruitment/
 │   ├── config/                  Security, CORS, Swagger
 │   ├── security/                Tạo và kiểm tra JWT
@@ -130,7 +132,7 @@ docker compose -f compose.mysql.yml up -d
 docker logs --tail 20 dacn-mysql      # chờ "ready for connections"
 ```
 
-Lần tạo đầu tiên (volume `dacn_mysql_data` còn trống), MySQL tự chạy `database/schema.sql` rồi `database/seed.sql`.
+Lần tạo đầu tiên (volume `dacn_mysql_data` còn trống), MySQL tự chạy `database/schema.sql`, `database/seed.sql`, `database/du-lieu-mau.sql` rồi `database/du-lieu-mau-ai.sql`. Muốn database trống (chỉ có tài khoản quản trị), bỏ hai dòng `03-...` và `04-...` trong `compose.mysql.yml` trước khi tạo.
 
 ### 2. Biến môi trường
 
@@ -172,11 +174,41 @@ Mở http://localhost:5173. Địa chỉ API mặc định là `http://localhost
 
 ### Tài khoản mẫu
 
-| Email | Mật khẩu | Vai trò |
-|---|---|---|
-| `admin@demo.local` | `Admin@123` | Quản trị |
+| Email | Mật khẩu | Vai trò | Dùng để trình diễn |
+|---|---|---|---|
+| `admin@demo.local` | `Admin@123` | Quản trị | Tài khoản gốc từ `seed.sql` |
+| `quantri@demo.local` | `Demo@123` | Quản trị | Thống kê theo tháng/phòng ban, quản lý tài khoản và phòng ban |
+| `ha.pham@demo.local` | `Demo@123` | Nhân viên tuyển dụng | Phụ trách nhiều tin nhất (Java, Tester, Thực tập, Dữ liệu): đủ mọi trạng thái hồ sơ |
+| `manh.tran@demo.local` | `Demo@123` | Nhân viên tuyển dụng | Tin Frontend, Mobile, DevOps, UI/UX |
+| `huy.le@demo.local`, `lan.vu@demo.local` | `Demo@123` | Nhân viên tuyển dụng | Kinh doanh, Marketing / Nhân sự, Kế toán |
+| `nam.nguyen@demo.local` | `Demo@123` | Ứng viên | Đã trúng tuyển, xem được kết quả phỏng vấn đã công bố |
+| `trang.le@demo.local` | `Demo@123` | Ứng viên | Đang chờ phỏng vấn vòng 2; có một CV cũ đã ẩn |
+| `anh.hoang@demo.local`, `thang.ha@demo.local` | `Demo@123` | Đã khóa | Minh họa chặn đăng nhập tài khoản bị khóa |
 
-Ứng viên tự đăng ký trên giao diện; tài khoản nhân viên tuyển dụng do quản trị viên tạo.
+Ứng viên tự đăng ký trên giao diện; tài khoản nhân viên tuyển dụng do quản trị viên tạo. Mọi tên, email (đuôi `@demo.local`) và số điện thoại (`090000xxxx`) trong dữ liệu mẫu đều là hư cấu.
+
+### Dữ liệu mẫu
+
+`database/du-lieu-mau.sql` gồm 7 phòng ban (1 ngừng hoạt động), 5 nhân viên tuyển dụng, 32 ứng viên có hồ sơ cá nhân và CV PDF tiếng Việt, 19 tin tuyển dụng (đủ 3 trạng thái, 4 hình thức làm việc), 65 hồ sơ ứng tuyển trải đủ 7 trạng thái kèm lịch sử chuyển trạng thái, 51 lịch phỏng vấn (đã xong, sắp tới, đã hủy) và 37 đánh giá phỏng vấn. Thời gian tính tương đối theo ngày nạp, nên lịch "sắp tới" và thống kê theo tháng luôn hợp lý.
+
+Dữ liệu được sinh bằng `TaoDuLieuMauTest`: chương trình dùng đúng bộ mã hóa mật khẩu và `DocPdfService` của hệ thống, và tự kiểm tra mỗi hồ sơ chỉ đi qua các bước chuyển trạng thái hợp lệ, theo đúng thứ tự thời gian. Sửa nội dung trong `DuLieuMau.java` rồi sinh lại:
+
+```powershell
+mvn test -Dtest=TaoDuLieuMauTest -DtaoDuLieuMau=true
+```
+
+Nạp (hoặc nạp lại) vào database đang có mà không mất dữ liệu khác. File tự xóa dữ liệu mẫu cũ theo khoảng id riêng trước khi thêm:
+
+```powershell
+docker cp database\du-lieu-mau.sql dacn-mysql:/tmp/du-lieu-mau.sql
+docker cp database\du-lieu-mau-ai.sql dacn-mysql:/tmp/du-lieu-mau-ai.sql
+docker exec dacn-mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --default-character-set=utf8mb4 tuyen_dung_ai < /tmp/du-lieu-mau.sql'
+docker exec dacn-mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --default-character-set=utf8mb4 tuyen_dung_ai < /tmp/du-lieu-mau-ai.sql'
+```
+
+Thời gian tính theo ngày nạp: lịch "sắp tới" nằm trong 2 tuần sau ngày nạp, nên hãy nạp lại vài ngày trước buổi bảo vệ. Màn hình thống kê mở ở tháng hiện tại; nếu đầu tháng còn ít số liệu, chọn tháng trước.
+
+`database/du-lieu-mau-ai.sql` chứa kết quả **Gemini chấm thật** cho các hồ sơ mẫu, ghi lại qua đúng API "Đánh giá AI" của hệ thống (đầu file ghi rõ mô hình và ngày chấm). File này không tự sinh: nếu sửa nội dung CV hoặc tin trong `DuLieuMau.java`, hãy chấm lại trên giao diện thay vì dùng file cũ.
 
 ### Những lần chạy sau
 

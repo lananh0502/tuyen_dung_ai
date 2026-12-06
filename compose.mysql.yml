@@ -18,6 +18,9 @@ services:
       # Chi chay khi volume con trong (lan tao dau tien).
       - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      # Du lieu mau trinh dien (mat khau moi tai khoan mau: Demo@123). Bo dong nay neu muon database trong.
+      - ./database/du-lieu-mau.sql:/docker-entrypoint-initdb.d/03-du-lieu-mau.sql:ro
+      - ./database/du-lieu-mau-ai.sql:/docker-entrypoint-initdb.d/04-du-lieu-mau-ai.sql:ro
 
 volumes:
   mysql_data:
