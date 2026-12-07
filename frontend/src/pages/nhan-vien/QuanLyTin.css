@@ -1,51 +1,355 @@
-.hr-tin-form {
-  margin-bottom: 24px;
+.hr-tin-page {
+  display: grid;
+  gap: 20px;
+  color: var(--ink, #2b201b);
 }
 
-.hr-tin-sub {
-  display: block;
-  margin-top: 6px;
-  color: #94a3b8;
-  font-size: 12px;
+.dashboard-content .hr-tin-page .ut-heading {
+  margin-bottom: 4px;
 }
 
-.hr-tin-status {
+.hr-tin-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line, #ebe2da);
+  border-radius: var(--radius-card, 16px);
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- Tab trang thai ---------- */
+.hr-tin-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 12px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line, #ebe2da);
+}
+
+#root .hr-tin-tabs button {
   display: inline-flex;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: #f9f1e9;
-  color: #64748b;
-  font-size: 12px;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 10px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: #85776d;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.hr-DANG_MO {
-  background: #dcfce7;
-  color: #15803d;
+#root .hr-tin-tabs button:hover {
+  color: var(--ink, #2b201b);
 }
 
-.hr-BAN_NHAP {
-  background: #fff3cf;
-  color: #b7790c;
+#root .hr-tin-tabs button.active {
+  border-bottom-color: var(--brand, #a83b12);
+  color: var(--brand, #a83b12);
 }
 
-.hr-DA_DONG {
-  background: #efdfd3;
-  color: #64748b;
+.hr-tin-tabs button span {
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f3ede8;
+  color: var(--ink-soft, #5d5049);
+  font-size: 12px;
+  text-align: center;
+}
+
+.hr-tin-tabs button.active span {
+  background: var(--brand-soft, #fff1e7);
+  color: var(--brand, #a83b12);
+}
+
+.hr-tin-toolbar {
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.hr-tin-toolbar .hr-search {
+  flex: 1;
+  max-width: 420px;
+}
+
+.hr-tin-toolbar .hr-btn {
+  margin-left: auto;
+}
+
+/* ---------- Bang tin ---------- */
+.hr-tin-table td:first-child {
+  min-width: 220px;
+}
+
+.hr-tin-sub {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 2px 0;
+}
+
+.hr-tin-sub > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.hr-tin-sub > span + span::before {
+  content: "·";
+  margin: 0 6px;
+  color: #c4b6ab;
+}
+
+.hr-tin-dept {
+  min-width: 150px;
+  color: var(--ink-soft, #5d5049);
+}
+
+.hr-tin-late {
+  color: #b4352d !important;
+}
+
+.hr-tin-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.hr-tin-paging {
+  padding: 0 16px 14px;
+  border-top: 1px solid #f2ebe5;
+}
+
+.hr-tin-paging > span {
+  display: block;
+  padding-top: 14px;
+  color: #85776d;
+  font-size: 13px;
+}
+
+/* ---------- Form tao / sua tin ---------- */
+.hr-tin-form {
+  padding: 24px;
+}
+
+.hr-tin-form-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.hr-tin-form-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--brand-soft, #fff1e7);
+  color: var(--brand, #a83b12);
+}
+
+.hr-tin-form-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.hr-tin-form-head p {
+  margin: 4px 0 0;
+  color: #85776d;
+  font-size: 13.5px;
+}
+
+.hr-tin-form .hr-alert {
+  margin-bottom: 16px;
+}
+
+.hr-tin-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hr-tin-group {
+  margin: 22px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid #f2ebe5;
+  color: #85776d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hr-tin-form fieldset > .hr-tin-group:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.hr-tin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.hr-tin-wide {
+  grid-column: 1 / -1;
+}
+
+.hr-tin-texts {
+  display: grid;
+  gap: 14px;
 }
 
 .hr-tin-note {
-  color: #b45309;
+  margin: 14px 0 0;
+  color: #95600a;
   font-size: 13px;
 }
 
-.hr-tin-page .ut-table td {
-  font-size: 13px;
-}
-/* Nut Sua, Xoa, Mo/Dong tren cung mot hang */
-.hr-tin-actions {
+.hr-tin-form-footer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #f2ebe5;
+}
+
+@media (max-width: 1100px) {
+  .hr-tin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  /* Bang thanh the tren man hinh hep */
+  .hr-tin-table thead {
+    display: none;
+  }
+
+  .hr-tin-table,
+  .hr-tin-table tbody,
+  .hr-tin-table td {
+    display: block;
+  }
+
+  .hr-tin-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f2ebe5;
+  }
+
+  .hr-tin-table td {
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  .hr-tin-table td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hr-tin-table td:nth-child(5) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hr-tin-table td:nth-child(2),
+  .hr-tin-table td:nth-child(3),
+  .hr-tin-table td:nth-child(4),
+  .hr-tin-table td:nth-child(6) {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+
+  .hr-tin-table td:nth-child(4) .hr-cell-sub {
+    display: inline;
+    margin-left: 8px;
+  }
+
+  .hr-tin-table td:nth-child(6) {
+    margin-top: 6px;
+  }
+
+  .hr-tin-sub {
+    flex-wrap: wrap;
+  }
+
+  .hr-tin-actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hr-tin-form {
+    padding: 18px 16px;
+  }
+
+  .hr-tin-grid,
+  .hr-tin-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .hr-tin-toolbar {
+    padding: 12px;
+  }
+
+  .hr-tin-toolbar .hr-search {
+    max-width: none;
+  }
+
+  .hr-tin-form-footer .hr-btn {
+    flex: 1;
+  }
+}
+
+@media (min-width: 761px) {
+  .hr-tin-table th,
+  .hr-tin-table td {
+    padding-inline: 12px;
+  }
+
+  .hr-tin-table th:first-child,
+  .hr-tin-table td:first-child {
+    padding-left: 16px;
+  }
+
+  .hr-tin-table th:last-child,
+  .hr-tin-table td:last-child {
+    padding-right: 16px;
+  }
+}
+
+/* Man hinh hep: thu gon tab de hien du 4 trang thai */
+@media (max-width: 480px) {
+  .hr-tin-tabs {
+    gap: 0;
+    justify-content: space-between;
+    padding: 0 4px;
+  }
+
+  #root .hr-tin-tabs button {
+    gap: 4px;
+    padding: 12px 4px 10px;
+    font-size: 13px;
+  }
+
+  .hr-tin-tabs button span {
+    min-width: 18px;
+    padding: 1px 5px;
+    font-size: 11px;
+  }
 }

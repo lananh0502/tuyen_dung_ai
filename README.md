@@ -271,3 +271,4 @@ Kết quả và báo cáo Markdown được ghi vào `thuc-nghiem/danh-gia-ai/ke
 - Đánh giá AI chạy đồng bộ trong request, chưa có hàng đợi xử lý nền.
 - Tệp tải lên lưu trên đĩa cục bộ, chưa dùng dịch vụ lưu trữ riêng.
 - Chưa gửi email thông báo lịch phỏng vấn và kết quả.
+# tuyen_dung_ai

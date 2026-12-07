@@ -1,6 +1,18 @@
 .tkqt-page {
+  --tkqt-ink: var(--ink, #2b201b);
+  --tkqt-muted: #6b5e56;
+  --tkqt-line: var(--line, #ebe2da);
+  /* Mau trang thai, cung tong voi nhan trang thai o cac trang khac */
+  --tk-DA_NOP: #d0642d;
+  --tk-SANG_LOC: #d99a1e;
+  --tk-PHONG_VAN: #7c3aed;
+  --tk-DE_NGHI_TUYEN: #b98af5;
+  --tk-TRUNG_TUYEN: #16a34a;
+  --tk-TU_CHOI: #dc2626;
+  --tk-DA_RUT: #a8a29e;
   display: grid;
   gap: 20px;
+  color: var(--tkqt-ink);
 }
 
 .tkqt-heading {
@@ -10,23 +22,18 @@
   gap: 16px;
 }
 
-.tkqt-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #64748b;
-  font-size: 12px;
-}
-
 .tkqt-heading h1 {
-  margin: 10px 0 8px;
-  font-size: 26px;
+  margin: 0 0 6px;
 }
 
-.tkqt-heading p,
+.tkqt-heading p {
+  margin: 0;
+  color: var(--tkqt-muted);
+}
+
 .tkqt-muted {
   margin: 0;
-  color: #64748b;
+  color: var(--tkqt-muted);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -36,11 +43,12 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 15px;
+  min-height: 42px;
+  padding: 8px 16px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 10px;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -51,10 +59,18 @@
   color: #fff;
 }
 
+.tkqt-btn.primary:hover:not(:disabled) {
+  background: #8f310f;
+}
+
 .tkqt-btn.outline {
-  border-color: #efdfd3;
+  border-color: var(--tkqt-line);
   background: #fff;
-  color: #475569;
+  color: #4a3d36;
+}
+
+.tkqt-btn.outline:hover:not(:disabled) {
+  background: #fbf8f5;
 }
 
 .tkqt-btn:disabled {
@@ -62,219 +78,303 @@
   cursor: not-allowed;
 }
 
+/* Bo loc */
 .tkqt-filters {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   align-items: end;
   gap: 16px;
   padding: 20px;
   background: #fff;
-  border: 1px solid #efdfd3;
-  border-radius: 12px;
+  border: 1px solid var(--tkqt-line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
 }
 
-.tkqt-filters label {
+.tkqt-filters label,
+.tkqt-month legend {
   display: grid;
-  gap: 8px;
-  color: #475569;
+  gap: 6px;
+  color: #4a3d36;
   font-size: 13px;
   font-weight: 600;
 }
 
-.tkqt-filters input,
+.tkqt-month {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tkqt-month legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.tkqt-month-selects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
 .tkqt-filters select {
   width: 100%;
   min-width: 0;
-  padding: 11px 12px;
-  border: 1px solid #efdfd3;
-  border-radius: 8px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--tkqt-line);
+  border-radius: 10px;
   background: #fff;
-  color: #2b201b;
+  color: var(--tkqt-ink);
   font: inherit;
+  font-size: 14px;
   box-sizing: border-box;
 }
 
 .tkqt-scope {
-  margin: 0;
-  font-size: 13px;
-  color: #64748b;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 4px 0 -4px;
+  color: var(--tkqt-muted);
+  font-size: 14px;
 }
 
+.tkqt-scope strong {
+  color: var(--tkqt-ink);
+  font-weight: 600;
+}
+
+/* The KPI */
 .tkqt-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
-.tkqt-card {
+.tkqt-page .tkqt-card {
+  --tkqt-accent: #a83b12;
+  --tkqt-accent-bg: #fff1e7;
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 22px;
-  border: 1px solid #efdfd3;
-  border-radius: 12px;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--tkqt-line);
+  border-radius: 16px;
   background: #fff;
-  color: #2b201b;
+  box-shadow: var(--shadow-card);
+}
+
+.tkqt-page .tkqt-card--amber {
+  --tkqt-accent: #b45309;
+  --tkqt-accent-bg: #fef3e2;
+}
+
+.tkqt-page .tkqt-card--purple {
+  --tkqt-accent: #7c3aed;
+  --tkqt-accent-bg: #f3ecfe;
+}
+
+.tkqt-page .tkqt-card--green {
+  --tkqt-accent: #15803d;
+  --tkqt-accent-bg: #e8f7ee;
 }
 
 .tkqt-icon {
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
-  border-radius: 13px;
-}
-
-.tkqt-icon.blue {
-  background: #fff2e7;
-  color: #a83b12;
-}
-
-.tkqt-icon.green {
-  background: #ecfdf5;
-  color: #059669;
-}
-
-.tkqt-icon.purple {
-  background: #f5f3ff;
-  color: #7c3aed;
-}
-
-.tkqt-icon.orange {
-  background: #fff7ed;
-  color: #ea580c;
+  border-radius: 12px;
+  background: var(--tkqt-accent-bg);
+  color: var(--tkqt-accent);
 }
 
 .tkqt-card strong {
   display: block;
-  font-size: 28px;
+  font-size: 26px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .tkqt-card div > span {
   display: block;
-  margin-top: 5px;
-  color: #64748b;
-  font-size: 12px;
+  margin-top: 4px;
+  color: var(--tkqt-muted);
+  font-size: 13px;
 }
 
+/* Khung bieu do */
 .tkqt-columns {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 20px;
+  align-items: start;
 }
 
 .tkqt-panel {
   min-width: 0;
   padding: 24px;
-  border: 1px solid #efdfd3;
-  border-radius: 12px;
+  border: 1px solid var(--tkqt-line);
+  border-radius: 16px;
   background: #fff;
-  color: #2b201b;
+}
+
+.tkqt-panel-heading {
+  margin-bottom: 20px;
 }
 
 .tkqt-panel h2 {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   font-size: 17px;
 }
 
-.tkqt-chart-scroll {
-  margin-top: 30px;
-  overflow-x: auto;
-}
-
-.tkqt-chart {
+.tkqt-loading {
   display: flex;
-  gap: 16px;
-  padding: 28px 12px 8px;
-}
-
-.tkqt-chart-column {
-  flex: 1;
-  min-width: 75px;
-  text-align: center;
-}
-
-.tkqt-chart-track {
-  display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  height: 210px;
-  border-bottom: 1px solid #cbd5e1;
-  background: repeating-linear-gradient(
-    to top,
-    transparent 0,
-    transparent 41px,
-    #f9f1e9 41px,
-    #f9f1e9 42px
-  );
+  gap: 12px;
+  min-height: 160px;
+  color: var(--tkqt-muted);
 }
 
-.tkqt-chart-bar {
-  position: relative;
-  width: min(65%, 60px);
-  border-radius: 6px 6px 0 0;
-  background: linear-gradient(#60a5fa, #a83b12);
+.tkqt-spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid #f0e3d9;
+  border-top-color: #a83b12;
+  border-radius: 50%;
+  animation: tkqt-spin 0.8s linear infinite;
 }
 
-.tkqt-chart-bar strong {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 13px;
-  color: #334155;
+@keyframes tkqt-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.tkqt-chart-column > span {
+/* Bieu do cot ngang: nhan | thanh | gia tri */
+.tkqt-hbars {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tkqt-hbars li {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 14px;
+}
+
+.tkqt-hbar-label {
+  min-width: 0;
+}
+
+.tkqt-hbar-label span {
   display: block;
-  margin-top: 12px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tkqt-hbar-label small {
+  display: block;
+  margin-top: 2px;
+  color: var(--tkqt-muted);
   font-size: 12px;
-  font-weight: 600;
-  color: #475569;
+  letter-spacing: 0.03em;
 }
 
-.tkqt-chart-column > small {
-  display: block;
-  margin-top: 5px;
-  color: #64748b;
-  font-size: 11px;
-  overflow-wrap: anywhere;
+.tkqt-hbar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #f5efea;
+  overflow: hidden;
 }
 
+.tkqt-page .tkqt-hbar {
+  height: 100%;
+  min-width: 4px;
+  border-radius: 999px;
+  background: #c2541f;
+}
+
+.tkqt-hbar-value {
+  font-size: 15px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bang trang thai */
 .tkqt-table-wrap {
-  margin-top: 20px;
   overflow-x: auto;
 }
 
 .tkqt-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14px;
   text-align: left;
 }
 
 .tkqt-table th {
-  padding: 12px;
-  background: #fffbf7;
-  color: #475569;
+  padding: 10px 12px;
+  color: #7a6a5f;
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   white-space: nowrap;
+  border-bottom: 1px solid var(--tkqt-line);
 }
 
 .tkqt-table td {
-  padding: 12px;
-  border-bottom: 1px solid #edf2f7;
+  padding: 11px 12px;
+  border-bottom: 1px solid #f3ece6;
+  font-variant-numeric: tabular-nums;
 }
 
-.tkqt-table th:nth-child(n + 2),
-.tkqt-table td:nth-child(n + 2) {
+.tkqt-table th:nth-child(n + 3),
+.tkqt-table td:nth-child(n + 3) {
+  width: 1%;
   text-align: right;
+  white-space: nowrap;
 }
 
-.tkqt-table tfoot {
-  background: #fffbf7;
+.tkqt-table tr.is-zero td {
+  color: #a1938a;
+}
+
+.tkqt-table tfoot td {
+  border-bottom: 0;
+  border-top: 1px solid var(--tkqt-line);
   font-weight: 700;
+}
+
+.tkqt-col-bar {
+  width: 40%;
+}
+
+.tkqt-ratio {
+  height: 8px;
+  border-radius: 999px;
+  background: #f5efea;
+  overflow: hidden;
+}
+
+.tkqt-ratio span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tk-DA_NOP);
 }
 
 .tkqt-state {
@@ -285,45 +385,89 @@
 }
 
 .tkqt-state i {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: #3b82f6;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--tk-DA_NOP);
 }
 
-.tkqt-state i.SANG_LOC { background: #f59e0b; }
-.tkqt-state i.PHONG_VAN { background: #8b5cf6; }
-.tkqt-state i.DE_NGHI_TUYEN { background: #06b6d4; }
-.tkqt-state i.TRUNG_TUYEN { background: #22c55e; }
-.tkqt-state i.TU_CHOI { background: #ef4444; }
-.tkqt-state i.DA_RUT { background: #94a3b8; }
+.tkqt-state i.SANG_LOC,
+.tkqt-ratio span.SANG_LOC { background: var(--tk-SANG_LOC); }
+.tkqt-state i.PHONG_VAN,
+.tkqt-ratio span.PHONG_VAN { background: var(--tk-PHONG_VAN); }
+.tkqt-state i.DE_NGHI_TUYEN,
+.tkqt-ratio span.DE_NGHI_TUYEN { background: var(--tk-DE_NGHI_TUYEN); }
+.tkqt-state i.TRUNG_TUYEN,
+.tkqt-ratio span.TRUNG_TUYEN { background: var(--tk-TRUNG_TUYEN); }
+.tkqt-state i.TU_CHOI,
+.tkqt-ratio span.TU_CHOI { background: var(--tk-TU_CHOI); }
+.tkqt-state i.DA_RUT,
+.tkqt-ratio span.DA_RUT { background: var(--tk-DA_RUT); }
+
+.tkqt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 .tkqt-empty {
   display: grid;
-  place-items: center;
-  min-height: 260px;
-  color: #64748b;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 220px;
+  color: var(--tkqt-muted);
   font-size: 14px;
+  text-align: center;
+}
+
+.tkqt-empty strong {
+  color: var(--tkqt-ink);
+}
+
+.tkqt-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: #f5efea;
+  color: #8a7a6e;
 }
 
 .tkqt-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   padding: 16px 20px;
-  border: 1px solid #f9e0cc;
-  border-radius: 10px;
-  background: #fff2e7;
-  color: #1e40af;
+  border: 1px solid var(--tkqt-line);
+  border-radius: 12px;
+  background: #fbf8f5;
+  color: #4a3d36;
   font-size: 13px;
 }
 
+.tkqt-note > svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #a83b12;
+}
+
 .tkqt-note p {
-  margin: 7px 0 0;
+  margin: 4px 0 0;
+  color: var(--tkqt-muted);
   line-height: 1.7;
 }
 
 .tkqt-error {
   margin: 0;
-  padding: 14px 16px;
-  border-radius: 9px;
+  padding: 12px 16px;
+  border: 1px solid #f7d4d4;
+  border-radius: 10px;
   background: #fef2f2;
   color: #b91c1c;
 }
@@ -338,22 +482,65 @@
   }
 }
 
-@media (max-width: 650px) {
+@media (max-width: 760px) {
+  .tkqt-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
   .tkqt-heading {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .tkqt-filters,
   .tkqt-cards {
-    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .tkqt-panel {
-    padding: 18px;
+  .tkqt-page .tkqt-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
   }
 
-  .tkqt-heading h1 {
-    font-size: 23px;
+  .tkqt-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .tkqt-card strong {
+    font-size: 22px;
+  }
+
+  .tkqt-panel,
+  .tkqt-filters {
+    padding: 16px;
+  }
+
+  /* Nhan nam tren, thanh + gia tri ben duoi */
+  .tkqt-hbars li {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    gap: 6px 12px;
+  }
+
+  .tkqt-hbar-label {
+    grid-column: 1 / -1;
+  }
+
+  .tkqt-hbar-label span {
+    white-space: normal;
+  }
+
+  .tkqt-table td,
+  .tkqt-table th {
+    padding-inline: 8px;
+  }
+
+  .tkqt-col-bar {
+    width: 30%;
+    min-width: 56px;
   }
 }

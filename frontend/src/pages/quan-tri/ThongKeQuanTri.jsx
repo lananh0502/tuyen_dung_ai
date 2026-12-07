@@ -6,6 +6,8 @@ import {
   CalendarDays,
   UserCheck,
   RefreshCw,
+  Info,
+  Inbox,
 } from "lucide-react";
 
 import { api } from "../../services/apiClient";
@@ -29,6 +31,17 @@ function thangHienTai() {
   ).padStart(2, "0")}`;
 }
 
+const CAC_THANG = Array.from({ length: 12 }, (_, i) => i + 1);
+
+// Danh sach nam cho o chon: tu nam hien tai - 3 den nam hien tai + 1,
+// them nam dang chon neu nam ngoai khoang.
+function cacNam(namHienTai, namDangChon) {
+  const ds = [];
+  for (let nam = namHienTai - 3; nam <= namHienTai + 1; nam += 1) ds.push(nam);
+  if (namDangChon && !ds.includes(namDangChon)) ds.push(namDangChon);
+  return ds.sort((a, b) => a - b);
+}
+
 function tenThang(value) {
   const [nam, thang] = value.split("-");
   return `Tháng ${Number(thang)}/${nam}`;
@@ -45,6 +58,7 @@ export default function ThongKeQuanTri() {
     idPhongBan: "",
   });
 
+  const [namHienTai] = useState(() => new Date().getFullYear());
   const [phongBan, setPhongBan] = useState([]);
   const [duLieu, setDuLieu] = useState(null);
   const [dangTai, setDangTai] = useState(true);
@@ -119,18 +133,27 @@ export default function ThongKeQuanTri() {
     setBoLocApDung({ ...boLoc });
   }
 
+  const [namChon, thangChon] = boLoc.thang.split("-").map(Number);
+
+  function doiThang(nam, thang) {
+    setBoLoc((cu) => ({
+      ...cu,
+      thang: `${nam}-${String(thang).padStart(2, "0")}`,
+    }));
+  }
+
   const cards = [
     {
       ten: "Tin đang mở",
       soLuong: duLieu?.soTinDangMo,
       Icon: BriefcaseBusiness,
-      mau: "blue",
+      mau: "brand",
     },
     {
       ten: "Hồ sơ đã nộp",
       soLuong: duLieu?.soHoSo,
       Icon: Files,
-      mau: "green",
+      mau: "amber",
     },
     {
       ten: "Lịch phỏng vấn",
@@ -142,7 +165,7 @@ export default function ThongKeQuanTri() {
       ten: "Hồ sơ trúng tuyển",
       soLuong: duLieu?.soHoSoTrungTuyen,
       Icon: UserCheck,
-      mau: "orange",
+      mau: "green",
     },
   ];
 
@@ -162,10 +185,6 @@ export default function ThongKeQuanTri() {
     <div className="tkqt-page">
       <div className="tkqt-heading">
         <div>
-          <div className="tkqt-breadcrumb">
-            Thống kê <span>›</span> Toàn hệ thống
-          </div>
-
           <h1>Thống kê toàn hệ thống</h1>
           <p>Theo dõi hoạt động tuyển dụng theo tháng và phòng ban.</p>
         </div>
@@ -182,22 +201,40 @@ export default function ThongKeQuanTri() {
       </div>
 
       <form className="tkqt-filters" onSubmit={apDung}>
-        <label>
-          Tháng
-          <input
-            required
-            type="month"
-            min="1000-01"
-            max="9998-12"
-            value={boLoc.thang}
-            onChange={(event) =>
-              setBoLoc((cu) => ({
-                ...cu,
-                thang: event.target.value,
-              }))
-            }
-          />
-        </label>
+        <fieldset className="tkqt-month">
+          <legend>Thời gian</legend>
+          <div className="tkqt-month-selects">
+            <select
+              required
+              aria-label="Tháng"
+              value={thangChon}
+              onChange={(event) =>
+                doiThang(namChon, Number(event.target.value))
+              }
+            >
+              {CAC_THANG.map((thang) => (
+                <option key={thang} value={thang}>
+                  Tháng {thang}
+                </option>
+              ))}
+            </select>
+
+            <select
+              required
+              aria-label="Năm"
+              value={namChon}
+              onChange={(event) =>
+                doiThang(Number(event.target.value), thangChon)
+              }
+            >
+              {cacNam(namHienTai, namChon).map((nam) => (
+                <option key={nam} value={nam}>
+                  Năm {nam}
+                </option>
+              ))}
+            </select>
+          </div>
+        </fieldset>
 
         <label>
           Phòng ban
@@ -243,22 +280,24 @@ export default function ThongKeQuanTri() {
       )}
 
       {dangTai ? (
-        <section className="tkqt-panel">
-          <p className="tkqt-muted">Đang tải thống kê...</p>
+        <section className="tkqt-panel tkqt-loading">
+          <span className="tkqt-spinner" aria-hidden="true" />
+          Đang tải thống kê...
         </section>
       ) : !loi && duLieu ? (
         <>
-          <p className="tkqt-scope">
-            {tenThang(duLieu.thang)}
-            {" · "}
-            {phongBanChon?.tenPhongBan || "Tất cả phòng ban"}
-          </p>
+          <div className="tkqt-scope">
+            <span>Kết quả cho</span>
+            <strong>{tenThang(duLieu.thang)}</strong>
+            <span aria-hidden="true">·</span>
+            <strong>{phongBanChon?.tenPhongBan || "Tất cả phòng ban"}</strong>
+          </div>
 
           <div className="tkqt-cards">
             {cards.map(({ ten, soLuong, Icon, mau }) => (
-              <section className="tkqt-card" key={ten}>
-                <span className={`tkqt-icon ${mau}`}>
-                  <Icon size={24} />
+              <section className={`tkqt-card tkqt-card--${mau}`} key={ten}>
+                <span className="tkqt-icon" aria-hidden="true">
+                  <Icon size={20} />
                 </span>
 
                 <div>
@@ -271,68 +310,64 @@ export default function ThongKeQuanTri() {
 
           <div className="tkqt-columns">
             <section className="tkqt-panel">
-              <h2>Tổng số hồ sơ theo phòng ban</h2>
-              <p className="tkqt-muted">
-                Hồ sơ được nộp trong tháng đã chọn.
-              </p>
+              <div className="tkqt-panel-heading">
+                <h2>Hồ sơ theo phòng ban</h2>
+                <p className="tkqt-muted">
+                  Số hồ sơ được nộp trong tháng đã chọn.
+                </p>
+              </div>
 
               {cacPhongBan.length === 0 ? (
                 <div className="tkqt-empty">
-                  Chưa có hồ sơ trong tháng này.
+                  <span className="tkqt-empty-icon" aria-hidden="true">
+                    <Inbox size={22} />
+                  </span>
+                  <strong>Chưa có hồ sơ trong tháng này</strong>
+                  <span>Hãy chọn tháng khác để xem số liệu.</span>
                 </div>
               ) : (
-                <div className="tkqt-chart-scroll">
-                  <div
-                    className="tkqt-chart"
-                    style={{
-                      minWidth: `${Math.max(
-                        360,
-                        cacPhongBan.length * 100
-                      )}px`,
-                    }}
-                  >
-                    {cacPhongBan.map((item) => (
-                      <div
-                        className="tkqt-chart-column"
-                        key={item.idPhongBan}
-                      >
-                        <div className="tkqt-chart-track">
-                          <div
-                            className="tkqt-chart-bar"
-                            style={{
-                              height: `${
-                                (Number(item.soHoSo) / giaTriLonNhat) * 100
-                              }%`,
-                            }}
-                            aria-label={`${item.tenPhongBan}: ${item.soHoSo} hồ sơ`}
-                          >
-                            <strong>{item.soHoSo}</strong>
-                          </div>
-                        </div>
-
-                        <span title={item.tenPhongBan}>
-                          {item.maPhongBan}
-                        </span>
-
-                        <small>{item.tenPhongBan}</small>
+                <ul className="tkqt-hbars" aria-label="Số hồ sơ theo phòng ban">
+                  {cacPhongBan.map((item) => (
+                    <li key={item.idPhongBan}>
+                      <div className="tkqt-hbar-label">
+                        <span title={item.tenPhongBan}>{item.tenPhongBan}</span>
+                        <small>{item.maPhongBan}</small>
                       </div>
-                    ))}
-                  </div>
-                </div>
+                      <div className="tkqt-hbar-track">
+                        <div
+                          className="tkqt-hbar"
+                          style={{
+                            width: `${
+                              (Number(item.soHoSo) / giaTriLonNhat) * 100
+                            }%`,
+                          }}
+                        />
+                      </div>
+                      <strong className="tkqt-hbar-value">
+                        {Number(item.soHoSo).toLocaleString("vi-VN")}
+                      </strong>
+                    </li>
+                  ))}
+                </ul>
               )}
             </section>
 
             <section className="tkqt-panel">
-              <h2>Phân bố trạng thái hồ sơ</h2>
-              <p className="tkqt-muted">
-                Trạng thái hiện tại của hồ sơ nộp trong tháng.
-              </p>
+              <div className="tkqt-panel-heading">
+                <h2>Phân bố trạng thái hồ sơ</h2>
+                <p className="tkqt-muted">
+                  Trạng thái hiện tại của hồ sơ nộp trong tháng.
+                </p>
+              </div>
 
               <div className="tkqt-table-wrap">
                 <table className="tkqt-table">
                   <thead>
                     <tr>
                       <th>Trạng thái</th>
+                      <th className="tkqt-col-bar">
+                        <span className="tkqt-sr-only">Tỷ trọng</span>
+                      </th>
                       <th>Số lượng</th>
                       <th>Tỷ lệ</th>
                     </tr>
@@ -340,12 +375,29 @@ export default function ThongKeQuanTri() {
 
                   <tbody>
                     {duLieu.hoSoTheoTrangThai.map((item) => (
-                      <tr key={item.trangThai}>
+                      <tr
+                        key={item.trangThai}
+                        className={Number(item.soHoSo) === 0 ? "is-zero" : ""}
+                      >
                         <td>
                           <span className="tkqt-state">
                             <i className={item.trangThai} />
                             {TRANG_THAI[item.trangThai] || item.trangThai}
                           </span>
+                        </td>
+
+                        <td className="tkqt-col-bar">
+                          <div className="tkqt-ratio" aria-hidden="true">
+                            <span
+                              className={item.trangThai}
+                              style={{
+                                width: `${Math.min(
+                                  100,
+                                  Math.max(0, Number(item.tyLe) || 0)
+                                )}%`,
+                              }}
+                            />
+                          </div>
                         </td>
 
                         <td>{item.soHoSo}</td>
@@ -362,6 +414,7 @@ export default function ThongKeQuanTri() {
                   <tfoot>
                     <tr>
                       <td>Tổng</td>
+                      <td className="tkqt-col-bar" />
                       <td>{duLieu.soHoSo}</td>
                       <td>{duLieu.soHoSo > 0 ? "100%" : "0%"}</td>
                     </tr>
@@ -372,13 +425,16 @@ export default function ThongKeQuanTri() {
           </div>
 
           <section className="tkqt-note">
-            <strong>Cách tính số liệu</strong>
-            <p>
-              Tin đang mở: đăng trong tháng, hiện đang mở và chưa hết hạn.
-              Hồ sơ: nộp trong tháng. Trúng tuyển: những hồ sơ đó hiện có
-              trạng thái Trúng tuyển. Phỏng vấn: lịch bắt đầu trong tháng,
-              không tính lịch đã hủy.
-            </p>
+            <Info size={18} aria-hidden="true" />
+            <div>
+              <strong>Cách tính số liệu</strong>
+              <p>
+                Tin đang mở: đăng trong tháng, hiện đang mở và chưa hết hạn.
+                Hồ sơ: nộp trong tháng. Trúng tuyển: những hồ sơ đó hiện có
+                trạng thái Trúng tuyển. Phỏng vấn: lịch bắt đầu trong tháng,
+                không tính lịch đã hủy.
+              </p>
+            </div>
           </section>
         </>
       ) : null}

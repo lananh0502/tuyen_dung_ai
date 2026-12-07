@@ -9,8 +9,13 @@ import {
   RefreshCw,
   ExternalLink,
   FileText,
+  CalendarCheck2,
+  CalendarX2,
 } from "lucide-react";
 import { api } from "../../services/apiClient";
+import { ngay, gio } from "../../utils/format";
+import usePhanTrang from "../../utils/usePhanTrang";
+import PhanTrang from "../../components/common/PhanTrang";
 import "./UngTuyen.css";
 import "./LichPhongVan.css";
 
@@ -27,18 +32,11 @@ function docNgay(value) {
 }
 
 function hienNgay(value) {
-  return docNgay(value)?.toLocaleDateString("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  }) || "—";
+  return docNgay(value) ? ngay(value) : "—";
 }
 
 function hienGio(value) {
-  return docNgay(value)?.toLocaleTimeString("vi-VN", {
-    hour: "2-digit",
-    minute: "2-digit",
-  }) || "—";
+  return docNgay(value) ? gio(value) : "—";
 }
 
 function linkHopHopLe(value) {
@@ -147,6 +145,8 @@ export default function LichPhongVan() {
         : batDauB - batDauA;
     });
 
+  const pt = usePhanTrang(danhSachHienThi, 10);
+
   const soSapToi = danhSach.filter((item) => (
     item.trangThai === "DA_LEN_LICH"
     && (docNgay(item.thoiGianBatDau)?.getTime() || 0) > hienTai
@@ -181,18 +181,21 @@ export default function LichPhongVan() {
 
       {!dangTai && !loi && (
         <div className="pv-summary">
-          <div>
-            <span>Sắp tới</span>
-            <strong>{soSapToi}</strong>
-          </div>
-          <div>
-            <span>Hoàn thành</span>
-            <strong>{soHoanThanh}</strong>
-          </div>
-          <div>
-            <span>Đã hủy</span>
-            <strong>{soDaHuy}</strong>
-          </div>
+          {[
+            [CalendarDays, "Sắp tới", soSapToi],
+            [CalendarCheck2, "Hoàn thành", soHoanThanh],
+            [CalendarX2, "Đã hủy", soDaHuy],
+          ].map(([Icon, nhan, so]) => (
+            <div key={nhan}>
+              <span className="pv-summary-icon">
+                <Icon size={20} />
+              </span>
+              <span className="pv-summary-text">
+                <span>{nhan}</span>
+                <strong>{so}</strong>
+              </span>
+            </div>
+          ))}
         </div>
       )}
 
@@ -204,7 +207,10 @@ export default function LichPhongVan() {
               aria-label="Tìm vị trí phỏng vấn"
               placeholder="Tìm vị trí phỏng vấn..."
               value={tuKhoa}
-              onChange={(event) => setTuKhoa(event.target.value)}
+              onChange={(event) => {
+                setTuKhoa(event.target.value);
+                pt.setTrang(0);
+              }}
             />
           </label>
 
@@ -212,7 +218,10 @@ export default function LichPhongVan() {
             className="ut-select"
             aria-label="Lọc trạng thái lịch"
             value={trangThai}
-            onChange={(event) => setTrangThai(event.target.value)}
+            onChange={(event) => {
+              setTrangThai(event.target.value);
+              pt.setTrang(0);
+            }}
           >
             <option value="">Tất cả trạng thái</option>
             {Object.entries(TRANG_THAI).map(([ma, ten]) => (
@@ -259,8 +268,9 @@ export default function LichPhongVan() {
             </Link>
           </div>
         ) : (
+          <>
           <div className="pv-list">
-            {danhSachHienThi.map((item) => (
+            {pt.phanTu.map((item) => (
               <TheLich
                 key={item.idLichPhongVan}
                 item={item}
@@ -271,6 +281,8 @@ export default function LichPhongVan() {
               />
             ))}
           </div>
+          <PhanTrang {...pt} donVi="lịch hẹn" />
+          </>
         )}
       </div>
     </section>

@@ -1,0 +1,472 @@
+/* Trang gioi thieu (GioiThieu.jsx) — tien to gt- */
+.gt {
+  --gt-ink: var(--ink, #2b201b);
+  --gt-soft: var(--ink-soft, #5d5049);
+  --gt-line: var(--line, #ebe2da);
+  color: var(--gt-ink);
+}
+
+.gt h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--gt-ink);
+}
+
+.gt section[id] {
+  scroll-margin-top: 88px;
+}
+
+.gt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+/* ---------- Hero ---------- */
+.gt-hero {
+  padding: 72px 0 64px;
+  background:
+    radial-gradient(700px 320px at 50% 0%, #fde3cf 0%, transparent 70%),
+    linear-gradient(180deg, #fbf6f1 0%, #f7f1eb 100%);
+  border-bottom: 1px solid var(--gt-line);
+  text-align: center;
+}
+
+.gt-hero h1 {
+  max-width: 18ch;
+  margin: 8px auto 16px;
+  font-size: clamp(32px, 4.4vw, 52px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--gt-ink);
+  text-wrap: balance;
+}
+
+.gt-hero p {
+  max-width: 62ch;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--gt-soft);
+}
+
+.gt-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.gt-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--gt-line);
+  border-radius: 999px;
+  background: white;
+  color: var(--gt-ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.gt-nav a svg {
+  color: var(--brand);
+}
+
+.gt-nav a:hover {
+  border-color: #e3b896;
+  color: var(--brand);
+}
+
+/* ---------- Khung muc ---------- */
+.gt .gt-section {
+  padding-top: 80px;
+}
+
+.gt .gt-last {
+  padding-bottom: 88px;
+}
+
+.gt-head {
+  max-width: 640px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.gt-head p {
+  margin: 8px 0 0;
+  color: var(--gt-soft);
+}
+
+/* ---------- Vai tro ---------- */
+.gt-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gt-role {
+  padding: 28px 24px;
+  border: 1px solid var(--gt-line);
+  border-radius: 16px;
+  background: white;
+  box-shadow: var(--shadow-card, none);
+}
+
+.gt-role-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--brand-soft, #fff1e7);
+  color: var(--brand);
+}
+
+.gt-role:nth-child(2) .gt-role-icon {
+  background: #e9eefb;
+  color: #3552a3;
+}
+
+.gt-role:nth-child(3) .gt-role-icon {
+  background: #e6f6ec;
+  color: #1f7a45;
+}
+
+.gt-role h3 {
+  margin: 18px 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gt-ink);
+}
+
+.gt-role > p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--gt-soft);
+}
+
+.gt-role ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--gt-line);
+  list-style: none;
+}
+
+.gt-role li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.gt-role li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid var(--brand);
+  border-bottom: 2px solid var(--brand);
+  transform: rotate(-45deg);
+}
+
+/* ---------- Quy trinh ---------- */
+.gt-band {
+  margin-top: 80px;
+  padding: 72px 0;
+  background: white;
+  border-block: 1px solid var(--gt-line);
+}
+
+.gt-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gt-flow::before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #3b6fd8, #d99a1e, #7c5cd6, #1b9a8f, #2f9a5c);
+  opacity: 0.35;
+}
+
+.gt-flow li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  --c: #3b6fd8;
+}
+
+.gt-flow li.gt-flow-SANG_LOC { --c: #c98612; }
+.gt-flow li.gt-flow-PHONG_VAN { --c: #7c5cd6; }
+.gt-flow li.gt-flow-DE_NGHI_TUYEN { --c: #1b8a80; }
+.gt-flow li.gt-flow-TRUNG_TUYEN { --c: #2f8a55; }
+
+.gt-flow-dot {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c);
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 0 0 6px white;
+}
+
+.gt-flow strong {
+  margin-top: 14px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 12%, white);
+  color: var(--c);
+  font-size: 14px;
+}
+
+.gt-flow p {
+  max-width: 22ch;
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--gt-soft);
+}
+
+.gt-exits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 820px;
+  margin: 40px auto 0;
+}
+
+.gt-exit {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--gt-line);
+  border-radius: 14px;
+  background: #fbf9f7;
+}
+
+.gt-exit svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.gt-exit-red svg,
+.gt-exit-red strong {
+  color: #c0392b;
+}
+
+.gt-exit-gray svg,
+.gt-exit-gray strong {
+  color: #6b625c;
+}
+
+.gt-exit p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--gt-soft);
+}
+
+/* ---------- AI ---------- */
+.gt-ai {
+  padding: 48px;
+  border-radius: 24px;
+  background: #2a1d17;
+  color: #cdbdb1;
+}
+
+.gt-ai > div:first-child {
+  max-width: 680px;
+}
+
+.gt-ai h2 {
+  color: white;
+}
+
+.gt-ai .gt-eyebrow {
+  color: #f2a675;
+}
+
+.gt .gt-ai > div:first-child p {
+  margin: 12px 0 0;
+  color: #cdbdb1;
+  line-height: 1.7;
+}
+
+.gt-ai-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.gt-ai-grid > div {
+  padding: 20px;
+  border: 1px solid #ffffff14;
+  border-radius: 14px;
+  background: #ffffff0a;
+}
+
+.gt-ai-grid svg {
+  color: #f2a675;
+}
+
+.gt-ai-grid strong {
+  display: block;
+  margin-top: 12px;
+  color: white;
+}
+
+.gt .gt-ai-grid p {
+  margin: 4px 0 0;
+  color: #cdbdb1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gt-ai-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f2a6751a;
+  color: #f4d9c6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.gt-ai-note svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #f2a675;
+}
+
+/* ---------- CTA ---------- */
+.gt-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 32px 40px;
+  border: 1px solid #f1d3bd;
+  border-radius: 20px;
+  background: var(--brand-soft, #fff1e7);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .gt-roles,
+  .gt-ai-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gt-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .gt-flow::before {
+    top: 20px;
+    bottom: 20px;
+    left: 19px;
+    right: auto;
+    width: 3px;
+    height: auto;
+    background: linear-gradient(180deg, #3b6fd8, #d99a1e, #7c5cd6, #1b9a8f, #2f9a5c);
+  }
+
+  .gt-flow li {
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 16px;
+    justify-items: start;
+    padding-bottom: 20px;
+    text-align: left;
+  }
+
+  .gt-flow-dot {
+    grid-row: span 2;
+  }
+
+  .gt-flow strong {
+    margin-top: 8px;
+  }
+
+  .gt-flow p {
+    max-width: none;
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gt-hero {
+    padding: 48px 0 40px;
+  }
+
+  .gt-hero p {
+    font-size: 15px;
+  }
+
+  .gt .gt-section {
+    padding-top: 56px;
+  }
+
+  .gt-band {
+    margin-top: 56px;
+    padding: 56px 0;
+  }
+
+  .gt-exits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gt-ai,
+  .gt-cta {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+
+  .gt-cta .btn {
+    width: 100%;
+  }
+
+  .gt .gt-last {
+    padding-bottom: 64px;
+  }
+}

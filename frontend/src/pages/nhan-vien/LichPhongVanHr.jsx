@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import {
   CalendarDays,
+  CalendarPlus,
   ChevronLeft,
   ChevronRight,
   RefreshCw,
+  Clock,
+  MapPin,
+  Video,
+  UserRound,
+  ExternalLink,
 } from "lucide-react";
 import { api } from "../../services/apiClient";
 import { useAuth } from "../../contexts/useAuth";
+import { gio, ngay as dinhDangNgay } from "../../utils/format";
+import usePhanTrang from "../../utils/usePhanTrang";
+import PhanTrang from "../../components/common/PhanTrang";
+import { TheTrangThai } from "../../components/hr/HrChung";
 import "./LichPhongVanHr.css";
 
 const TEN_TRANG_THAI = {
@@ -32,21 +42,6 @@ function ngayLocal(date) {
   const thang = String(date.getMonth() + 1).padStart(2, "0");
   const ngay = String(date.getDate()).padStart(2, "0");
   return `${nam}-${thang}-${ngay}`;
-}
-
-function ngayGio(value) {
-  if (!value) return "—";
-
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "—"
-    : date.toLocaleString("vi-VN", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      });
 }
 
 function linkHopLe(value) {
@@ -166,6 +161,14 @@ export default function LichPhongVanHr() {
   const soNgay = new Date(nam, thangSo + 1, 0).getDate();
   const oTrong = (new Date(nam, thangSo, 1).getDay() + 6) % 7;
   const soO = Math.ceil((oTrong + soNgay) / 7) * 7;
+  const ngayHomNay = ngayLocal(new Date(hienTai));
+
+  const pt = usePhanTrang(lichHienThi, 10);
+
+  function chonNgay(value) {
+    setNgayChon(value);
+    pt.setTrang(0);
+  }
 
   function capNhat(event) {
     const { name, value } = event.target;
@@ -258,6 +261,7 @@ export default function LichPhongVanHr() {
       setNgayChon(ngay);
       setThang(new Date(date.getFullYear(), date.getMonth(), 1));
       setBoLoc("");
+      pt.setTrang(0);
       setLanTai((value) => value + 1);
     } catch (error) {
       setLoiForm(error.message || "Không tạo được lịch phỏng vấn.");
@@ -307,44 +311,49 @@ export default function LichPhongVanHr() {
 
   return (
     <div className="hrpv-page">
-      <div className="hrpv-heading">
+      <div className="hrpv-heading hr-head">
         <div>
           <h1>Lịch phỏng vấn</h1>
           <p>Quản lý lịch bạn tạo hoặc được phân công phỏng vấn.</p>
         </div>
         <button
-          className="hrpv-btn hrpv-outline"
+          type="button"
+          className="hr-btn"
           disabled={dangTai || dangXuLy}
           onClick={() => setLanTai((value) => value + 1)}
         >
-          <RefreshCw size={17} /> Làm mới
+          <RefreshCw size={16} /> Làm mới
         </button>
       </div>
 
-      {loi && <div className="hrpv-message error" role="alert">{loi}</div>}
+      {loi && <div className="hr-alert hr-alert-error hrpv-alert" role="alert">{loi}</div>}
       {thongBao && (
-        <div className="hrpv-message success" role="status">{thongBao}</div>
+        <div className="hr-alert hr-alert-success hrpv-alert" role="status">{thongBao}</div>
       )}
 
       <div className="hrpv-top">
-        <section className="hrpv-panel">
+        <section className="hrpv-box hrpv-cal-box">
           <div className="hrpv-calendar-heading">
-            <button
-              aria-label="Tháng trước"
-              onClick={() => setThang(new Date(nam, thangSo - 1, 1))}
-            >
-              <ChevronLeft size={19} />
-            </button>
-            <h2>Tháng {thangSo + 1} / {nam}</h2>
-            <button
-              aria-label="Tháng sau"
-              onClick={() => setThang(new Date(nam, thangSo + 1, 1))}
-            >
-              <ChevronRight size={19} />
-            </button>
+            <h2>Tháng {thangSo + 1}, {nam}</h2>
+            <div>
+              <button
+                type="button"
+                aria-label="Tháng trước"
+                onClick={() => setThang(new Date(nam, thangSo - 1, 1))}
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                aria-label="Tháng sau"
+                onClick={() => setThang(new Date(nam, thangSo + 1, 1))}
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
           </div>
 
-          <div className="hrpv-calendar">
+          <div className="hrpv-month">
             {["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((ten) => (
               <span className="hrpv-weekday" key={ten}>{ten}</span>
             ))}
@@ -357,46 +366,63 @@ export default function LichPhongVanHr() {
 
               const ngay = ngayLocal(new Date(nam, thangSo, ngaySo));
               const soLich = soLichTheoNgay.get(ngay) || 0;
-              const homNay = ngay === ngayLocal(new Date());
+              const homNay = ngay === ngayHomNay;
 
               return (
                 <button
+                  type="button"
                   key={index}
                   className={[
-                    "hrpv-day",
+                    "hrpv-cell",
                     ngayChon === ngay ? "selected" : "",
                     homNay ? "today" : "",
+                    soLich > 0 ? "has" : "",
                   ].join(" ")}
                   aria-label={`${ngaySo}/${thangSo + 1}/${nam}, ${soLich} lịch`}
                   aria-pressed={ngayChon === ngay}
-                  onClick={() => setNgayChon(ngay)}
+                  title={soLich > 0 ? `${soLich} lịch` : undefined}
+                  onClick={() => chonNgay(ngay)}
                 >
                   {ngaySo}
-                  {soLich > 0 && <small>{soLich} lịch</small>}
+                  {soLich > 0 && <i>{soLich > 1 ? soLich : ""}</i>}
                 </button>
               );
             })}
           </div>
 
+          <div className="hrpv-legend">
+            <span><i className="hrpv-legend-dot" /> Có lịch</span>
+            <span><i className="hrpv-legend-today" /> Hôm nay</span>
+          </div>
+
           <button
-            className="hrpv-btn hrpv-outline hrpv-full"
-            onClick={() => setNgayChon("")}
+            type="button"
+            className="hr-btn hr-btn-block"
+            disabled={!ngayChon}
+            onClick={() => chonNgay("")}
           >
             Xem lịch tất cả các ngày
           </button>
         </section>
 
-        <section className="hrpv-panel">
+        <section className="hrpv-box hrpv-list-box">
           <div className="hrpv-list-heading">
-            <h2>
-              {ngayChon
-                ? `Lịch ngày ${ngayChon.split("-").reverse().join("/")}`
-                : "Danh sách lịch"}
-            </h2>
+            <div>
+              <h2>
+                {ngayChon
+                  ? `Lịch ngày ${ngayChon.split("-").reverse().join("/")}`
+                  : "Tất cả lịch phỏng vấn"}
+              </h2>
+              <p>{lichHienThi.length} buổi phỏng vấn</p>
+            </div>
             <select
+              className="hr-control hrpv-filter"
               aria-label="Lọc trạng thái lịch"
               value={boLoc}
-              onChange={(event) => setBoLoc(event.target.value)}
+              onChange={(event) => {
+                setBoLoc(event.target.value);
+                pt.setTrang(0);
+              }}
             >
               <option value="">Tất cả trạng thái</option>
               {Object.entries(TEN_TRANG_THAI).map(([value, ten]) => (
@@ -405,117 +431,165 @@ export default function LichPhongVanHr() {
             </select>
           </div>
 
-          {dangTai ? (
-            <p className="hrpv-empty">Đang tải lịch...</p>
+          {dangTai && lich.length === 0 ? (
+            <div className="hr-empty">Đang tải lịch...</div>
           ) : lichHienThi.length === 0 ? (
-            <p className="hrpv-empty">Chưa có lịch phù hợp.</p>
-          ) : (
-            <div className="hrpv-agenda">
-              {lichHienThi.map((item) => {
-                const hs = mapHoSo.get(String(item.idHoSoUngTuyen));
-                const idHienTai = String(user.idNguoiDung);
-                const dangLenLich = item.trangThai === "DA_LEN_LICH";
-
-                const duocHuy = dangLenLich &&
-                  String(item.idNguoiTao) === idHienTai;
-
-                const duocHoanThanh = dangLenLich &&
-                  String(item.idNguoiPhongVan) === idHienTai &&
-                  new Date(item.thoiGianKetThuc).getTime() <= hienTai;
-
-                const link = linkHopLe(item.duongDanCuocHop);
-
-                return (
-                  <article className="hrpv-card" key={item.idLichPhongVan}>
-                    <div className="hrpv-card-heading">
-                      <strong>
-                        {hs?.hoTen || `Hồ sơ #${item.idHoSoUngTuyen}`}
-                      </strong>
-                      <span className={`hrpv-status ${item.trangThai}`}>
-                        {TEN_TRANG_THAI[item.trangThai]}
-                      </span>
-                    </div>
-
-                    {hs?.tieuDeTin && <p>{hs.tieuDeTin}</p>}
-
-                    <div className="hrpv-meta">
-                      <span>Lịch #{item.idLichPhongVan} · Vòng {item.soVong}</span>
-                      <span>Bắt đầu: {ngayGio(item.thoiGianBatDau)}</span>
-                      <span>Kết thúc: {ngayGio(item.thoiGianKetThuc)}</span>
-                      <span>
-                        Người phỏng vấn: {
-                          mapNguoi.get(String(item.idNguoiPhongVan)) ||
-                          `#${item.idNguoiPhongVan}`
-                        }
-                      </span>
-                      <span>
-                        {item.hinhThuc === "TRUC_TUYEN"
-                          ? "Hình thức: Trực tuyến"
-                          : `Địa điểm: ${item.diaDiem || "—"}`}
-                      </span>
-                    </div>
-
-                    {item.huongDan && (
-                      <p className="hrpv-guidance">{item.huongDan}</p>
-                    )}
-
-                    <div className="hrpv-actions">
-                      {item.hinhThuc === "TRUC_TUYEN" &&
-                        link && dangLenLich && (
-                          <a
-                            className="hrpv-btn hrpv-outline"
-                            href={link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            Mở cuộc họp
-                          </a>
-                        )}
-
-                      {duocHoanThanh && (
-                        <button
-                          className="hrpv-btn hrpv-primary"
-                          disabled={dangXuLy || dangTai}
-                          onClick={() => doiTrangThai(item, "hoan-thanh")}
-                        >
-                          Hoàn thành
-                        </button>
-                      )}
-
-                      {duocHuy && (
-                        <button
-                          className="hrpv-btn hrpv-danger"
-                          disabled={dangXuLy || dangTai}
-                          onClick={() => doiTrangThai(item, "huy")}
-                        >
-                          Hủy lịch
-                        </button>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
+            <div className="hr-empty">
+              <span className="hr-empty-icon">
+                <CalendarDays size={22} />
+              </span>
+              <strong>Chưa có lịch phù hợp</strong>
+              <p>
+                {ngayChon
+                  ? "Ngày này chưa có buổi phỏng vấn nào."
+                  : "Tạo lịch mới ở biểu mẫu bên dưới."}
+              </p>
             </div>
+          ) : (
+            <>
+              <div className="hrpv-agenda">
+                {pt.phanTu.map((item) => {
+                  const hs = mapHoSo.get(String(item.idHoSoUngTuyen));
+                  const idHienTai = String(user.idNguoiDung);
+                  const dangLenLich = item.trangThai === "DA_LEN_LICH";
+
+                  const duocHuy = dangLenLich &&
+                    String(item.idNguoiTao) === idHienTai;
+
+                  const duocHoanThanh = dangLenLich &&
+                    String(item.idNguoiPhongVan) === idHienTai &&
+                    new Date(item.thoiGianKetThuc).getTime() <= hienTai;
+
+                  const link = linkHopLe(item.duongDanCuocHop);
+                  const batDau = new Date(item.thoiGianBatDau);
+                  const coNgay = !Number.isNaN(batDau.getTime());
+                  const trucTuyen = item.hinhThuc === "TRUC_TUYEN";
+
+                  return (
+                    <article
+                      className={`hrpv-item hrpv-item-${item.trangThai}`}
+                      key={item.idLichPhongVan}
+                    >
+                      <div className="hrpv-date" aria-hidden="true">
+                        <strong>
+                          {coNgay ? String(batDau.getDate()).padStart(2, "0") : "--"}
+                        </strong>
+                        <small>{coNgay ? `Th${batDau.getMonth() + 1}` : ""}</small>
+                        <span>{coNgay ? batDau.getFullYear() : ""}</span>
+                      </div>
+
+                      <div className="hrpv-item-body">
+                        <div className="hrpv-item-title">
+                          <strong>
+                            {hs?.hoTen || `Hồ sơ #${item.idHoSoUngTuyen}`}
+                          </strong>
+                          <TheTrangThai
+                            ma={item.trangThai}
+                            ten={TEN_TRANG_THAI[item.trangThai]}
+                            nho
+                          />
+                        </div>
+
+                        <p className="hrpv-job">
+                          {hs?.tieuDeTin || "Lịch bạn được phân công"}
+                          <span> · Vòng {item.soVong} · Lịch #{item.idLichPhongVan}</span>
+                        </p>
+
+                        <div className="hrpv-meta">
+                          <span>
+                            <Clock size={13} />
+                            {dinhDangNgay(item.thoiGianBatDau)}
+                            {", "}
+                            {gio(item.thoiGianBatDau)} – {gio(item.thoiGianKetThuc)}
+                          </span>
+                          <span>
+                            <UserRound size={13} />
+                            {mapNguoi.get(String(item.idNguoiPhongVan)) ||
+                              `#${item.idNguoiPhongVan}`}
+                          </span>
+                          <span>
+                            {trucTuyen ? <Video size={13} /> : <MapPin size={13} />}
+                            {trucTuyen ? "Trực tuyến" : item.diaDiem || "—"}
+                          </span>
+                        </div>
+
+                        {item.huongDan && (
+                          <p className="hrpv-guidance">{item.huongDan}</p>
+                        )}
+                      </div>
+
+                      {((trucTuyen && link && dangLenLich) ||
+                        duocHoanThanh ||
+                        duocHuy) && (
+                        <div className="hrpv-actions">
+                          {trucTuyen && link && dangLenLich && (
+                            <a
+                              className="hr-btn hr-btn-sm"
+                              href={link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink size={14} />
+                              Mở cuộc họp
+                            </a>
+                          )}
+
+                          {duocHoanThanh && (
+                            <button
+                              type="button"
+                              className="hr-btn hr-btn-sm hr-btn-primary"
+                              disabled={dangXuLy || dangTai}
+                              onClick={() => doiTrangThai(item, "hoan-thanh")}
+                            >
+                              Hoàn thành
+                            </button>
+                          )}
+
+                          {duocHuy && (
+                            <button
+                              type="button"
+                              className="hr-btn hr-btn-sm hr-btn-danger"
+                              disabled={dangXuLy || dangTai}
+                              onClick={() => doiTrangThai(item, "huy")}
+                            >
+                              Hủy lịch
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+              <PhanTrang {...pt} donVi="lịch" />
+            </>
           )}
         </section>
       </div>
 
-      <section className="hrpv-panel hrpv-create">
-        <h2><CalendarDays size={20} /> Tạo lịch phỏng vấn</h2>
-        <p className="hrpv-note">
-          Chỉ chọn hồ sơ đang ở trạng thái Phỏng vấn.
-          Số vòng đã có lịch, kể cả đã hủy, không được dùng lại.
-        </p>
+      <section className="hrpv-box hrpv-form-box">
+        <div className="hrpv-form-head">
+          <span className="hrpv-form-icon">
+            <CalendarPlus size={18} />
+          </span>
+          <div>
+            <h2>Tạo lịch phỏng vấn</h2>
+            <p>
+              Chỉ chọn hồ sơ đang ở trạng thái Phỏng vấn.
+              Số vòng đã có lịch, kể cả đã hủy, không được dùng lại.
+            </p>
+          </div>
+        </div>
 
         {loiForm && (
-          <div className="hrpv-message error" role="alert">{loiForm}</div>
+          <div className="hr-alert hr-alert-error hrpv-alert" role="alert">{loiForm}</div>
         )}
 
         <form onSubmit={taoLich}>
           <fieldset disabled={dangXuLy || dangTai || Boolean(loi)}>
             <div className="hrpv-form-grid">
-              <label>
-                Hồ sơ ứng tuyển *
+              <label className="hr-field hrpv-span-2">
+                <span>Hồ sơ ứng tuyển *</span>
                 <select
                   required
                   name="idHoSoUngTuyen"
@@ -536,8 +610,8 @@ export default function LichPhongVanHr() {
                 </select>
               </label>
 
-              <label>
-                Người phỏng vấn *
+              <label className="hr-field">
+                <span>Người phỏng vấn *</span>
                 <select
                   required
                   name="idNguoiPhongVan"
@@ -553,8 +627,8 @@ export default function LichPhongVanHr() {
                 </select>
               </label>
 
-              <label>
-                Số vòng *
+              <label className="hr-field">
+                <span>Số vòng *</span>
                 <input
                   required
                   type="number"
@@ -567,8 +641,30 @@ export default function LichPhongVanHr() {
                 />
               </label>
 
-              <label>
-                Hình thức *
+              <label className="hr-field">
+                <span>Bắt đầu *</span>
+                <input
+                  required
+                  type="datetime-local"
+                  name="thoiGianBatDau"
+                  value={form.thoiGianBatDau}
+                  onChange={capNhat}
+                />
+              </label>
+
+              <label className="hr-field">
+                <span>Kết thúc *</span>
+                <input
+                  required
+                  type="datetime-local"
+                  name="thoiGianKetThuc"
+                  value={form.thoiGianKetThuc}
+                  onChange={capNhat}
+                />
+              </label>
+
+              <label className="hr-field">
+                <span>Hình thức *</span>
                 <select
                   name="hinhThuc"
                   value={form.hinhThuc}
@@ -579,31 +675,9 @@ export default function LichPhongVanHr() {
                 </select>
               </label>
 
-              <label>
-                Bắt đầu *
-                <input
-                  required
-                  type="datetime-local"
-                  name="thoiGianBatDau"
-                  value={form.thoiGianBatDau}
-                  onChange={capNhat}
-                />
-              </label>
-
-              <label>
-                Kết thúc *
-                <input
-                  required
-                  type="datetime-local"
-                  name="thoiGianKetThuc"
-                  value={form.thoiGianKetThuc}
-                  onChange={capNhat}
-                />
-              </label>
-
               {form.hinhThuc === "TRUC_TUYEN" ? (
-                <label className="hrpv-wide">
-                  Đường dẫn cuộc họp *
+                <label className="hr-field">
+                  <span>Đường dẫn cuộc họp *</span>
                   <input
                     required
                     type="url"
@@ -615,8 +689,8 @@ export default function LichPhongVanHr() {
                   />
                 </label>
               ) : (
-                <label className="hrpv-wide">
-                  Địa điểm *
+                <label className="hr-field">
+                  <span>Địa điểm *</span>
                   <input
                     required
                     maxLength={255}
@@ -628,8 +702,8 @@ export default function LichPhongVanHr() {
                 </label>
               )}
 
-              <label className="hrpv-wide">
-                Hướng dẫn
+              <label className="hr-field hrpv-wide">
+                <span>Hướng dẫn</span>
                 <textarea
                   rows={3}
                   maxLength={5000}
@@ -651,7 +725,7 @@ export default function LichPhongVanHr() {
             <div className="hrpv-form-actions">
               <button
                 type="button"
-                className="hrpv-btn hrpv-outline"
+                className="hr-btn"
                 onClick={() => {
                   setForm({ ...FORM_MOI });
                   setLoiForm("");
@@ -661,7 +735,7 @@ export default function LichPhongVanHr() {
               </button>
               <button
                 type="submit"
-                className="hrpv-btn hrpv-primary"
+                className="hr-btn hr-btn-primary"
                 disabled={
                   hoSoDuocChon.length === 0 || nguoiPhongVan.length === 0
                 }

@@ -4,16 +4,43 @@ export const workTypes = {
   THUC_TAP: "Thực tập",
   HOP_DONG: "Hợp đồng",
 };
-export function dateTime(value) {
-  if (!value) return "Chưa cập nhật";
+function docNgay(value) {
+  if (!value) return null;
   const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "Chưa cập nhật"
-    : new Intl.DateTimeFormat("vi-VN", {
-        dateStyle: "medium",
-        timeStyle: "short",
-      }).format(date);
+  return Number.isNaN(date.getTime()) ? null : date;
 }
+const hai = (n) => String(n).padStart(2, "0");
+
+// Dinh dang chung cho toan bo giao dien: 05/12/2026 19:52
+export function dateTime(value) {
+  const d = docNgay(value);
+  return d ? `${ngay(d)} ${gio(d)}` : "Chưa cập nhật";
+}
+
+// 05/12/2026
+export function ngay(value) {
+  const d = docNgay(value);
+  return d
+    ? `${hai(d.getDate())}/${hai(d.getMonth() + 1)}/${d.getFullYear()}`
+    : "Chưa cập nhật";
+}
+
+// 19:52
+export function gio(value) {
+  const d = docNgay(value);
+  return d ? `${hai(d.getHours())}:${hai(d.getMinutes())}` : "--:--";
+}
+
+// "Còn 5 ngày", "Hết hạn hôm nay", "Đã hết hạn"
+export function conLai(value) {
+  const d = docNgay(value);
+  if (!d) return "";
+  const ngayCon = Math.ceil((d.getTime() - Date.now()) / 86400000);
+  if (ngayCon < 0) return "Đã hết hạn";
+  if (ngayCon === 0) return "Hết hạn hôm nay";
+  return `Còn ${ngayCon} ngày`;
+}
+
 export function salary(job) {
   const a = job.luongToiThieu,
     b = job.luongToiDa;

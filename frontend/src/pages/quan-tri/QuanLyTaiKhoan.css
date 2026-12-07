@@ -1,6 +1,10 @@
 .qltk-page {
+  --qltk-ink: var(--ink, #2b201b);
+  --qltk-muted: #6b5e56;
+  --qltk-line: var(--line, #ebe2da);
   display: grid;
-  gap: 22px;
+  gap: 20px;
+  color: var(--qltk-ink);
 }
 
 .qltk-heading,
@@ -13,33 +17,41 @@
 }
 
 .qltk-heading h1 {
-  margin: 0 0 8px;
-  font-size: 28px;
+  margin: 0 0 6px;
 }
 
 .qltk-heading p,
 .qltk-muted,
 .qltk-count {
-  color: #64748b;
+  color: var(--qltk-muted);
 }
 
 .qltk-heading p {
   margin: 0;
 }
 
+/* Nut */
 .qltk-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 14px;
+  min-height: 40px;
+  padding: 8px 14px;
   border: 1px solid transparent;
-  border-radius: 9px;
+  border-radius: 10px;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.qltk-btn.small {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 13px;
 }
 
 .qltk-btn.primary {
@@ -47,20 +59,39 @@
   color: #fff;
 }
 
+.qltk-btn.primary:hover:not(:disabled) {
+  background: #8f310f;
+}
+
 .qltk-btn.outline {
   background: #fff;
-  color: #475569;
-  border-color: #efdfd3;
+  color: #4a3d36;
+  border-color: var(--qltk-line);
+}
+
+.qltk-btn.outline:hover:not(:disabled) {
+  border-color: #d8c6b8;
+  background: #fbf8f5;
 }
 
 .qltk-btn.danger {
-  background: #fef2f2;
+  background: #fff;
+  border-color: #f3d0d0;
   color: #b91c1c;
 }
 
+.qltk-btn.danger:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
 .qltk-btn.unlock {
-  background: #f0fdf4;
+  background: #fff;
+  border-color: #bfe6cd;
   color: #15803d;
+}
+
+.qltk-btn.unlock:hover:not(:disabled) {
+  background: #f0fdf4;
 }
 
 .qltk-btn:disabled,
@@ -69,35 +100,73 @@
   cursor: not-allowed;
 }
 
+/* The so lieu */
 .qltk-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
-.qltk-stat,
-.qltk-panel,
-.qltk-dialog {
+.qltk-page .qltk-stat {
+  --qltk-accent: #a83b12;
+  --qltk-accent-bg: #fff1e7;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
   background: #fff;
-  color: #2b201b;
-  border: 1px solid #efdfd3;
-  border-radius: 15px;
+  border: 1px solid var(--qltk-line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
 }
 
-.qltk-stat {
-  padding: 22px;
+.qltk-page .qltk-stat--hr {
+  --qltk-accent: #0e7490;
+  --qltk-accent-bg: #e6f6f8;
 }
 
-.qltk-stat span {
-  display: block;
-  color: #64748b;
-  font-size: 14px;
+.qltk-page .qltk-stat--candidate {
+  --qltk-accent: #b45309;
+  --qltk-accent-bg: #fef3e2;
+}
+
+.qltk-page .qltk-stat--locked {
+  --qltk-accent: #b91c1c;
+  --qltk-accent-bg: #fdecec;
+}
+
+.qltk-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--qltk-accent-bg);
+  color: var(--qltk-accent);
 }
 
 .qltk-stat strong {
   display: block;
-  margin-top: 12px;
-  font-size: 30px;
+  font-size: 26px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.qltk-stat div > span {
+  display: block;
+  margin-top: 4px;
+  color: var(--qltk-muted);
+  font-size: 13px;
+}
+
+/* Bang */
+.qltk-panel,
+.qltk-dialog {
+  background: #fff;
+  color: var(--qltk-ink);
+  border: 1px solid var(--qltk-line);
+  border-radius: 16px;
 }
 
 .qltk-panel {
@@ -106,18 +175,20 @@
 }
 
 .qltk-section-heading h2 {
-  display: flex;
-  align-items: center;
-  gap: 9px;
   margin: 0;
   font-size: 18px;
+}
+
+.qltk-count {
+  margin: 4px 0 0;
+  font-size: 13px;
 }
 
 .qltk-filters {
   display: grid;
   grid-template-columns: minmax(220px, 1fr) 220px 180px;
   gap: 12px;
-  margin-top: 22px;
+  margin: 20px 0 16px;
 }
 
 .qltk-search {
@@ -126,40 +197,45 @@
   gap: 10px;
   padding: 0 12px;
   background: #fff;
-  border: 1px solid #efdfd3;
-  border-radius: 9px;
-  color: #94a3b8;
+  border: 1px solid var(--qltk-line);
+  border-radius: 10px;
+  color: #9a8b80;
+}
+
+.qltk-search:focus-within {
+  border-color: #c98a68;
 }
 
 .qltk-search input {
   width: 100%;
   min-width: 0;
-  padding: 12px 0;
+  padding: 10px 0;
   border: 0;
+  outline: none;
   background: transparent;
-  color: #2b201b;
+  color: var(--qltk-ink);
   font: inherit;
+  font-size: 14px;
 }
 
 .qltk-filters select,
 .qltk-dialog input {
   width: 100%;
-  padding: 12px;
-  border: 1px solid #efdfd3;
-  border-radius: 9px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--qltk-line);
+  border-radius: 10px;
   background: #fff;
-  color: #2b201b;
+  color: var(--qltk-ink);
   font: inherit;
+  font-size: 14px;
   box-sizing: border-box;
-}
-
-.qltk-count {
-  font-size: 13px;
-  margin: 18px 0;
 }
 
 .qltk-table-wrap {
   overflow-x: auto;
+  border: 1px solid var(--qltk-line);
+  border-radius: 12px;
 }
 
 .qltk-table {
@@ -170,86 +246,208 @@
 }
 
 .qltk-table th {
-  padding: 13px 14px;
-  background: #fffbf7;
-  color: #64748b;
+  padding: 11px 16px;
+  color: #7a6a5f;
   font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   white-space: nowrap;
+  border-bottom: 1px solid var(--qltk-line);
 }
 
 .qltk-table td {
-  padding: 16px 14px;
-  border-bottom: 1px solid #f9f1e9;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f3ece6;
+  vertical-align: middle;
 }
 
-.qltk-table td strong,
-.qltk-table td small {
+.qltk-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.qltk-table .qltk-col-action {
+  text-align: right;
+  width: 1%;
+  white-space: nowrap;
+}
+
+.qltk-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.qltk-user strong,
+.qltk-user small {
   display: block;
 }
 
-.qltk-table td small {
-  margin-top: 5px;
-  color: #64748b;
+.qltk-user strong {
+  font-weight: 600;
+}
+
+.qltk-user small {
+  margin-top: 2px;
+  color: var(--qltk-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.qltk-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fef3e2;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.qltk-avatar.NHAN_VIEN_TUYEN_DUNG {
+  background: #e6f6f8;
+  color: #0e7490;
+}
+
+.qltk-avatar.QUAN_TRI {
+  background: #fff1e7;
+  color: #a83b12;
+}
+
+.qltk-id {
+  color: var(--qltk-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .qltk-role,
 .qltk-status {
-  display: inline-block;
-  padding: 6px 10px;
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .qltk-role {
-  background: #fff2e7;
-  color: #82300f;
+  background: #fef3e2;
+  color: #92400e;
 }
 
 .qltk-role.QUAN_TRI {
-  background: #f5f3ff;
-  color: #6d28d9;
+  background: #fff1e7;
+  color: #a83b12;
 }
 
 .qltk-role.NHAN_VIEN_TUYEN_DUNG {
-  background: #ecfeff;
+  background: #e6f6f8;
   color: #0e7490;
 }
 
+.qltk-status {
+  padding-left: 8px;
+}
+
+.qltk-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
 .qltk-status.HOAT_DONG {
-  background: #f0fdf4;
+  background: #ecfdf3;
   color: #15803d;
 }
 
 .qltk-status.BI_KHOA {
-  background: #fef2f2;
+  background: #fdecec;
   color: #b91c1c;
 }
 
+.qltk-protected {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+/* Trang thai rong / dang tai */
 .qltk-empty {
-  padding: 28px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 48px 16px;
   text-align: center;
-  color: #64748b;
+  color: var(--qltk-muted);
+  font-size: 14px;
+}
+
+.qltk-empty strong {
+  color: var(--qltk-ink);
+  font-size: 15px;
+}
+
+.qltk-empty .qltk-btn {
+  margin-top: 10px;
+}
+
+.qltk-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: #f5efea;
+  color: #8a7a6e;
+}
+
+.qltk-spinner {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 6px;
+  border: 3px solid #f0e3d9;
+  border-top-color: #a83b12;
+  border-radius: 50%;
+  animation: qltk-spin 0.8s linear infinite;
+}
+
+@keyframes qltk-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .qltk-message {
   margin: 0;
-  padding: 14px 16px;
+  padding: 12px 16px;
   border-radius: 10px;
   overflow-wrap: anywhere;
+  font-size: 14px;
 }
 
 .qltk-message.error {
   background: #fef2f2;
+  border: 1px solid #f7d4d4;
   color: #b91c1c;
 }
 
 .qltk-message.success {
   background: #f0fdf4;
+  border: 1px solid #c9ecd5;
   color: #15803d;
 }
 
+/* Hop thoai tao tai khoan */
 .qltk-overlay {
   position: fixed;
   inset: 0;
@@ -258,40 +456,95 @@
   place-items: center;
   padding: 24px;
   overflow-y: auto;
-  background: rgb(15 23 42 / 45%);
+  background: rgb(36 26 21 / 45%);
 }
 
 .qltk-dialog {
+  display: grid;
+  gap: 18px;
   width: min(100%, 520px);
   max-height: calc(100dvh - 48px);
   overflow-y: auto;
-  padding: 26px;
+  padding: 24px;
   box-sizing: border-box;
-  box-shadow: 0 20px 70px rgb(15 23 42 / 20%);
+  box-shadow: 0 20px 70px rgb(36 26 21 / 22%);
+}
+
+.qltk-dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.qltk-dialog-heading > div {
+  flex: 1;
+}
+
+.qltk-dialog-heading h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.qltk-dialog-heading p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.qltk-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #fff1e7;
+  color: #a83b12;
 }
 
 .qltk-close {
   display: grid;
   place-items: center;
-  padding: 5px;
+  padding: 6px;
   border: 0;
+  border-radius: 8px;
   background: transparent;
-  color: #64748b;
+  color: #7a6a5f;
   cursor: pointer;
+}
+
+.qltk-close:hover:not(:disabled) {
+  background: #f5efea;
 }
 
 .qltk-dialog fieldset {
   display: grid;
   gap: 16px;
   min-width: 0;
-  margin: 20px 0 0;
+  margin: 0;
   padding: 0;
   border: 0;
 }
 
+.qltk-form-group {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--qltk-line);
+  border-radius: 12px;
+  background: #fcfaf8;
+}
+
+.qltk-form-group-title {
+  color: #7a6a5f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .qltk-dialog label {
   display: grid;
-  gap: 8px;
+  gap: 6px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -300,7 +553,6 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 8px;
 }
 
 @media (max-width: 1100px) {
@@ -317,18 +569,108 @@
   }
 }
 
-@media (max-width: 600px) {
-  .qltk-stats,
-  .qltk-filters {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .qltk-stats {
+    gap: 12px;
   }
 
-  .qltk-panel,
+  .qltk-page .qltk-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .qltk-stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .qltk-stat strong {
+    font-size: 22px;
+  }
+
+  .qltk-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .qltk-panel {
+    padding: 16px;
+  }
+
   .qltk-dialog {
     padding: 18px;
   }
 
-  .qltk-heading h1 {
-    font-size: 24px;
+  .qltk-heading .qltk-btn.primary {
+    width: 100%;
   }
+
+  /* Bang chuyen thanh danh sach the */
+  .qltk-table-wrap {
+    overflow: visible;
+    border: 0;
+  }
+
+  .qltk-table thead {
+    display: none;
+  }
+
+  .qltk-table,
+  .qltk-table tbody {
+    display: block;
+  }
+
+  .qltk-table tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  .qltk-table tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px 8px;
+    padding: 14px;
+    border: 1px solid var(--qltk-line);
+    border-radius: 12px;
+  }
+
+  .qltk-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .qltk-table td:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .qltk-user {
+    min-width: 0;
+  }
+
+  .qltk-table .qltk-id {
+    display: none;
+  }
+
+  .qltk-table .qltk-col-action {
+    width: auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .qltk-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Vien focus dat o khung tim kiem thay vi o input ben trong */
+.qltk-page .qltk-search input:focus-visible {
+  outline: none;
+}
+
+.qltk-page .qltk-search:focus-within {
+  border-color: #a83b12;
+  box-shadow: 0 0 0 3px #a83b1222;
 }

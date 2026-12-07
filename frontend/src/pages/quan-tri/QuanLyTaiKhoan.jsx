@@ -7,9 +7,14 @@ import {
   LockKeyhole,
   UnlockKeyhole,
   X,
+  BriefcaseBusiness,
+  UserRound,
+  SearchX,
 } from "lucide-react";
 
 import { api } from "../../services/apiClient";
+import usePhanTrang from "../../utils/usePhanTrang";
+import PhanTrang from "../../components/common/PhanTrang";
 import "./QuanLyTaiKhoan.css";
 
 const VAI_TRO = {
@@ -17,6 +22,20 @@ const VAI_TRO = {
   NHAN_VIEN_TUYEN_DUNG: "Nhân viên tuyển dụng",
   QUAN_TRI: "Quản trị",
 };
+
+const TRANG_THAI_TK = {
+  HOAT_DONG: "Hoạt động",
+  BI_KHOA: "Bị khóa",
+};
+
+// Chu viet tat tu ho ten: chu dau cua tu dau va tu cuoi ("Le Thi Trang" -> "LT")
+function chuVietTat(hoTen) {
+  const tu = (hoTen || "").trim().split(/\s+/).filter(Boolean);
+  if (tu.length === 0) return "?";
+  const dau = tu[0][0];
+  const cuoi = tu.length > 1 ? tu[tu.length - 1][0] : tu[0][1] || "";
+  return (dau + cuoi).toUpperCase();
+}
 
 const FORM_RONG = {
   hoTen: "",
@@ -91,6 +110,16 @@ export default function QuanLyTaiKhoan() {
     );
   });
 
+  const pt = usePhanTrang(danhSachLoc, 10);
+  const dangLoc = Boolean(tuKhoa.trim() || vaiTro || trangThai);
+
+  function xoaBoLoc() {
+    setTuKhoa("");
+    setVaiTro("");
+    setTrangThai("");
+    pt.setTrang(0);
+  }
+
   function capNhatTaiKhoan(ketQua) {
     setDanhSach((cu) =>
       cu.map((item) =>
@@ -149,6 +178,7 @@ export default function QuanLyTaiKhoan() {
 
       setMoForm(false);
       setForm({ ...FORM_RONG });
+      pt.setTrang(0);
       setThongBao(`Đã tạo tài khoản HR cho ${ketQua.hoTen}.`);
     } catch (error) {
       setLoiForm(error.message || "Không tạo được tài khoản HR.");
@@ -201,6 +231,36 @@ export default function QuanLyTaiKhoan() {
     }
   }
 
+
+  const thongKe = [
+    {
+      ten: "Tổng tài khoản",
+      soLuong: danhSach.length,
+      Icon: Users,
+      mau: "brand",
+    },
+    {
+      ten: "Nhân viên tuyển dụng",
+      soLuong: danhSach.filter(
+        (item) => item.maVaiTro === "NHAN_VIEN_TUYEN_DUNG"
+      ).length,
+      Icon: BriefcaseBusiness,
+      mau: "hr",
+    },
+    {
+      ten: "Ứng viên",
+      soLuong: danhSach.filter((item) => item.maVaiTro === "UNG_VIEN").length,
+      Icon: UserRound,
+      mau: "candidate",
+    },
+    {
+      ten: "Tài khoản bị khóa",
+      soLuong: danhSach.filter((item) => item.trangThai === "BI_KHOA").length,
+      Icon: LockKeyhole,
+      mau: "locked",
+    },
+  ];
+
   return (
     <div className="qltk-page">
       <div className="qltk-heading">
@@ -228,33 +288,31 @@ export default function QuanLyTaiKhoan() {
       )}
 
       <div className="qltk-stats">
-        {[
-          ["Tổng tài khoản", danhSach.length],
-          [
-            "Nhân viên tuyển dụng",
-            danhSach.filter(
-              (item) => item.maVaiTro === "NHAN_VIEN_TUYEN_DUNG"
-            ).length,
-          ],
-          [
-            "Ứng viên",
-            danhSach.filter((item) => item.maVaiTro === "UNG_VIEN").length,
-          ],
-          [
-            "Tài khoản bị khóa",
-            danhSach.filter((item) => item.trangThai === "BI_KHOA").length,
-          ],
-        ].map(([ten, soLuong]) => (
-          <section className="qltk-stat" key={ten}>
-            <span>{ten}</span>
-            <strong>{dangTai ? "…" : soLuong}</strong>
+        {thongKe.map(({ ten, soLuong, Icon, mau }) => (
+          <section className={`qltk-stat qltk-stat--${mau}`} key={ten}>
+            <span className="qltk-stat-icon" aria-hidden="true">
+              <Icon size={20} />
+            </span>
+            <div>
+              <strong>{dangTai ? "…" : soLuong.toLocaleString("vi-VN")}</strong>
+              <span>{ten}</span>
+            </div>
           </section>
         ))}
       </div>
 
       <section className="qltk-panel">
         <div className="qltk-section-heading">
-          <h2><Users size={20} /> Danh sách tài khoản</h2>
+          <div>
+            <h2>Danh sách tài khoản</h2>
+            {!dangTai && (
+              <p className="qltk-count">
+                {dangLoc
+                  ? `${danhSachLoc.length} / ${danhSach.length} tài khoản khớp bộ lọc`
+                  : `${danhSach.length} tài khoản trong hệ thống`}
+              </p>
+            )}
+          </div>
 
           <button
             type="button"
@@ -274,14 +332,20 @@ export default function QuanLyTaiKhoan() {
               aria-label="Tìm tài khoản"
               placeholder="Tìm họ tên, email hoặc ID..."
               value={tuKhoa}
-              onChange={(event) => setTuKhoa(event.target.value)}
+              onChange={(event) => {
+                setTuKhoa(event.target.value);
+                pt.setTrang(0);
+              }}
             />
           </div>
 
           <select
             aria-label="Lọc vai trò"
             value={vaiTro}
-            onChange={(event) => setVaiTro(event.target.value)}
+            onChange={(event) => {
+              setVaiTro(event.target.value);
+              pt.setTrang(0);
+            }}
           >
             <option value="">Tất cả vai trò</option>
             {Object.entries(VAI_TRO).map(([ma, ten]) => (
@@ -292,7 +356,10 @@ export default function QuanLyTaiKhoan() {
           <select
             aria-label="Lọc trạng thái"
             value={trangThai}
-            onChange={(event) => setTrangThai(event.target.value)}
+            onChange={(event) => {
+              setTrangThai(event.target.value);
+              pt.setTrang(0);
+            }}
           >
             <option value="">Tất cả trạng thái</option>
             <option value="HOAT_DONG">Hoạt động</option>
@@ -301,60 +368,86 @@ export default function QuanLyTaiKhoan() {
         </div>
 
         {dangTai ? (
-          <p className="qltk-empty">Đang tải tài khoản...</p>
+          <div className="qltk-empty">
+            <span className="qltk-spinner" aria-hidden="true" />
+            Đang tải tài khoản...
+          </div>
+        ) : danhSachLoc.length === 0 ? (
+          <div className="qltk-empty">
+            <span className="qltk-empty-icon" aria-hidden="true">
+              <SearchX size={22} />
+            </span>
+            <strong>Không có tài khoản phù hợp</strong>
+            <span>Thử đổi từ khóa hoặc bỏ bớt điều kiện lọc.</span>
+            {dangLoc && (
+              <button
+                type="button"
+                className="qltk-btn outline"
+                onClick={xoaBoLoc}
+              >
+                Xóa bộ lọc
+              </button>
+            )}
+          </div>
         ) : (
           <>
-            <p className="qltk-count">
-              Hiển thị {danhSachLoc.length}/{danhSach.length} tài khoản
-            </p>
-
             <div className="qltk-table-wrap">
               <table className="qltk-table">
                 <thead>
                   <tr>
-                    <th>ID</th>
                     <th>Người dùng</th>
+                    <th>ID</th>
                     <th>Vai trò</th>
                     <th>Trạng thái</th>
-                    <th>Thao tác</th>
+                    <th className="qltk-col-action">Thao tác</th>
                   </tr>
                 </thead>
 
                 <tbody>
-                  {danhSachLoc.map((item) => (
+                  {pt.phanTu.map((item) => (
                     <tr key={item.idNguoiDung}>
-                      <td>#{item.idNguoiDung}</td>
-
                       <td>
-                        <strong>{item.hoTen}</strong>
-                        <small>{item.thuDienTu}</small>
+                        <div className="qltk-user">
+                          <span
+                            className={`qltk-avatar ${item.maVaiTro}`}
+                            aria-hidden="true"
+                          >
+                            {chuVietTat(item.hoTen)}
+                          </span>
+                          <div>
+                            <strong>{item.hoTen}</strong>
+                            <small>{item.thuDienTu}</small>
+                          </div>
+                        </div>
                       </td>
 
-                      <td>
+                      <td className="qltk-id" data-label="ID">
+                        #{item.idNguoiDung}
+                      </td>
+
+                      <td data-label="Vai trò">
                         <span className={`qltk-role ${item.maVaiTro}`}>
                           {VAI_TRO[item.maVaiTro] || item.maVaiTro}
                         </span>
                       </td>
 
-                      <td>
+                      <td data-label="Trạng thái">
                         <span className={`qltk-status ${item.trangThai}`}>
-                          {item.trangThai === "HOAT_DONG"
-                            ? "Hoạt động"
-                            : item.trangThai === "BI_KHOA"
-                              ? "Bị khóa"
-                              : item.trangThai}
+                          <i aria-hidden="true" />
+                          {TRANG_THAI_TK[item.trangThai] || item.trangThai}
                         </span>
                       </td>
 
-                      <td>
+                      <td className="qltk-col-action">
                         {item.maVaiTro === "QUAN_TRI" ? (
-                          <span className="qltk-muted">
-                            Tài khoản quản trị
+                          <span className="qltk-muted qltk-protected">
+                            <LockKeyhole size={14} aria-hidden="true" />
+                            Được bảo vệ
                           </span>
                         ) : (
                           <button
                             type="button"
-                            className={`qltk-btn ${
+                            className={`qltk-btn small ${
                               item.trangThai === "BI_KHOA"
                                 ? "unlock"
                                 : "danger"
@@ -375,17 +468,11 @@ export default function QuanLyTaiKhoan() {
                       </td>
                     </tr>
                   ))}
-
-                  {danhSachLoc.length === 0 && (
-                    <tr>
-                      <td colSpan={5} className="qltk-empty">
-                        Không có tài khoản phù hợp.
-                      </td>
-                    </tr>
-                  )}
                 </tbody>
               </table>
             </div>
+
+            <PhanTrang {...pt} donVi="tài khoản" />
           </>
         )}
       </section>
@@ -398,8 +485,16 @@ export default function QuanLyTaiKhoan() {
             aria-modal="true"
             aria-labelledby="qltk-dialog-title"
           >
-            <div className="qltk-section-heading">
-              <h2 id="qltk-dialog-title">Tạo tài khoản HR</h2>
+            <div className="qltk-dialog-heading">
+              <span className="qltk-dialog-icon" aria-hidden="true">
+                <UserPlus size={20} />
+              </span>
+              <div>
+                <h2 id="qltk-dialog-title">Tạo tài khoản HR</h2>
+                <p className="qltk-muted">
+                  Tài khoản được tạo với vai trò Nhân viên tuyển dụng.
+                </p>
+              </div>
               <button
                 type="button"
                 className="qltk-close"
@@ -407,13 +502,9 @@ export default function QuanLyTaiKhoan() {
                 disabled={dangXuLy}
                 onClick={() => setMoForm(false)}
               >
-                <X size={22} />
+                <X size={20} />
               </button>
             </div>
-
-            <p className="qltk-muted">
-              Tài khoản được tạo với vai trò Nhân viên tuyển dụng.
-            </p>
 
             {loiForm && (
               <p className="qltk-message error" role="alert">
@@ -423,66 +514,75 @@ export default function QuanLyTaiKhoan() {
 
             <form onSubmit={taoNhanVien}>
               <fieldset disabled={dangXuLy}>
-                <label>
-                  Họ tên *
-                  <input
-                    autoFocus
-                    required
-                    maxLength={150}
-                    value={form.hoTen}
-                    onChange={(event) =>
-                      setForm((cu) => ({ ...cu, hoTen: event.target.value }))
-                    }
-                  />
-                </label>
+                <div className="qltk-form-group">
+                  <span className="qltk-form-group-title">Thông tin cá nhân</span>
+                  <label>
+                    Họ tên *
+                    <input
+                      autoFocus
+                      required
+                      maxLength={150}
+                      placeholder="Ví dụ: Nguyễn Văn An"
+                      value={form.hoTen}
+                      onChange={(event) =>
+                        setForm((cu) => ({ ...cu, hoTen: event.target.value }))
+                      }
+                    />
+                  </label>
 
-                <label>
-                  Email *
-                  <input
-                    required
-                    type="email"
-                    maxLength={191}
-                    autoComplete="off"
-                    value={form.thuDienTu}
-                    onChange={(event) =>
-                      setForm((cu) => ({
-                        ...cu,
-                        thuDienTu: event.target.value,
-                      }))
-                    }
-                  />
-                </label>
+                  <label>
+                    Số điện thoại
+                    <input
+                      type="tel"
+                      maxLength={20}
+                      placeholder="Không bắt buộc"
+                      value={form.soDienThoai}
+                      onChange={(event) =>
+                        setForm((cu) => ({
+                          ...cu,
+                          soDienThoai: event.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+                </div>
 
-                <label>
-                  Mật khẩu *
-                  <input
-                    required
-                    type="password"
-                    autoComplete="new-password"
-                    value={form.matKhau}
-                    onChange={(event) =>
-                      setForm((cu) => ({
-                        ...cu,
-                        matKhau: event.target.value,
-                      }))
-                    }
-                  />
-                </label>
+                <div className="qltk-form-group">
+                  <span className="qltk-form-group-title">Thông tin đăng nhập</span>
+                  <label>
+                    Email *
+                    <input
+                      required
+                      type="email"
+                      maxLength={191}
+                      autoComplete="off"
+                      placeholder="ten@congty.vn"
+                      value={form.thuDienTu}
+                      onChange={(event) =>
+                        setForm((cu) => ({
+                          ...cu,
+                          thuDienTu: event.target.value,
+                        }))
+                      }
+                    />
+                  </label>
 
-                <label>
-                  Số điện thoại
-                  <input
-                    type="tel"
-                    maxLength={20}
-                    value={form.soDienThoai}
-                    onChange={(event) =>
-                      setForm((cu) => ({
-                        ...cu,
-                        soDienThoai: event.target.value,
-                      }))
-                    }
-                  />
-                </label>
+                  <label>
+                    Mật khẩu *
+                    <input
+                      required
+                      type="password"
+                      autoComplete="new-password"
+                      value={form.matKhau}
+                      onChange={(event) =>
+                        setForm((cu) => ({
+                          ...cu,
+                          matKhau: event.target.value,
+                        }))
+                      }
+                    />
+                  </label>
+                </div>
 
                 <div className="qltk-form-actions">
                   <button

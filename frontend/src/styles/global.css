@@ -2123,3 +2123,274 @@ footer .container {
     grid-template-areas: "copy portrait" "search search";
   }
 }
+/* ==========================================================================
+   Lam moi giao dien (12/2026): nen trung tinh, tieu de trang gon,
+   chan trang day du, phan trang dung chung.
+   ========================================================================== */
+:root {
+  --ink: #2b201b;
+  --ink-soft: #5d5049;
+  --app-bg: #f7f4f1;
+  --surface: #ffffff;
+  --line: #ebe2da;
+  --brand-soft: #fff1e7;
+  --radius-card: 16px;
+  --shadow-card: 0 1px 2px #3a22140d, 0 4px 14px #3a22140a;
+}
+
+/* Chan trang luon nam o day man hinh */
+.public-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.public-shell > main {
+  flex: 1;
+}
+
+.site-footer {
+  margin-top: 64px;
+  padding: 48px 0 0;
+  border-top: 1px solid var(--line);
+  background: #241a15;
+  color: #d9cbc1;
+  font-size: 14px;
+}
+
+.site-footer .site-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-bottom: 36px;
+}
+
+.site-footer .logo {
+  color: white;
+  font-size: 18px;
+}
+
+.site-footer-brand p {
+  max-width: 38ch;
+  margin: 14px 0 0;
+  color: #b9a99d;
+  line-height: 1.7;
+}
+
+.site-footer h3 {
+  margin: 4px 0 14px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.site-footer-grid > div:not(.site-footer-brand) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-footer a:not(.logo),
+.site-footer-grid span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d9cbc1;
+}
+
+.site-footer a:not(.logo):hover {
+  color: white;
+}
+
+.site-footer .site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  padding-bottom: 22px;
+  border-top: 1px solid #ffffff1a;
+  color: #9d8d82;
+  font-size: 12.5px;
+}
+
+@media (max-width: 860px) {
+  .site-footer .site-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-footer .site-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer .site-footer-bottom {
+    flex-direction: column;
+  }
+}
+
+/* Khu vuc lam viec: nen trung tinh thay cho gradient cam khap noi */
+.dashboard-main {
+  background: var(--app-bg);
+}
+
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffffe6;
+  backdrop-filter: blur(8px);
+  border-bottom-color: var(--line);
+}
+
+.dashboard-header > span:first-child {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right-color: var(--line);
+}
+
+.sidebar nav a {
+  color: #6b5d54;
+  font-weight: 500;
+}
+
+.sidebar nav a:hover {
+  background: #faf4ef;
+  color: var(--ink);
+}
+
+.sidebar nav a.active {
+  background: var(--brand-soft);
+  color: var(--brand);
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+
+/* Tieu de trang: bo khung gradient, de tieu de nam tren nen */
+:is(.workspace-intro, .ut-heading, .kqpv-heading, .hrhs-heading, .hrpv-heading,
+    .tqhr-heading, .qltk-heading, .qlpb-heading, .tkqt-heading, .roles-heading) {
+  padding: 0 0 4px;
+  margin-bottom: 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dashboard-content h1 {
+  font-size: clamp(24px, 2.4vw, 30px);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.dashboard-content :is(.panel, .ut-panel, .hrhs-panel, .hrpv-panel,
+    .kqpv-panel, .tqhr-panel, .qlpb-panel, .qlpb-editor, .qltk-panel, .tkqt-panel) {
+  border-color: var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+:is(.pv-summary > div, .tqhr-card, .qltk-stat, .tkqt-card) {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.stats-grid .stat,
+.profile-grid > .panel,
+.profile-grid > .panel:nth-child(2),
+.profile-grid > .panel:nth-child(3) {
+  border-top: 1px solid var(--line);
+}
+
+.dashboard-content table thead {
+  background: #faf6f2;
+}
+
+.dashboard-content table th {
+  color: #6f5e53;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Phan trang dung chung (components/common/PhanTrang.jsx) */
+.phan-trang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 4px 2px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.phan-trang-nut {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#root .phan-trang-nut button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#root .phan-trang-nut button:hover:not(:disabled) {
+  border-color: #e3b896;
+  color: var(--brand);
+}
+
+#root .phan-trang-nut button.active {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: white;
+}
+
+.phan-trang-gap {
+  padding: 0 4px;
+  color: #a2948a;
+}
+
+/* Dien thoai: sidebar xep tren noi dung, khong ghim va khong cao bang man hinh */
+@media (max-width: 640px) {
+  .sidebar {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .dashboard-header {
+    position: static;
+  }
+}
+
+/* Cot sidebar keo dai het trang (khi noi dung dai hon man hinh) */
+@media (min-width: 901px) {
+  .dashboard-shell {
+    background: linear-gradient(90deg, var(--surface) 0 235px, var(--line) 235px 236px, var(--app-bg) 236px);
+  }
+}

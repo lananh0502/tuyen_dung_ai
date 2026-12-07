@@ -1,7 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { ClipboardCheck, RefreshCw, Send } from "lucide-react";
+import {
+    ClipboardCheck,
+    RefreshCw,
+    Send,
+    Clock,
+    MapPin,
+    Video,
+    CircleCheck,
+    MousePointerClick,
+} from "lucide-react";
 import { api } from "../../services/apiClient";
 import { useAuth } from "../../contexts/useAuth";
+import { dateTime, gio, ngay } from "../../utils/format";
+import usePhanTrang from "../../utils/usePhanTrang";
+import PhanTrang from "../../components/common/PhanTrang";
+import { AnhDaiDien, NguoiUngTuyen, TheTrangThai } from "../../components/hr/HrChung";
 import "./KetQuaPhongVan.css";
 
 const KET_LUAN = {
@@ -16,14 +29,9 @@ const CAC_DIEM = [
     ["diemThaiDo", "Thái độ"],
 ];
 
-function ngayGio(value) {
-    if (!value) return "—";
-    const date = new Date(value);
-
-    return Number.isNaN(date.getTime())
-        ? "—"
-        : date.toLocaleString("vi-VN");
-}
+const dinhDangDiem = new Intl.NumberFormat("vi-VN", {
+    maximumFractionDigits: 2,
+});
 function CongBoKetQua({ item, onDaCongBo }) {
     const khoa = useRef(false);
     const [loiNhan, setLoiNhan] = useState("");
@@ -75,17 +83,18 @@ function CongBoKetQua({ item, onDaCongBo }) {
 
     if (item.ngayCongBo) {
         return (
-            <div className="kqpv-publication">
+            <div className="kqpv-publication kqpv-published">
                 <div className="kqpv-row">
-                    <strong>Kết quả đã công bố cho ứng viên</strong>
-                    <span className="kqpv-badge DAT">Đã công bố</span>
+                    <strong>
+                        <CircleCheck size={16} />
+                        Đã công bố cho ứng viên
+                    </strong>
+                    <small className="kqpv-note">
+                        {dateTime(item.ngayCongBo)}
+                    </small>
                 </div>
 
                 <p className="kqpv-comment">{item.loiNhanUngVien}</p>
-
-                <small className="kqpv-note">
-                    Công bố lúc {ngayGio(item.ngayCongBo)}
-                </small>
             </div>
         );
     }
@@ -106,8 +115,8 @@ function CongBoKetQua({ item, onDaCongBo }) {
                 </p>
             )}
 
-            <label className="kqpv-field">
-                Lời nhắn cho ứng viên *
+            <label className="hr-field">
+                <span>Lời nhắn cho ứng viên *</span>
                 <textarea
                     required
                     rows={4}
@@ -126,10 +135,10 @@ function CongBoKetQua({ item, onDaCongBo }) {
 
                 <button
                     type="submit"
-                    className="kqpv-btn kqpv-primary"
+                    className="hr-btn hr-btn-primary"
                     disabled={dangGui || !loiNhan.trim()}
                 >
-                    <Send size={16} />
+                    <Send size={15} />
                     {dangGui ? "Đang công bố..." : "Công bố kết quả"}
                 </button>
             </div>
@@ -287,53 +296,41 @@ function ChiTietDanhGia({ lich, hoSo, user }) {
         }
     }
 
+    const trucTuyen = lich.hinhThuc === "TRUC_TUYEN";
+    const hoTen = hoSo?.hoTen || `Hồ sơ #${lich.idHoSoUngTuyen}`;
+
     return (
         <div className="kqpv-detail">
-            <section className="kqpv-panel">
-                <h2>Thông tin buổi phỏng vấn</h2>
-
-                <dl className="kqpv-info">
-                    <div>
-                        <dt>Ứng viên</dt>
-                        <dd>{hoSo?.hoTen || `Hồ sơ #${lich.idHoSoUngTuyen}`}</dd>
+            <section className="kqpv-box kqpv-summary">
+                <AnhDaiDien hoTen={hoTen} lon />
+                <div className="kqpv-summary-main">
+                    <h2>{hoTen}</h2>
+                    <p>{hoSo?.tieuDeTin || "Chưa có thông tin vị trí"}</p>
+                    <div className="kqpv-chips">
+                        <span>Vòng {lich.soVong}</span>
+                        <span>Lịch #{lich.idLichPhongVan}</span>
+                        <span>
+                            <Clock size={13} />
+                            {dateTime(lich.thoiGianBatDau)} – {gio(lich.thoiGianKetThuc)}
+                        </span>
+                        <span>
+                            {trucTuyen ? <Video size={13} /> : <MapPin size={13} />}
+                            {trucTuyen ? "Trực tuyến" : "Trực tiếp"}
+                        </span>
                     </div>
-                    <div>
-                        <dt>Vị trí</dt>
-                        <dd>{hoSo?.tieuDeTin || "Chưa có thông tin vị trí"}</dd>
-                    </div>
-                    <div>
-                        <dt>Lịch / vòng</dt>
-                        <dd>#{lich.idLichPhongVan} / Vòng {lich.soVong}</dd>
-                    </div>
-                    <div>
-                        <dt>Bắt đầu</dt>
-                        <dd>{ngayGio(lich.thoiGianBatDau)}</dd>
-                    </div>
-                    <div>
-                        <dt>Kết thúc</dt>
-                        <dd>{ngayGio(lich.thoiGianKetThuc)}</dd>
-                    </div>
-                    <div>
-                        <dt>Hình thức</dt>
-                        <dd>
-                            {lich.hinhThuc === "TRUC_TUYEN"
-                                ? "Trực tuyến"
-                                : "Trực tiếp"}
-                        </dd>
-                    </div>
-                </dl>
+                </div>
             </section>
 
-            <section className="kqpv-panel">
-                <div className="kqpv-row">
+            <section className="kqpv-box">
+                <div className="kqpv-row kqpv-box-head">
                     <h2>Đánh giá đã lưu</h2>
                     <button
                         type="button"
-                        className="kqpv-btn kqpv-outline"
+                        className="hr-btn hr-btn-sm"
                         disabled={dangTai || dangLuu}
                         onClick={() => setLanTai((value) => value + 1)}
                     >
-                        <RefreshCw size={16} /> Làm mới
+                        <RefreshCw size={14} /> Làm mới
                     </button>
                 </div>
 
@@ -345,64 +342,93 @@ function ChiTietDanhGia({ lich, hoSo, user }) {
                 {dangTai ? (
                     <p className="kqpv-note">Đang tải đánh giá...</p>
                 ) : !loi && danhGia.length === 0 ? (
-                    <p className="kqpv-note">Buổi phỏng vấn chưa có đánh giá.</p>
+                    <p className="kqpv-note kqpv-none">Buổi phỏng vấn chưa có đánh giá.</p>
                 ) : (
-                    danhGia.map((item) => (
-                        <article
-                            className="kqpv-result"
-                            key={item.idDanhGiaPhongVan}
-                        >
-                            <div className="kqpv-row">
-                                <strong>Đánh giá #{item.idDanhGiaPhongVan}</strong>
-                                <span className={`kqpv-badge ${item.ketLuan}`}>
-                                    {KET_LUAN[item.ketLuan] || item.ketLuan}
-                                </span>
-                            </div>
+                    danhGia.map((item) => {
+                        const diemTb =
+                            CAC_DIEM.reduce((tong, [ten]) => tong + Number(item[ten] || 0), 0) /
+                            CAC_DIEM.length;
 
-                            <div className="kqpv-scores">
-                                {CAC_DIEM.map(([ten, nhan]) => (
-                                    <div key={ten}>
-                                        <span>{nhan}</span>
-                                        <strong>{item[ten]} <small>/ 10</small></strong>
+                        return (
+                            <article
+                                className="kqpv-result"
+                                key={item.idDanhGiaPhongVan}
+                            >
+                                <div className="kqpv-result-head">
+                                    <div className="kqpv-avg">
+                                        <strong>{dinhDangDiem.format(diemTb)}</strong>
+                                        <span>Điểm TB / 10</span>
                                     </div>
-                                ))}
-                            </div>
+                                    <div className="kqpv-result-title">
+                                        <TheTrangThai
+                                            ma={item.ketLuan}
+                                            ten={KET_LUAN[item.ketLuan]}
+                                        />
+                                        <small className="kqpv-note">
+                                            Đánh giá #{item.idDanhGiaPhongVan}
+                                            {" · Người đánh giá #"}
+                                            {item.idNguoiDanhGia}
+                                            {" · "}
+                                            {dateTime(item.ngayTao)}
+                                        </small>
+                                    </div>
+                                </div>
 
-                            <p className="kqpv-comment">{item.nhanXet}</p>
-                            <small className="kqpv-note">
-                                Người đánh giá #{item.idNguoiDanhGia}
-                                {" · "}
-                                {ngayGio(item.ngayTao)}
-                            </small>
-                            <CongBoKetQua
-                                item={item}
-                                onDaCongBo={(ketQua) => {
-                                    setDanhGia((cu) =>
-                                        cu.map((danhGiaCu) =>
-                                            String(danhGiaCu.idDanhGiaPhongVan) ===
-                                                String(ketQua.idDanhGiaPhongVan)
-                                                ? ketQua
-                                                : danhGiaCu
-                                        )
-                                    );
+                                <div className="kqpv-scores">
+                                    {CAC_DIEM.map(([ten, nhan]) => (
+                                        <div key={ten}>
+                                            <div className="kqpv-score-label">
+                                                <span>{nhan}</span>
+                                                <strong>
+                                                    {dinhDangDiem.format(Number(item[ten]))}{" "}
+                                                    <small>/ 10</small>
+                                                </strong>
+                                            </div>
+                                            <div className="kqpv-meter">
+                                                <span
+                                                    style={{
+                                                        width: `${Math.min(100, Math.max(0, Number(item[ten]) * 10))}%`,
+                                                    }}
+                                                />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
 
-                                    setThongBao("Đã công bố kết quả cho ứng viên.");
-                                }}
-                            />
-                        </article>
-                    ))
+                                <p className="kqpv-comment">{item.nhanXet}</p>
+
+                                <CongBoKetQua
+                                    item={item}
+                                    onDaCongBo={(ketQua) => {
+                                        setDanhGia((cu) =>
+                                            cu.map((danhGiaCu) =>
+                                                String(danhGiaCu.idDanhGiaPhongVan) ===
+                                                    String(ketQua.idDanhGiaPhongVan)
+                                                    ? ketQua
+                                                    : danhGiaCu
+                                            )
+                                        );
+
+                                        setThongBao("Đã công bố kết quả cho ứng viên.");
+                                    }}
+                                />
+                            </article>
+                        );
+                    })
                 )}
             </section>
 
-            <section className="kqpv-panel">
-                <h2>Nhập đánh giá</h2>
+            <section className="kqpv-box">
+                <div className="kqpv-box-head">
+                    <h2>Nhập đánh giá</h2>
+                </div>
 
                 {daDanhGia ? (
-                    <p className="kqpv-note">
+                    <p className="kqpv-note kqpv-none">
                         Bạn đã đánh giá buổi phỏng vấn này.
                     </p>
                 ) : !laNguoiPhongVan ? (
-                    <p className="kqpv-note">
+                    <p className="kqpv-note kqpv-none">
                         Bạn không phải người được phân công phỏng vấn lịch này.
                     </p>
                 ) : (
@@ -419,8 +445,8 @@ function ChiTietDanhGia({ lich, hoSo, user }) {
                         <fieldset disabled={dangTai || dangLuu || Boolean(loi)}>
                             <div className="kqpv-score-inputs">
                                 {CAC_DIEM.map(([ten, nhan]) => (
-                                    <label key={ten}>
-                                        {nhan} *
+                                    <label className="hr-field" key={ten}>
+                                        <span>{nhan} *</span>
                                         <input
                                             required
                                             type="number"
@@ -436,8 +462,8 @@ function ChiTietDanhGia({ lich, hoSo, user }) {
                                 ))}
                             </div>
 
-                            <label className="kqpv-field">
-                                Nhận xét *
+                            <label className="hr-field">
+                                <span>Nhận xét *</span>
                                 <textarea
                                     required
                                     rows={5}
@@ -449,8 +475,8 @@ function ChiTietDanhGia({ lich, hoSo, user }) {
                                 />
                             </label>
 
-                            <label className="kqpv-field">
-                                Kết luận *
+                            <label className="hr-field">
+                                <span>Kết luận *</span>
                                 <select
                                     required
                                     name="ketLuan"
@@ -465,7 +491,7 @@ function ChiTietDanhGia({ lich, hoSo, user }) {
                             </label>
 
                             <div className="kqpv-form-actions">
-                                <button type="submit" className="kqpv-btn kqpv-primary">
+                                <button type="submit" className="hr-btn hr-btn-primary">
                                     {dangLuu ? "Đang lưu..." : "Lưu đánh giá"}
                                 </button>
                             </div>
@@ -479,6 +505,7 @@ function ChiTietDanhGia({ lich, hoSo, user }) {
 
 export default function KetQuaPhongVan() {
     const { user } = useAuth();
+    const vungChiTiet = useRef(null);
 
     const [lich, setLich] = useState([]);
     const [hoSo, setHoSo] = useState([]);
@@ -535,9 +562,21 @@ export default function KetQuaPhongVan() {
         (item) => String(item.idLichPhongVan) === idChon
     );
 
+    const pt = usePhanTrang(lich, 10);
+
+    function chonLich(item) {
+        setIdChon(String(item.idLichPhongVan));
+        // Tren man hinh hep, cuon toi phan chi tiet ben duoi danh sach
+        if (window.matchMedia("(max-width: 1100px)").matches) {
+            window.requestAnimationFrame(() =>
+                vungChiTiet.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+            );
+        }
+    }
+
     return (
         <div className="kqpv-page">
-            <div className="kqpv-heading">
+            <div className="kqpv-heading hr-head">
                 <div>
                     <h1>Kết quả phỏng vấn</h1>
                     <p>Chấm điểm và ghi nhận kết quả các buổi đã hoàn thành.</p>
@@ -545,67 +584,101 @@ export default function KetQuaPhongVan() {
 
                 <button
                     type="button"
-                    className="kqpv-btn kqpv-outline"
+                    className="hr-btn"
                     disabled={dangTai}
                     onClick={() => setLanTai((value) => value + 1)}
                 >
-                    <RefreshCw size={17} /> Làm mới danh sách
+                    <RefreshCw size={16} /> Làm mới danh sách
                 </button>
             </div>
 
-            <section className="kqpv-panel">
-                <h2><ClipboardCheck size={19} /> Chọn buổi phỏng vấn</h2>
+            <div className="kqpv-layout">
+                <section className="kqpv-box kqpv-list">
+                    <div className="kqpv-list-head">
+                        <h2>
+                            <ClipboardCheck size={18} /> Buổi đã hoàn thành
+                        </h2>
+                        <span>{lich.length}</span>
+                    </div>
 
-                {loi && <p className="kqpv-error" role="alert">{loi}</p>}
+                    {loi && <p className="kqpv-error kqpv-list-error" role="alert">{loi}</p>}
 
-                <label className="kqpv-field">
-                    Lịch đã hoàn thành
-                    <select
-                        value={idChon}
-                        disabled={dangTai || Boolean(loi)}
-                        onChange={(event) => setIdChon(event.target.value)}
-                    >
-                        <option value="">
-                            {dangTai ? "Đang tải..." : "Chọn buổi phỏng vấn"}
-                        </option>
+                    {dangTai && lich.length === 0 ? (
+                        <div className="hr-empty">Đang tải...</div>
+                    ) : !loi && lich.length === 0 ? (
+                        <div className="hr-empty">
+                            <span className="hr-empty-icon">
+                                <ClipboardCheck size={22} />
+                            </span>
+                            <strong>Chưa có lịch đã hoàn thành</strong>
+                            <p>
+                                Vào Lịch phỏng vấn để đánh dấu hoàn thành sau giờ kết thúc.
+                            </p>
+                        </div>
+                    ) : (
+                        <>
+                            <ul className="kqpv-items">
+                                {pt.phanTu.map((item) => {
+                                    const hs = mapHoSo.get(String(item.idHoSoUngTuyen));
+                                    const dangChon = String(item.idLichPhongVan) === idChon;
 
-                        {lich.map((item) => {
-                            const hs = mapHoSo.get(String(item.idHoSoUngTuyen));
+                                    return (
+                                        <li key={item.idLichPhongVan}>
+                                            <button
+                                                type="button"
+                                                className={dangChon ? "active" : ""}
+                                                aria-pressed={dangChon}
+                                                disabled={dangTai || Boolean(loi)}
+                                                onClick={() => chonLich(item)}
+                                            >
+                                                <NguoiUngTuyen
+                                                    hoTen={hs?.hoTen || `Hồ sơ #${item.idHoSoUngTuyen}`}
+                                                    phu={hs?.tieuDeTin || `Lịch #${item.idLichPhongVan}`}
+                                                />
+                                                <span className="kqpv-item-meta">
+                                                    <span>Vòng {item.soVong}</span>
+                                                    <small>{ngay(item.thoiGianBatDau)}</small>
+                                                </span>
+                                            </button>
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                            <div className="kqpv-paging">
+                                <PhanTrang {...pt} donVi="buổi" />
+                            </div>
+                        </>
+                    )}
+                </section>
 
-                            return (
-                                <option
-                                    key={item.idLichPhongVan}
-                                    value={item.idLichPhongVan}
-                                >
-                                    Lịch #{item.idLichPhongVan}
-                                    {" · "}
-                                    {hs?.hoTen || `Hồ sơ #${item.idHoSoUngTuyen}`}
-                                    {" · Vòng "}
-                                    {item.soVong}
-                                    {" · "}
-                                    {hs?.tieuDeTin || ngayGio(item.thoiGianBatDau)}
-                                </option>
-                            );
-                        })}
-                    </select>
-                </label>
-
-                {!dangTai && !loi && lich.length === 0 && (
-                    <p className="kqpv-note">
-                        Chưa có lịch đã hoàn thành. Vào Lịch phỏng vấn để đánh dấu
-                        hoàn thành sau giờ kết thúc.
-                    </p>
-                )}
-            </section>
-
-            {lichChon && !dangTai && !loi && (
-                <ChiTietDanhGia
-                    key={lichChon.idLichPhongVan}
-                    lich={lichChon}
-                    hoSo={mapHoSo.get(String(lichChon.idHoSoUngTuyen))}
-                    user={user}
-                />
-            )}
+                <div className="kqpv-main" ref={vungChiTiet}>
+                    {lichChon && !dangTai && !loi ? (
+                        <ChiTietDanhGia
+                            key={lichChon.idLichPhongVan}
+                            lich={lichChon}
+                            hoSo={mapHoSo.get(String(lichChon.idHoSoUngTuyen))}
+                            user={user}
+                        />
+                    ) : lichChon && dangTai ? (
+                        <section className="kqpv-box kqpv-placeholder">
+                            <div className="hr-empty">Đang tải buổi phỏng vấn...</div>
+                        </section>
+                    ) : (
+                        <section className="kqpv-box kqpv-placeholder">
+                            <div className="hr-empty">
+                                <span className="hr-empty-icon">
+                                    <MousePointerClick size={22} />
+                                </span>
+                                <strong>Chọn một buổi phỏng vấn</strong>
+                                <p>
+                                    Chọn buổi ở danh sách để xem điểm đã chấm, nhập đánh giá
+                                    và công bố kết quả cho ứng viên.
+                                </p>
+                            </div>
+                        </section>
+                    )}
+                </div>
+            </div>
         </div>
     );
 }

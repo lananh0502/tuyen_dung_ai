@@ -1,0 +1,728 @@
+/* Tong quan ung vien / quan tri */
+.tq-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1240px;
+  color: var(--ink);
+}
+
+.tq-page * {
+  box-sizing: border-box;
+}
+
+.tq-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.tq-hero h1 {
+  margin: 6px 0 6px;
+}
+
+.tq-hero p {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.tq-eyebrow {
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tq-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tq-hero-actions .btn {
+  min-height: 42px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+/* The so lieu */
+.tq-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tq-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+a.tq-stat:hover {
+  border-color: #e3b896;
+  transform: translateY(-1px);
+}
+
+.tq-stat > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tq-stat-label {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tq-stat strong {
+  margin: 2px 0 2px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.tq-stat small {
+  color: #85766c;
+  font-size: 12.5px;
+}
+
+.tq-stat-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.tq-tone-brand { background: var(--brand-soft); color: var(--brand); }
+.tq-tone-blue { background: #e8f0fe; color: #1d4ed8; }
+.tq-tone-amber { background: #fef3c7; color: #b45309; }
+.tq-tone-green { background: #dcfce7; color: #15803d; }
+
+/* Khung noi dung */
+.tq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.tq-grid-even {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tq-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.tq-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.tq-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.tq-card-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tq-card-head p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.tq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tq-link:hover { text-decoration: underline; }
+
+/* Ho so gan day */
+.tq-apps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tq-app {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.tq-app:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.tq-app:last-child { padding-bottom: 0; }
+
+.tq-app-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tq-app-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tq-app-title {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.tq-app-title:hover { color: var(--brand); }
+
+.tq-app-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: #85766c;
+  font-size: 13px;
+}
+
+.tq-app-meta i {
+  font-style: normal;
+}
+
+.tq-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1ece8;
+  color: #5d5049;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tq-badge-DA_NOP { background: #e8f0fe; color: #1d4ed8; }
+.tq-badge-SANG_LOC { background: #fef3c7; color: #b45309; }
+.tq-badge-PHONG_VAN { background: var(--brand-soft); color: var(--brand); }
+.tq-badge-DE_NGHI_TUYEN { background: #ede9fe; color: #6d28d9; }
+.tq-badge-TRUNG_TUYEN { background: #dcfce7; color: #15803d; }
+.tq-badge-TU_CHOI { background: #fee2e2; color: #b91c1c; }
+.tq-badge-DA_RUT { background: #f1ece8; color: #6b5d54; }
+
+/* Thanh tien do */
+.tq-pipe {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tq-pipe li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+/* duong noi giua cac buoc */
+.tq-pipe li::before {
+  position: absolute;
+  top: 6px;
+  right: 50%;
+  left: -50%;
+  height: 2px;
+  background: #ebe2da;
+  content: "";
+}
+
+.tq-pipe li:first-child::before { display: none; }
+
+.tq-pipe li.done::before,
+.tq-pipe li.current::before {
+  background: var(--brand);
+}
+
+.tq-pipe-dot {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #ddd0c6;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.tq-pipe li.done .tq-pipe-dot {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+.tq-pipe li.current .tq-pipe-dot {
+  border-color: var(--brand);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px #a83b1222;
+}
+
+.tq-pipe-label {
+  color: #a2948a;
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+.tq-pipe li.done .tq-pipe-label { color: var(--ink-soft); }
+
+.tq-pipe li.current .tq-pipe-label {
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.tq-pipe-stop { opacity: 0.55; }
+
+.tq-pipe-stop .tq-pipe-dot {
+  border-style: dashed;
+}
+
+/* Lich phong van */
+.tq-interviews {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tq-interviews li {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fcfaf8;
+}
+
+.tq-date {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 56px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: white;
+}
+
+.tq-date small {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+
+.tq-date strong {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.tq-iv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tq-iv-body > strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.tq-iv-body > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.tq-iv-body > span svg { flex-shrink: 0; }
+
+.tq-iv-body .tq-link { margin-top: 2px; }
+
+/* CV */
+.tq-cv {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.tq-cv > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tq-cv strong {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tq-cv small {
+  color: #85766c;
+  font-size: 12.5px;
+}
+
+.tq-cv-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 42px;
+  height: 50px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.tq-cv-empty {
+  border-style: dashed;
+}
+
+.tq-cv-empty .tq-cv-icon {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.tq-note {
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+/* Trang thai rong */
+.tq-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.tq-empty strong { font-size: 15px; }
+
+.tq-empty p {
+  max-width: 40ch;
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.tq-empty .btn { text-decoration: none; }
+
+.tq-empty-sm { padding: 16px 8px 8px; }
+
+.tq-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* Viec lam moi */
+.tq-jobs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tq-job {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tq-job:hover {
+  border-color: #e3b896;
+  box-shadow: var(--shadow-card);
+}
+
+.tq-job > strong {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.tq-job-dept {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.tq-job-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #85766c;
+  font-size: 13px;
+}
+
+.tq-job-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.tq-job-salary {
+  color: var(--brand);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.tq-job-foot small {
+  color: #85766c;
+  font-size: 12px;
+}
+
+.tq-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--brand);
+}
+
+.tq-cta p {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* Bieu do thanh ngang (quan tri) */
+.tq-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tq-bars li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 64px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.tq-bar-label { color: var(--ink-soft); }
+
+.tq-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #f3ede8;
+  overflow: hidden;
+}
+
+.tq-bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.tq-bar-value {
+  font-weight: 650;
+  text-align: right;
+}
+
+.tq-bar-value small {
+  margin-left: 6px;
+  color: #a2948a;
+  font-weight: 500;
+}
+
+.tq-sub {
+  margin: 20px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: #85766c;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Truy cap nhanh */
+.tq-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tq-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.tq-action:hover {
+  border-color: #e3b896;
+  box-shadow: var(--shadow-card);
+}
+
+.tq-action strong {
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.tq-action p {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1180px) {
+  .tq-stats,
+  .tq-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .tq-grid,
+  .tq-grid-even {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tq-jobs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .tq-page { gap: 16px; }
+
+  .tq-hero-actions,
+  .tq-hero-actions .btn {
+    width: 100%;
+  }
+
+  .tq-hero-actions .btn { flex: 1; }
+
+  .tq-stats { gap: 12px; }
+
+  .tq-stat {
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .tq-stat-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .tq-stat strong { font-size: 26px; }
+
+  .tq-card { padding: 18px; }
+
+  .tq-app-top { flex-direction: column; gap: 8px; }
+
+  .tq-pipe-label { font-size: 10.5px; }
+
+  .tq-bars li { grid-template-columns: 110px minmax(0, 1fr) 56px; }
+
+  .tq-actions { gap: 12px; }
+
+  .tq-action { padding: 14px; }
+
+  .tq-action p,
+  .tq-action > .tq-link { display: none; }
+
+  .tq-app-meta { column-gap: 12px; }
+
+  .tq-app-meta i { display: none; }
+
+  .tq-cta { flex-direction: column; align-items: flex-start; }
+}

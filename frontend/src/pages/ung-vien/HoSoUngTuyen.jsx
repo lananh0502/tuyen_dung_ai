@@ -8,8 +8,15 @@ import {
   X,
   AlertTriangle,
   RefreshCw,
+  FolderOpen,
+  Hourglass,
+  CalendarDays,
+  CheckCircle2,
 } from "lucide-react";
 import { api } from "../../services/apiClient";
+import { ngay } from "../../utils/format";
+import usePhanTrang from "../../utils/usePhanTrang";
+import PhanTrang from "../../components/common/PhanTrang";
 import "./UngTuyen.css";
 
 const TRANG_THAI = {
@@ -21,15 +28,6 @@ const TRANG_THAI = {
   TU_CHOI: "Từ chối",
   DA_RUT: "Đã rút",
 };
-
-function ngay(value) {
-  if (!value) return "—";
-  const date = new Date(value);
-
-  return Number.isNaN(date.getTime())
-    ? "—"
-    : date.toLocaleDateString("vi-VN");
-}
 
 export default function HoSoUngTuyen() {
   const [danhSach, setDanhSach] = useState([]);
@@ -112,6 +110,8 @@ export default function HoSoUngTuyen() {
     return dungTen && (!trangThai || item.trangThai === trangThai);
   });
 
+  const pt = usePhanTrang(hienThi, 10);
+
   return (
     <section className="ut-page">
       <header className="ut-heading">
@@ -121,6 +121,7 @@ export default function HoSoUngTuyen() {
         </div>
 
         <Link className="ut-button ut-primary" to="/viec-lam">
+          <Search size={16} />
           Tìm việc làm
         </Link>
       </header>
@@ -128,6 +129,44 @@ export default function HoSoUngTuyen() {
       {thongBao && (
         <div className="ut-alert ut-success" role="status">
           {thongBao}
+        </div>
+      )}
+
+      {!dangTai && !loi && danhSach.length > 0 && (
+        <div className="ut-summary">
+          {[
+            [FolderOpen, "Tổng hồ sơ", danhSach.length, ""],
+            [
+              Hourglass,
+              "Đang xử lý",
+              danhSach.filter((h) =>
+                ["DA_NOP", "SANG_LOC", "DE_NGHI_TUYEN"].includes(h.trangThai),
+              ).length,
+              "amber",
+            ],
+            [
+              CalendarDays,
+              "Đang phỏng vấn",
+              danhSach.filter((h) => h.trangThai === "PHONG_VAN").length,
+              "blue",
+            ],
+            [
+              CheckCircle2,
+              "Trúng tuyển",
+              danhSach.filter((h) => h.trangThai === "TRUNG_TUYEN").length,
+              "green",
+            ],
+          ].map(([Icon, nhan, so, mau]) => (
+            <div key={nhan}>
+              <span className={`ut-summary-icon ${mau && `ut-tone-${mau}`}`}>
+                <Icon size={20} />
+              </span>
+              <span>
+                <small>{nhan}</small>
+                <strong>{so}</strong>
+              </span>
+            </div>
+          ))}
         </div>
       )}
 
@@ -139,7 +178,10 @@ export default function HoSoUngTuyen() {
               aria-label="Tìm vị trí ứng tuyển"
               placeholder="Tìm vị trí ứng tuyển..."
               value={tuKhoa}
-              onChange={(event) => setTuKhoa(event.target.value)}
+              onChange={(event) => {
+                setTuKhoa(event.target.value);
+                pt.setTrang(0);
+              }}
             />
           </label>
 
@@ -147,7 +189,10 @@ export default function HoSoUngTuyen() {
             className="ut-select"
             aria-label="Lọc trạng thái hồ sơ"
             value={trangThai}
-            onChange={(event) => setTrangThai(event.target.value)}
+            onChange={(event) => {
+              setTrangThai(event.target.value);
+              pt.setTrang(0);
+            }}
           >
             <option value="">Tất cả trạng thái</option>
             {Object.entries(TRANG_THAI).map(([ma, ten]) => (
@@ -207,7 +252,7 @@ export default function HoSoUngTuyen() {
                 </thead>
 
                 <tbody>
-                  {hienThi.map((item) => (
+                  {pt.phanTu.map((item) => (
                     <DongHoSo
                       key={item.idHoSoUngTuyen}
                       item={item}
@@ -228,7 +273,13 @@ export default function HoSoUngTuyen() {
             </div>
 
             <footer className="ut-table-footer">
-              Hiển thị {hienThi.length} / {danhSach.length} hồ sơ
+              {pt.soTrang > 1 ? (
+                <PhanTrang {...pt} donVi="hồ sơ" />
+              ) : (
+                <span>
+                  Hiển thị {hienThi.length} / {danhSach.length} hồ sơ
+                </span>
+              )}
             </footer>
           </>
         )}

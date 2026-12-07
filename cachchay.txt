@@ -1,0 +1,149 @@
+1. Chuẩn bị trên máy cũ
+Copy thư mục C:\DACN, giữ đầy đủ:
+- src, pom.xml, Maven Wrapper nếu có.
+- frontend, gồm package.json và package-lock.json.
+- .vscode, gồm task tự chạy frontend.
+- compose.mysql.yml.
+- uploads, chứa CV và ảnh đại diện.
+Có thể bỏ target, frontend\node_modules và frontend\dist.
+Xuất database mới nhất từ MySQL Docker ở cổng 3307, chọn cả cấu trúc và dữ liệu, lưu thành:
+C:\DACN\tuyen_dung_ai_backup.sql
+
+Giữ riêng Gemini API key. Volume Docker và biến môi trường Windows không tự đi theo mã nguồn.
+2. Cài phần mềm trên máy mới
+Cài:
+- Java JDK 17.
+- Maven.
+- Node.js.
+- Docker Desktop.
+- VS Code và Extension Pack for Java.
+- DBeaver để quản lý database.
+Copy dự án vào C:\DACN để khớp các đường dẫn CV, ảnh đã lưu.
+Mở PowerShell kiểm tra:
+java -version
+mvn -v
+node -v
+npm.cmd -v
+docker version
+docker compose version
+
+Mở Docker Desktop trước khi kiểm tra Docker.
+3. Tạo MySQL Docker
+Trong PowerShell:
+cd C:\DACN
+
+$env:DACN_MYSQL_ROOT_PASSWORD = Read-Host "root"
+$env:DACN_MYSQL_PASSWORD = 'root'
+
+docker compose -f compose.mysql.yml up -d
+
+Ghi lại mật khẩu root vừa đặt. Tài khoản dacn dùng mật khẩu root để khớp backend hiện tại.
+Kiểm tra:
+docker logs --tail 50 dacn-mysql
+
+Đợi xuất hiện ready for connections.
+4. Nhập database vào Docker
+Trong PowerShell:
+docker cp "C:\DACN\tuyen_dung_ai_backup.sql" dacn-mysql:/tmp/backup.sql
+
+docker exec -it dacn-mysql mysql -u root -p
+
+Nhập mật khẩu root Docker vừa đặt ở bước 3.
+Khi hiện mysql>, chạy:
+USE tuyen_dung_ai;
+
+SOURCE /tmp/backup.sql;
+
+SHOW TABLES;
+
+SELECT COUNT(*) AS so_tai_khoan FROM nguoi_dung;
+SELECT COUNT(*) AS so_tin FROM tin_tuyen_dung;
+SELECT COUNT(*) AS so_ho_so FROM ho_so_ung_tuyen;
+
+exit;
+
+Nếu nhập báo lỗi, xử lý lỗi đầu tiên trước khi chạy backend.
+5. Kiểm tra cấu hình backend
+Mở:
+C:\DACN\src\main\resources\application.yml
+
+Trong khối spring: đang có, phần datasource phải là:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/tuyen_dung_ai
+    username: dacn
+    password: "root"
+
+Trong khối app: đang có, giữ cấu hình key:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-seconds: 3600
+
+  gemini:
+    api-key: ${GEMINI_API_KEY}
+    model: gemini-3.1-flash-lite
+
+Không tạo thêm khối spring: hoặc app: trùng tên. Giữ các cấu hình khác.
+6. Tạo và lưu JWT secret trên máy mới
+Chạy trong PowerShell:
+$jwtBytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($jwtBytes)
+$rng.Dispose()
+
+$jwtSecret = [Convert]::ToBase64String($jwtBytes)
+
+[Environment]::SetEnvironmentVariable("JWT_SECRET", $jwtSecret, "User")
+$env:JWT_SECRET = $jwtSecret
+
+Write-Host "Da luu JWT_SECRET."
+
+Đây là secret mới, nên cần đăng nhập lại website. Các tài khoản và mật khẩu website trong database vẫn giữ nguyên.
+7. Nhập và lưu Gemini API key
+Trong PowerShell:
+$geminiKey = Read-Host "Nhap Gemini API key"
+$geminiKey = $geminiKey.Trim()
+
+if ([string]::IsNullOrWhiteSpace($geminiKey)) {
+    Write-Host "Chua nhap key. Hay chay lai buoc nay."
+}
+else {
+    [Environment]::SetEnvironmentVariable("GEMINI_API_KEY", $geminiKey, "User")
+    $env:GEMINI_API_KEY = $geminiKey
+    Write-Host "Da luu GEMINI_API_KEY."
+}
+
+Dùng key Gemini đang hoạt động của bạn. Không đưa key vào GitHub.
+8. Cài thư viện frontend
+cd C:\DACN\frontend
+npm.cmd ci
+
+Chỉ cần cài lại khi chuyển máy hoặc khi dependencies thay đổi.
+9. Khởi động backend và frontend
+Đóng toàn bộ VS Code, sau đó mở lại thư mục C:\DACN để nhận biến môi trường mới.
+- Cho phép Automatic Tasks nếu VS Code hỏi.
+- Frontend tự chạy nếu đã có task trong .vscode\tasks.json.
+- Mở RecruitmentApplication.java, bấm Run.
+- Chờ Started RecruitmentApplication.
+Nếu frontend chưa tự chạy, dùng terminal:
+cd C:\DACN\frontend
+npm.cmd run dev
+
+Mở http://localhost:5173. Nếu Vite hiển thị cổng khác, dùng địa chỉ nó báo.
+10. Kết nối DBeaver
+Tạo kết nối MySQL:
+Mục	Giá trị
+Host	127.0.0.1
+Port	3307
+Database	tuyen_dung_ai
+Username	dacn
+Password	root
+
+
+Bấm Test Connection → Finish.
+Kiểm tra website đăng nhập được, dữ liệu cũ còn đầy đủ, CV tải được và ảnh đại diện hiển thị.
+Mỗi lần bật máy sau đó
+1. Mở Docker Desktop, đảm bảo dacn-mysql đang chạy.
+2. Mở C:\DACN trong VS Code → frontend tự chạy.
+3. Bấm Run backend.
+4. Mở http://localhost:5173.
+Không cần nhập lại key hoặc database. DBeaver và MySQL Workbench chỉ cần mở khi quản lý dữ liệu. Không xóa volume dacn_mysql_data hoặc chạy down -v, vì sẽ xóa database Docker.

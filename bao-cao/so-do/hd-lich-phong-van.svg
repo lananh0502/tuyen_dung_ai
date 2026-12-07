@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="731" height="921" viewBox="-8 -8 731 921"><rect x="-8" y="-8" width="731" height="921" fill="#fff"/><rect x="0" y="0" width="715" height="905" rx="0" fill="none" stroke="#000" stroke-width="1.3"/>
+<path d="M0 30 L715 30" fill="none" stroke="#000" stroke-width="1.3"/>
+<text font-family="'Times New Roman', Times, serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#000"><tspan x="125" y="15.0" dy="0.35em">Nhân viên tuyển dụng</tspan></text>
+<path d="M250 0 L250 905" fill="none" stroke="#000" stroke-width="1.3"/>
+<text font-family="'Times New Roman', Times, serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#000"><tspan x="482.5" y="15.0" dy="0.35em">Hệ thống</tspan></text>
+<circle cx="125" cy="58" r="9" fill="#000"/>
+<rect x="25" y="87" width="200" height="76" rx="14" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="14" text-anchor="middle" fill="#000"><tspan x="125" y="99.4" dy="0.35em">Chọn hồ sơ, nhập vòng,</tspan><tspan x="125" y="116.5" dy="0.35em">thời gian, hình thức</tspan><tspan x="125" y="133.5" dy="0.35em">(trực tuyến / trực tiếp),</tspan><tspan x="125" y="150.6" dy="0.35em">người phỏng vấn</tspan></text>
+<polygon points="415,93 515,125 415,157 315,125" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="415" y="117.1" dy="0.35em">Phụ trách tin và hồ</tspan><tspan x="415" y="132.9" dy="0.35em">sơ đang PHONG_VAN?</tspan></text>
+<polygon points="415,178 520,210 415,242 310,210" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="415" y="202.1" dy="0.35em">Kết thúc sau bắt đầu, có</tspan><tspan x="415" y="217.9" dy="0.35em">link hoặc địa điểm?</tspan></text>
+<polygon points="415,263 525,295 415,327 305,295" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="415" y="287.1" dy="0.35em">Vòng chưa có lịch, người</tspan><tspan x="415" y="302.9" dy="0.35em">PV là NV/QTV hoạt động?</tspan></text>
+<polygon points="415,348 515,380 415,412 315,380" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="415" y="372.1" dy="0.35em">Trùng lịch người phỏng</tspan><tspan x="415" y="387.9" dy="0.35em">vấn hoặc ứng viên?</tspan></text>
+<rect x="305" y="440" width="220" height="44" rx="14" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="14" text-anchor="middle" fill="#000"><tspan x="415" y="453.5" dy="0.35em">Lưu lịch trạng thái DA_LEN_LICH,</tspan><tspan x="415" y="470.5" dy="0.35em">trả về 201 Created</tspan></text>
+<rect x="25" y="440" width="200" height="44" rx="14" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="14" text-anchor="middle" fill="#000"><tspan x="125" y="453.5" dy="0.35em">Xem lịch đã tạo,</tspan><tspan x="125" y="470.5" dy="0.35em">theo dõi buổi phỏng vấn</tspan></text>
+<polygon points="125,517 195,545 125,573 55,545" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="125" y="537.1" dy="0.35em">Thao tác</tspan><tspan x="125" y="552.9" dy="0.35em">tiếp theo?</tspan></text>
+<polygon points="345,608 435,650 345,692 255,650" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="345" y="634.1" dy="0.35em">Là người tạo hoặc</tspan><tspan x="345" y="650.0" dy="0.35em">QTV, lịch đang</tspan><tspan x="345" y="665.9" dy="0.35em">DA_LEN_LICH?</tspan></text>
+<polygon points="590,608 695,650 590,692 485,650" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="590" y="634.1" dy="0.35em">Là người PV hoặc QTV,</tspan><tspan x="590" y="650.0" dy="0.35em">đang DA_LEN_LICH, đã</tspan><tspan x="590" y="665.9" dy="0.35em">qua giờ kết thúc?</tspan></text>
+<rect x="265" y="733" width="160" height="44" rx="14" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="14" text-anchor="middle" fill="#000"><tspan x="345" y="746.5" dy="0.35em">Đặt DA_HUY,</tspan><tspan x="345" y="763.5" dy="0.35em">trả về 200 OK</tspan></text>
+<rect x="510" y="733" width="160" height="44" rx="14" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="14" text-anchor="middle" fill="#000"><tspan x="590" y="746.5" dy="0.35em">Đặt HOAN_THANH,</tspan><tspan x="590" y="763.5" dy="0.35em">trả về 200 OK</tspan></text>
+<rect x="25" y="725" width="200" height="60" rx="14" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="14" text-anchor="middle" fill="#000"><tspan x="125" y="737.9" dy="0.35em">Xem trạng thái lịch;</tspan><tspan x="125" y="755.0" dy="0.35em">lịch HOAN_THANH được</tspan><tspan x="125" y="772.1" dy="0.35em">đánh giá phỏng vấn</tspan></text>
+<circle cx="125" cy="820" r="11" fill="#fff" stroke="#000" stroke-width="1.3"/><circle cx="125" cy="820" r="7" fill="#000"/>
+<circle cx="590" cy="820" r="11" fill="#fff" stroke="#000" stroke-width="1.3"/><circle cx="590" cy="820" r="7" fill="#000"/>
+<rect x="392" y="818" width="150" height="44" rx="14" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="14" text-anchor="middle" fill="#000"><tspan x="467" y="831.5" dy="0.35em">Trả về lỗi (403 / 400),</tspan><tspan x="467" y="848.5" dy="0.35em">hiển thị lỗi</tspan></text>
+<circle cx="665" cy="840" r="11" fill="#fff" stroke="#000" stroke-width="1.3"/><circle cx="665" cy="840" r="7" fill="#000"/>
+<rect x="580" y="212" width="120" height="76" rx="14" fill="#fff" stroke="#000" stroke-width="1.1"/>
+<text font-family="'Times New Roman', Times, serif" font-size="14" text-anchor="middle" fill="#000"><tspan x="640" y="224.4" dy="0.35em">Trả về lỗi</tspan><tspan x="640" y="241.5" dy="0.35em">(403 / 400 / 409),</tspan><tspan x="640" y="258.5" dy="0.35em">hiển thị</tspan><tspan x="640" y="275.6" dy="0.35em">thông báo lỗi</tspan></text>
+<circle cx="640" cy="340" r="11" fill="#fff" stroke="#000" stroke-width="1.3"/><circle cx="640" cy="340" r="7" fill="#000"/>
+<path d="M125 67 L125 87" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M120 77 L125 87 L130 77" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M225 125 L315 125" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M305 130 L315 125 L305 120" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M415 157 L415 178" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M410 168 L415 178 L420 168" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="421.015" y="158.07" width="27.970000000000002" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="435" y="167.0" dy="0.35em">[Có]</tspan></text>
+<path d="M415 242 L415 263" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M410 253 L415 263 L420 253" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="421.015" y="243.07" width="27.970000000000002" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="435" y="252.0" dy="0.35em">[Có]</tspan></text>
+<path d="M415 327 L415 348" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M410 338 L415 348 L420 338" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="421.015" y="328.07" width="27.970000000000002" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="435" y="337.0" dy="0.35em">[Có]</tspan></text>
+<path d="M415 412 L415 440" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M410 430 L415 440 L420 430" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="421.85" y="413.07" width="46.300000000000004" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="445" y="422.0" dy="0.35em">[Không]</tspan></text>
+<path d="M515 125 L548 125 L548 380 L515 380" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M520 210 L548 210" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M525 295 L548 295" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M548 250 L580 250" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M570 255 L580 250 L570 245" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="507.85" y="105.07" width="46.300000000000004" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="531" y="114.0" dy="0.35em">[Không]</tspan></text>
+<rect x="507.85" y="190.07" width="46.300000000000004" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="531" y="199.0" dy="0.35em">[Không]</tspan></text>
+<rect x="567" y="275.07" width="46.300000000000004" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="start" fill="#000"><tspan x="570" y="284.0" dy="0.35em">[Không]</tspan></text>
+<rect x="517.015" y="360.07" width="27.970000000000002" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="531" y="369.0" dy="0.35em">[Có]</tspan></text>
+<path d="M640 288 L640 329" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M635 319 L640 329 L645 319" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M305 462 L225 462" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M235 457 L225 462 L235 467" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M125 484 L125 517" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M120 507 L125 517 L130 507" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M125 573 L125 590 L345 590 L345 608" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M340 598 L345 608 L350 598" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="140.155" y="591.07" width="59.69" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="170" y="600.0" dy="0.35em">[Hủy lịch]</tspan></text>
+<path d="M195 545 L590 545 L590 608" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M585 598 L590 608 L595 598" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="262.81" y="525.07" width="74.37999999999998" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="300" y="534.0" dy="0.35em">[Hoàn thành]</tspan></text>
+<path d="M345 692 L345 733" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M340 723 L345 733 L350 723" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="351.015" y="704.07" width="27.970000000000002" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="365" y="713.0" dy="0.35em">[Có]</tspan></text>
+<path d="M590 692 L590 733" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M585 723 L590 733 L595 723" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="596.015" y="704.07" width="27.970000000000002" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="610" y="713.0" dy="0.35em">[Có]</tspan></text>
+<path d="M265 755 L225 755" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M235 750 L225 755 L235 760" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M125 785 L125 809" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M120 799 L125 809 L130 799" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M590 777 L590 809" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M585 799 L590 809 L595 799" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M435 650 L467 650 L467 818" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M462 808 L467 818 L472 808" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M485 650 L467 650" fill="none" stroke="#000" stroke-width="1.1"/>
+<rect x="437.85" y="629.07" width="46.300000000000004" height="17.86" fill="#fff"/>
+<text font-family="'Times New Roman', Times, serif" font-size="13" text-anchor="middle" fill="#000"><tspan x="461" y="638.0" dy="0.35em">[Không]</tspan></text>
+<path d="M542 840 L654 840" fill="none" stroke="#000" stroke-width="1.1"/>
+<path d="M644 845 L654 840 L644 835" fill="none" stroke="#000" stroke-width="1.1"/></svg>

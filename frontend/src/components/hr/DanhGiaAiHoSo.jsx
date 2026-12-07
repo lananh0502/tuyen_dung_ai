@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { Sparkles, RefreshCw } from "lucide-react";
+import {
+  Sparkles,
+  RefreshCw,
+  CircleCheck,
+  CircleAlert,
+  Info,
+  LoaderCircle,
+} from "lucide-react";
 import { api } from "../../services/apiClient";
+import { dateTime } from "../../utils/format";
+import { TheTrangThai } from "./HrChung";
 import "./DanhGiaAiHoSo.css";
 
 const TEN_TRANG_THAI = {
@@ -10,13 +19,58 @@ const TEN_TRANG_THAI = {
   THAT_BAI: "Thất bại",
 };
 
-function ngayGio(value) {
-  if (!value) return "—";
+// Tach doan nhan xet cua AI thanh tung y de hien thi dang danh sach.
+function tachY(text) {
+  return String(text || "")
+    .split(/(?<=[.;])\s+|\n+/)
+    .map((y) => y.trim().replace(/^[-•*]\s*/, "").replace(/[.;]$/, ""))
+    .filter(Boolean)
+    .map((y) => y[0].toLocaleUpperCase("vi-VN") + y.slice(1));
+}
 
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "—"
-    : date.toLocaleString("vi-VN");
+// Dai mau theo diem: chi de doc nhanh, khong thay doi ket qua.
+function mucDiem(diem) {
+  if (diem >= 75) return { mau: "cao", ten: "Phù hợp cao" };
+  if (diem >= 50) return { mau: "vua", ten: "Phù hợp một phần" };
+  return { mau: "thap", ten: "Phù hợp thấp" };
+}
+
+const dinhDangDiem = new Intl.NumberFormat("vi-VN", {
+  maximumFractionDigits: 2,
+});
+
+function VongDiem({ diem }) {
+  const r = 34;
+  const chuVi = 2 * Math.PI * r;
+  return (
+    <svg className="hrai-ring" viewBox="0 0 84 84" aria-hidden="true">
+      <circle cx="42" cy="42" r={r} className="hrai-ring-track" />
+      <circle
+        cx="42"
+        cy="42"
+        r={r}
+        className="hrai-ring-value"
+        strokeDasharray={`${(diem / 100) * chuVi} ${chuVi}`}
+        transform="rotate(-90 42 42)"
+      />
+    </svg>
+  );
+}
+
+function DanhSachY({ text, macDinh, loai }) {
+  const cacY = tachY(text);
+  if (cacY.length === 0) return <p className="hrai-empty-text">{macDinh}</p>;
+  const Icon = loai === "tot" ? CircleCheck : CircleAlert;
+  return (
+    <ul className={`hrai-points hrai-points-${loai}`}>
+      {cacY.map((y, index) => (
+        <li key={index}>
+          <Icon size={15} />
+          <span>{y}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default function DanhGiaAiHoSo({ idHoSo }) {
@@ -162,10 +216,13 @@ export default function DanhGiaAiHoSo({ idHoSo }) {
   return (
     <section className="hrai-section">
       <div className="hrai-heading">
-        <h3>
+        <span className="hrai-mark">
           <Sparkles size={17} />
-          Đánh giá bằng AI
-        </h3>
+        </span>
+        <div>
+          <h3>Đánh giá CV bằng AI</h3>
+          <p>Đối chiếu CV với tin tuyển dụng đã lưu khi ứng tuyển</p>
+        </div>
 
         <button
           type="button"
@@ -175,14 +232,9 @@ export default function DanhGiaAiHoSo({ idHoSo }) {
           disabled={dangTai || dangXuLy}
           onClick={() => setLanTai((value) => value + 1)}
         >
-          <RefreshCw size={16} />
+          <RefreshCw size={15} />
         </button>
       </div>
-
-      <p className="hrai-note">
-        AI đối chiếu nội dung CV với tin tuyển dụng đã lưu khi ứng tuyển.
-        Kết quả dùng để tham khảo; HR quyết định việc tuyển dụng.
-      </p>
 
       {loi && <p className="hrai-error" role="alert">{loi}</p>}
 
@@ -190,15 +242,117 @@ export default function DanhGiaAiHoSo({ idHoSo }) {
         <p className="hrai-error" role="alert">{loiThaoTac}</p>
       )}
 
+      {dangTai && danhSach.length === 0 && (
+        <p className="hrai-note">Đang tải kết quả...</p>
+      )}
+
+      {!dangTai && !loi && danhSach.length === 0 && (
+        <p className="hrai-note hrai-none">
+          Hồ sơ chưa có đánh giá AI. Bấm nút bên dưới để AI chấm mức độ phù hợp của CV.
+        </p>
+      )}
+
+      {danhSach.length > 0 && (
+        <div className="hrai-results">
+          {danhSach.map((item, index) => {
+            const diem = Number(item.diemPhuHop);
+            const coDiem =
+              item.diemPhuHop !== null &&
+              item.diemPhuHop !== undefined &&
+              Number.isFinite(diem) &&
+              diem >= 0 &&
+              diem <= 100;
+            const muc = coDiem ? mucDiem(diem) : null;
+
+            return (
+              <article
+                className={`hrai-result${index > 0 ? " hrai-result-old" : ""}`}
+                key={item.idDanhGiaAi}
+              >
+                {item.trangThai === "HOAN_THANH" ? (
+                  <>
+                    <div className={`hrai-score hrai-muc-${muc?.mau || "none"}`}>
+                      <div className="hrai-ring-wrap">
+                        <VongDiem diem={coDiem ? diem : 0} />
+                        <div className="hrai-ring-text">
+                          <strong>{coDiem ? dinhDangDiem.format(diem) : "—"}</strong>
+                          <span>/100</span>
+                        </div>
+                      </div>
+                      <div className="hrai-score-text">
+                        <strong>{muc ? muc.ten : "Chưa có điểm"}</strong>
+                        <span>Mức độ phù hợp tham khảo</span>
+                        <small>
+                          Đánh giá #{item.idDanhGiaAi} · {dateTime(item.ngayHoanThanh)}
+                        </small>
+                      </div>
+                    </div>
+
+                    <div className="hrai-text">
+                      <h4>Điểm phù hợp</h4>
+                      <DanhSachY
+                        loai="tot"
+                        text={item.diemPhuHopChiTiet}
+                        macDinh="Chưa có nhận xét chi tiết."
+                      />
+                    </div>
+
+                    <div className="hrai-text">
+                      <h4>Điểm còn thiếu</h4>
+                      <DanhSachY
+                        loai="thieu"
+                        text={item.diemConThieu}
+                        macDinh="Chưa có thông tin về điểm còn thiếu."
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <div className="hrai-result-heading">
+                    <strong>Đánh giá #{item.idDanhGiaAi}</strong>
+                    <TheTrangThai
+                      ma={item.trangThai}
+                      ten={TEN_TRANG_THAI[item.trangThai]}
+                      nho
+                    />
+                  </div>
+                )}
+
+                {item.trangThai === "CHO_XU_LY" && (
+                  <p className="hrai-note">
+                    Yêu cầu đã lưu, chưa được xử lý.
+                  </p>
+                )}
+
+                {item.trangThai === "DANG_XU_LY" && (
+                  <p className="hrai-note">
+                    AI đang phân tích. Kết quả sẽ được tải lại tự động.
+                  </p>
+                )}
+
+                {item.trangThai === "THAT_BAI" && (
+                  <p className="hrai-error">
+                    {item.thongBaoLoi || "Đánh giá AI thất bại."}
+                  </p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+
       <button
         type="button"
-        className="hrai-start"
+        className={`hrai-start${danhSach.length > 0 ? " hrai-start-again" : ""}`}
         disabled={
           dangTai || dangXuLy || Boolean(loi) || coYeuCauDangChay
         }
         onClick={danhGia}
       >
-        <Sparkles size={17} />
+        {dangXuLy || coYeuCauDangChay ? (
+          <LoaderCircle size={16} className="hrai-spin" />
+        ) : (
+          <Sparkles size={16} />
+        )}
         {dangXuLy || coYeuCauDangChay
           ? "AI đang xử lý..."
           : yeuCauCho
@@ -214,82 +368,12 @@ export default function DanhGiaAiHoSo({ idHoSo }) {
         </p>
       )}
 
-      {dangTai && <p className="hrai-note">Đang tải kết quả...</p>}
-
-      {!dangTai && !loi && danhSach.length === 0 && (
-        <p className="hrai-note">Hồ sơ chưa có đánh giá AI.</p>
-      )}
-
-      <div className="hrai-results">
-        {danhSach.map((item) => {
-          const diem = Number(item.diemPhuHop);
-          const coDiem =
-            item.diemPhuHop !== null &&
-            item.diemPhuHop !== undefined &&
-            Number.isFinite(diem) &&
-            diem >= 0 &&
-            diem <= 100;
-
-          return (
-            <article className="hrai-result" key={item.idDanhGiaAi}>
-              <div className="hrai-result-heading">
-                <strong>Đánh giá #{item.idDanhGiaAi}</strong>
-                <span className={`hrai-status hrai-${item.trangThai}`}>
-                  {TEN_TRANG_THAI[item.trangThai] || item.trangThai}
-                </span>
-              </div>
-
-              {item.trangThai === "HOAN_THANH" && (
-                <>
-                  <div className="hrai-score">
-                    <strong>{coDiem ? diem.toFixed(2) : "—"}</strong>
-                    <span>/ 100</span>
-                    <small>Mức độ phù hợp tham khảo</small>
-                  </div>
-
-                  <div className="hrai-text">
-                    <h4>Điểm phù hợp</h4>
-                    <p>
-                      {item.diemPhuHopChiTiet ||
-                        "Chưa có nhận xét chi tiết."}
-                    </p>
-                  </div>
-
-                  <div className="hrai-text">
-                    <h4>Điểm còn thiếu</h4>
-                    <p>
-                      {item.diemConThieu ||
-                        "Chưa có thông tin về điểm còn thiếu."}
-                    </p>
-                  </div>
-
-                  <small className="hrai-date">
-                    Hoàn thành: {ngayGio(item.ngayHoanThanh)}
-                  </small>
-                </>
-              )}
-
-              {item.trangThai === "CHO_XU_LY" && (
-                <p className="hrai-note">
-                  Yêu cầu đã lưu, chưa được xử lý.
-                </p>
-              )}
-
-              {item.trangThai === "DANG_XU_LY" && (
-                <p className="hrai-note">
-                  AI đang phân tích. Kết quả sẽ được tải lại tự động.
-                </p>
-              )}
-
-              {item.trangThai === "THAT_BAI" && (
-                <p className="hrai-error">
-                  {item.thongBaoLoi || "Đánh giá AI thất bại."}
-                </p>
-              )}
-            </article>
-          );
-        })}
-      </div>
+      <p className="hrai-disclaimer">
+        <Info size={14} />
+        <span>
+          Kết quả chỉ mang tính tham khảo; HR là người quyết định việc tuyển dụng.
+        </span>
+      </p>
     </section>
   );
 }

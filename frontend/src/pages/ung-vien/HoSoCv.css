@@ -1,0 +1,468 @@
+/* Trang Ho so & CV cua ung vien */
+.hscv-page {
+  max-width: 1240px;
+  color: var(--ink);
+}
+
+.hscv-page .field {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hscv-page .field input,
+.hscv-page .field textarea {
+  border-color: #e2d6cc;
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+.hscv-page .field input:focus,
+.hscv-page .field textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px #a83b121a;
+}
+
+.hscv-page .field input[readonly] {
+  background: #faf6f2;
+  color: var(--ink-soft);
+}
+
+.hscv-page .field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.hscv-page input[type="file"] {
+  padding: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.hscv-page input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #faf6f2;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hscv-page .btn {
+  min-height: 40px;
+}
+
+/* The tom tat */
+.hscv-summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(220px, 300px);
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.hscv-avatar {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+  background: var(--brand-soft);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--brand);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.hscv-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hscv-summary-info {
+  min-width: 0;
+}
+
+.hscv-summary-info h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.hscv-headline {
+  margin: 2px 0 10px;
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.hscv-summary-info ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hscv-summary-info li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.hscv-summary-info li svg {
+  flex-shrink: 0;
+  color: #a2948a;
+}
+
+.hscv-progress {
+  padding: 16px;
+  border-radius: 12px;
+  background: #faf6f2;
+}
+
+.hscv-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.hscv-progress-head strong {
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.hscv-progress-bar {
+  height: 8px;
+  margin: 8px 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ebe2da;
+}
+
+.hscv-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand);
+}
+
+.hscv-progress small {
+  color: #85766c;
+  font-size: 12px;
+}
+
+/* Bo cuc 2 cot */
+.hscv-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.hscv-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.hscv-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.hscv-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 17px;
+}
+
+.hscv-card-title svg {
+  color: var(--brand);
+}
+
+.hscv-card-desc {
+  margin: -10px 0 16px;
+  font-size: 13px;
+}
+
+.hscv-divider {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.hscv-page .hscv-divider {
+  margin-top: 20px;
+}
+
+.hscv-page label.hscv-divider {
+  margin-bottom: 0;
+}
+
+/* O chon tep tu thiet ke (an input goc nhung van giu required) */
+.hscv-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid #e2d6cc;
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.hscv-file:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px #a83b121a;
+}
+
+.hscv-page .hscv-file input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.hscv-file-btn {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #faf6f2;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hscv-file-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tai CV */
+.hscv-upload {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px dashed #e3b896;
+  border-radius: 12px;
+  background: #fffaf6;
+}
+
+.hscv-upload .field {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.hscv-upload-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.hscv-cv-list {
+  display: grid;
+  gap: 12px;
+}
+
+.hscv-cv {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.hscv-pdf {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 48px;
+  border-radius: 8px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.hscv-cv-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hscv-cv-info strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.hscv-cv-info small {
+  display: block;
+  margin-top: 2px;
+  color: #85766c;
+  font-size: 12.5px;
+}
+
+.hscv-cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hscv-cv-actions .btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.hscv-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #faf6f2;
+  color: var(--brand);
+}
+
+.hscv-empty p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+/* Form ho so nghe nghiep */
+.hscv-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.hscv-wide {
+  grid-column: 1 / -1;
+}
+
+.hscv-form-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1100px) {
+  .hscv-summary {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .hscv-progress {
+    grid-column: 1 / -1;
+  }
+
+  .hscv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hscv-grid > .hscv-col:first-child {
+    order: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .hscv-summary {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .hscv-avatar {
+    width: 76px;
+    height: 76px;
+    font-size: 28px;
+  }
+
+  .hscv-progress {
+    width: 100%;
+  }
+
+  .hscv-card {
+    padding: 18px;
+  }
+
+  .hscv-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hscv-upload {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hscv-upload-icon {
+    display: none;
+  }
+
+  .hscv-cv {
+    flex-wrap: wrap;
+  }
+
+  .hscv-cv-actions {
+    width: 100%;
+  }
+
+  .hscv-cv-actions .btn {
+    flex: 1 1 auto;
+    gap: 4px;
+    padding: 6px 8px;
+    white-space: nowrap;
+  }
+
+  .hscv-form-foot .btn {
+    width: 100%;
+  }
+}

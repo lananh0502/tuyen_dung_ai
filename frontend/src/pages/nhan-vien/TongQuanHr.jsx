@@ -7,34 +7,33 @@ import {
   UserCheck,
   ArrowRight,
   RefreshCw,
+  MapPin,
+  Video,
+  Clock,
 } from "lucide-react";
 
 import { api } from "../../services/apiClient";
 import { useAuth } from "../../contexts/useAuth";
+import { dateTime, gio, ngay } from "../../utils/format";
+import { TEN_TRANG_THAI_HO_SO as TRANG_THAI, MAU_TRANG_THAI } from "../../components/hr/hrHangSo";
+import { NguoiUngTuyen, TheTrangThai } from "../../components/hr/HrChung";
 import "./TongQuanHr.css";
-
-const TRANG_THAI = {
-  DA_NOP: "Đã nộp",
-  SANG_LOC: "Sàng lọc",
-  PHONG_VAN: "Phỏng vấn",
-  DE_NGHI_TUYEN: "Đề nghị tuyển",
-  TRUNG_TUYEN: "Trúng tuyển",
-  TU_CHOI: "Từ chối",
-  DA_RUT: "Đã rút",
-};
-
-function ngayGio(value) {
-  if (!value) return "—";
-  const date = new Date(value);
-
-  return Number.isNaN(date.getTime())
-    ? "—"
-    : date.toLocaleString("vi-VN");
-}
 
 function mocThoiGian(value) {
   const time = new Date(value).getTime();
   return Number.isFinite(time) ? time : 0;
+}
+
+// Khoi ngay nho cho lich: "08" + "Th12"
+function KhoiNgay({ value }) {
+  const d = new Date(value);
+  const hopLe = !Number.isNaN(d.getTime());
+  return (
+    <span className="tqhr-date" aria-hidden="true">
+      <strong>{hopLe ? String(d.getDate()).padStart(2, "0") : "--"}</strong>
+      <small>{hopLe ? `Th${d.getMonth() + 1}` : ""}</small>
+    </span>
+  );
 }
 
 export default function TongQuanHr() {
@@ -130,32 +129,32 @@ export default function TongQuanHr() {
     {
       ten: "Tin đang mở",
       soLuong: tin.filter((item) => item.trangThai === "DANG_MO").length,
-      ghiChu: `${tin.length} tin phụ trách`,
+      ghiChu: `Trên tổng ${tin.length} tin bạn phụ trách`,
       Icon: BriefcaseBusiness,
       link: "/nhan-vien/tin-tuyen-dung",
-      mau: "blue",
+      mau: "brand",
     },
     {
       ten: "Hồ sơ mới",
       soLuong: hoSo.filter((item) => item.trangThai === "DA_NOP").length,
-      ghiChu: "Hồ sơ đang ở trạng thái Đã nộp",
+      ghiChu: "Đang chờ sàng lọc",
       Icon: Files,
       link: "/nhan-vien/ho-so-ung-tuyen",
-      mau: "orange",
+      mau: "blue",
     },
     {
-      ten: "Lịch phỏng vấn sắp tới",
+      ten: "Phỏng vấn sắp tới",
       soLuong: lichSapToi.length,
-      ghiChu: "Đã lên lịch, chưa đến giờ bắt đầu",
+      ghiChu: "Đã lên lịch, chưa diễn ra",
       Icon: CalendarDays,
       link: "/nhan-vien/lich-phong-van",
-      mau: "purple",
+      mau: "violet",
     },
     {
-      ten: "Ứng viên trúng tuyển",
+      ten: "Trúng tuyển",
       soLuong: hoSo.filter((item) => item.trangThai === "TRUNG_TUYEN")
         .length,
-      ghiChu: "Số hồ sơ ở trạng thái Trúng tuyển",
+      ghiChu: "Hồ sơ đã có kết quả trúng tuyển",
       Icon: UserCheck,
       link: "/nhan-vien/ho-so-ung-tuyen",
       mau: "green",
@@ -164,33 +163,33 @@ export default function TongQuanHr() {
 
   return (
     <div className="tqhr-page">
-      <div className="tqhr-heading">
+      <div className="tqhr-heading hr-head">
         <div>
-          <span className="tqhr-eyebrow">KHU VỰC TUYỂN DỤNG</span>
+          <span className="tqhr-eyebrow">Hôm nay, {ngay(hienTai)}</span>
           <h1>Xin chào, {user.hoTen}</h1>
           <p>Theo dõi tin tuyển dụng, hồ sơ và lịch phỏng vấn của bạn.</p>
         </div>
 
         <button
           type="button"
-          className="tqhr-refresh"
+          className="hr-btn"
           disabled={dangTai}
           onClick={() => setLanTai((cu) => cu + 1)}
         >
-          <RefreshCw size={17} />
+          <RefreshCw size={16} />
           Làm mới
         </button>
       </div>
 
       {loi && (
-        <div className="tqhr-error" role="alert">
+        <div className="hr-alert hr-alert-error" role="alert">
           {loi}
         </div>
       )}
 
-      {dangTai ? (
+      {dangTai && !duLieu ? (
         <section className="tqhr-panel">
-          <p className="tqhr-muted">Đang tải tổng quan...</p>
+          <p className="hr-muted">Đang tải tổng quan...</p>
         </section>
       ) : !loi && duLieu ? (
         <>
@@ -198,15 +197,16 @@ export default function TongQuanHr() {
             {cards.map(({ ten, soLuong, ghiChu, Icon, link, mau }) => (
               <Link className="tqhr-card" to={link} key={ten}>
                 <div className="tqhr-card-top">
-                  <span className={`tqhr-icon ${mau}`}>
-                    <Icon size={23} />
+                  <span className="tqhr-card-label">{ten}</span>
+                  <span className={`tqhr-icon tqhr-icon-${mau}`}>
+                    <Icon size={18} />
                   </span>
-                  <ArrowRight size={17} />
                 </div>
-
-                <span className="tqhr-card-label">{ten}</span>
                 <strong className="tqhr-number">{soLuong}</strong>
-                <small>{ghiChu}</small>
+                <small>
+                  {ghiChu}
+                  <ArrowRight size={14} />
+                </small>
               </Link>
             ))}
           </div>
@@ -214,93 +214,125 @@ export default function TongQuanHr() {
           <div className="tqhr-columns">
             <section className="tqhr-panel">
               <div className="tqhr-section-heading">
-                <h2>Hồ sơ theo trạng thái</h2>
-                <span className="tqhr-total">{hoSo.length} hồ sơ</span>
+                <div>
+                  <h2>Hồ sơ theo trạng thái</h2>
+                  <p>Tổng cộng {hoSo.length} hồ sơ trong các tin bạn phụ trách</p>
+                </div>
               </div>
 
-              <div className="tqhr-status-list">
-                {thongKe.map((item) => (
-                  <div className="tqhr-status-row" key={item.trangThai}>
-                    <div className="tqhr-status-label">
-                      <span>{item.ten}</span>
-                      <strong>{item.soLuong}</strong>
-                    </div>
-
-                    <div className="tqhr-bar">
-                      <div
-                        className={`tqhr-bar-fill ${item.trangThai}`}
-                        style={{
-                          width: `${
-                            hoSo.length
-                              ? (item.soLuong / hoSo.length) * 100
-                              : 0
-                          }%`,
-                        }}
+              {hoSo.length > 0 && (
+                <div className="tqhr-stack" aria-hidden="true">
+                  {thongKe
+                    .filter((item) => item.soLuong > 0)
+                    .map((item) => (
+                      <span
+                        key={item.trangThai}
+                        className={`hr-tone-${MAU_TRANG_THAI[item.trangThai]}`}
+                        style={{ flexGrow: item.soLuong }}
                       />
-                    </div>
-                  </div>
-                ))}
-              </div>
+                    ))}
+                </div>
+              )}
+
+              <ul className="tqhr-status-list">
+                {thongKe.map((item) => {
+                  const tiLe = hoSo.length
+                    ? Math.round((item.soLuong / hoSo.length) * 100)
+                    : 0;
+                  return (
+                    <li
+                      className={`tqhr-status-row hr-tone-${MAU_TRANG_THAI[item.trangThai]}`}
+                      key={item.trangThai}
+                    >
+                      <span className="tqhr-dot" />
+                      <span className="tqhr-status-name">{item.ten}</span>
+                      <span className="tqhr-bar">
+                        <span style={{ width: `${tiLe}%` }} />
+                      </span>
+                      <strong>{item.soLuong}</strong>
+                      <small>{tiLe}%</small>
+                    </li>
+                  );
+                })}
+              </ul>
             </section>
 
             <section className="tqhr-panel">
               <div className="tqhr-section-heading">
-                <h2>Lịch phỏng vấn gần nhất</h2>
+                <div>
+                  <h2>Phỏng vấn sắp tới</h2>
+                  <p>{lichSapToi.length} buổi đã lên lịch</p>
+                </div>
                 <Link to="/nhan-vien/lich-phong-van">
-                  Xem tất cả <ArrowRight size={15} />
+                  Xem lịch <ArrowRight size={15} />
                 </Link>
               </div>
 
               {lichSapToi.length === 0 ? (
-                <p className="tqhr-empty">Chưa có lịch phỏng vấn sắp tới.</p>
+                <div className="hr-empty">
+                  <span className="hr-empty-icon">
+                    <CalendarDays size={22} />
+                  </span>
+                  <strong>Chưa có lịch phỏng vấn sắp tới</strong>
+                  <p>Lịch mới tạo sẽ hiển thị tại đây.</p>
+                </div>
               ) : (
-                <div className="tqhr-agenda">
+                <ul className="tqhr-agenda">
                   {lichSapToi.slice(0, 4).map((item) => {
                     const hs = mapHoSo.get(String(item.idHoSoUngTuyen));
+                    const trucTuyen = item.hinhThuc === "TRUC_TUYEN";
 
                     return (
-                      <div className="tqhr-agenda-item" key={item.idLichPhongVan}>
-                        <span className="tqhr-icon purple">
-                          <CalendarDays size={20} />
-                        </span>
+                      <li className="tqhr-agenda-item" key={item.idLichPhongVan}>
+                        <KhoiNgay value={item.thoiGianBatDau} />
 
-                        <div>
+                        <div className="tqhr-agenda-body">
                           <strong>
                             {hs?.hoTen || `Hồ sơ #${item.idHoSoUngTuyen}`}
                           </strong>
                           <p>{hs?.tieuDeTin || "Lịch bạn được phân công"}</p>
-                          <small>
-                            {ngayGio(item.thoiGianBatDau)}
-                            {" · Vòng "}
-                            {item.soVong}
-                          </small>
-                          <small>
-                            {item.hinhThuc === "TRUC_TUYEN"
-                              ? "Trực tuyến"
-                              : item.diaDiem || "Trực tiếp"}
-                          </small>
+                          <div className="tqhr-agenda-meta">
+                            <span>
+                              <Clock size={13} />
+                              {gio(item.thoiGianBatDau)} – {gio(item.thoiGianKetThuc)}
+                            </span>
+                            <span>
+                              {trucTuyen ? <Video size={13} /> : <MapPin size={13} />}
+                              {trucTuyen ? "Trực tuyến" : item.diaDiem || "Trực tiếp"}
+                            </span>
+                          </div>
                         </div>
-                      </div>
+
+                        <span className="tqhr-round">Vòng {item.soVong}</span>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               )}
             </section>
           </div>
 
-          <section className="tqhr-panel">
+          <section className="tqhr-panel tqhr-panel-flush">
             <div className="tqhr-section-heading">
-              <h2>Hồ sơ nộp gần nhất</h2>
+              <div>
+                <h2>Hồ sơ nộp gần nhất</h2>
+                <p>{hoSoMoiNhat.length} hồ sơ mới nhận</p>
+              </div>
               <Link to="/nhan-vien/ho-so-ung-tuyen">
                 Quản lý hồ sơ <ArrowRight size={15} />
               </Link>
             </div>
 
             {hoSoMoiNhat.length === 0 ? (
-              <p className="tqhr-empty">Chưa có hồ sơ ứng tuyển.</p>
+              <div className="hr-empty">
+                <span className="hr-empty-icon">
+                  <Files size={22} />
+                </span>
+                <strong>Chưa có hồ sơ ứng tuyển</strong>
+              </div>
             ) : (
-              <div className="tqhr-table-wrap">
-                <table className="tqhr-table">
+              <div className="hr-table-wrap">
+                <table className="hr-table tqhr-recent">
                   <thead>
                     <tr>
                       <th>Ứng viên</th>
@@ -314,21 +346,18 @@ export default function TongQuanHr() {
                     {hoSoMoiNhat.map((item) => (
                       <tr key={item.idHoSoUngTuyen}>
                         <td>
-                          <strong>
-                            {item.hoTen || `Ứng viên #${item.idUngVien}`}
-                          </strong>
-                          <small>
-                            {item.thuDienTu ||
-                              `Hồ sơ #${item.idHoSoUngTuyen}`}
-                          </small>
+                          <NguoiUngTuyen
+                            hoTen={item.hoTen || `Ứng viên #${item.idUngVien}`}
+                            phu={item.thuDienTu || `Hồ sơ #${item.idHoSoUngTuyen}`}
+                          />
                         </td>
-
                         <td>{item.tieuDeTin}</td>
-                        <td>{ngayGio(item.ngayNop)}</td>
+                        <td className="hr-nowrap">{dateTime(item.ngayNop)}</td>
                         <td>
-                          <span className={`tqhr-badge ${item.trangThai}`}>
-                            {TRANG_THAI[item.trangThai] || item.trangThai}
-                          </span>
+                          <TheTrangThai
+                            ma={item.trangThai}
+                            ten={TRANG_THAI[item.trangThai]}
+                          />
                         </td>
                       </tr>
                     ))}

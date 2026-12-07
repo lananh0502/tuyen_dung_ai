@@ -1,9 +1,58 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, CheckCircle2, Sparkles } from "lucide-react";
 import { useAuth } from "../../contexts/useAuth";
 import { ErrorBox } from "../../components/common/Feedback";
-import Logo from "../../components/navigation/Logo";
+import "./CongKhai.css";
+
+const BUOC_MO_PHONG = ["Đã nộp", "Đang xét", "Phỏng vấn", "Kết quả"];
+
+// Khung thuong hieu ben trai trang dang nhap / dang ky (chi hien tren man hinh rong)
+export function ThuongHieuAuth({ tieuDe, diemManh }) {
+  return (
+    <aside className="ck-auth-brand" aria-hidden="true">
+      <div className="ck-auth-brand-top">
+        <span className="ck-auth-brand-mark">
+          <img src="/at-logo.svg" alt="" width="36" height="36" />
+          AT Careers
+        </span>
+        <h2>{tieuDe}</h2>
+        <ul>
+          {diemManh.map((d) => (
+            <li key={d}>
+              <CheckCircle2 size={18} />
+              {d}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="ck-mock">
+        <div className="ck-mock-head">
+          <span className="ck-mock-avatar" />
+          <div className="ck-mock-lines">
+            <span />
+            <span />
+          </div>
+          <span className="ck-mock-ai">
+            <Sparkles size={12} />
+            AI đã chấm
+          </span>
+        </div>
+        <div className="ck-mock-bar">
+          <span />
+        </div>
+        <ol className="ck-mock-steps">
+          {BUOC_MO_PHONG.map((b, i) => (
+            <li key={b} className={i < 3 ? "xong" : ""}>
+              <span />
+              {b}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </aside>
+  );
+}
 export default function DangNhap() {
   const { user, login } = useAuth(),
     location = useLocation();
@@ -30,11 +79,18 @@ export default function DangNhap() {
     }
   }
   return (
-    <div className="auth-page auth-sign-in">
-      <section className="auth-card">
-        <Logo />
+    <div className="ck-auth">
+      <ThuongHieuAuth
+        tieuDe="Theo dõi trọn vẹn hành trình ứng tuyển của bạn"
+        diemManh={[
+          "Tìm các vị trí đang mở theo từ khóa và địa điểm",
+          "Gửi CV PDF và theo dõi trạng thái hồ sơ",
+          "Nhận lịch hẹn và kết quả phỏng vấn ngay trên hệ thống",
+        ]}
+      />
+      <section className="ck-auth-card">
         <h1>Đăng nhập</h1>
-        <p className="muted">Chào mừng bạn quay lại!</p>
+        <p className="muted">Chào mừng bạn quay lại! Đăng nhập để tiếp tục.</p>
         {location.state?.notice && (
           <div className="success-box" role="status">
             {location.state.notice}

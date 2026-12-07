@@ -1,0 +1,411 @@
+/* ==========================================================================
+   Thanh phan dung chung khu vuc HR: the trang thai, anh dai dien,
+   nut bam, o nhap lieu, bang, trang thai rong.
+   ========================================================================== */
+
+/* ---------- Bang mau cho the trang thai ---------- */
+.hr-tone-blue { --tone: #2f5fa7; --tone-bg: #eaf1fb; --tone-dot: #3b78d4; }
+.hr-tone-amber { --tone: #95600a; --tone-bg: #fdf3dc; --tone-dot: #e0a21a; }
+.hr-tone-violet { --tone: #6b3fc4; --tone-bg: #f1ecfd; --tone-dot: #8b5cf6; }
+.hr-tone-teal { --tone: #0b7380; --tone-bg: #e2f5f6; --tone-dot: #14a3b3; }
+.hr-tone-green { --tone: #1b7a46; --tone-bg: #e5f5eb; --tone-dot: #2fa863; }
+.hr-tone-red { --tone: #b4352d; --tone-bg: #fdecea; --tone-dot: #e0564b; }
+.hr-tone-gray { --tone: #63574f; --tone-bg: #f1ece8; --tone-dot: #a3958b; }
+
+.hr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: var(--tone-bg);
+  color: var(--tone);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.hr-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--tone-dot);
+}
+
+.hr-badge-sm {
+  padding: 2px 8px 2px 7px;
+  font-size: 11px;
+}
+
+/* ---------- Anh dai dien chu cai ---------- */
+.hr-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.hr-avatar-lg {
+  width: 52px;
+  height: 52px;
+  font-size: 20px;
+}
+
+.hr-avatar-brand { background: #fbe4d6; color: #a83b12; }
+.hr-avatar-blue { background: #e3ecfa; color: #2f5fa7; }
+.hr-avatar-violet { background: #ece4fc; color: #6b3fc4; }
+.hr-avatar-teal { background: #ddf2f3; color: #0b7380; }
+.hr-avatar-green { background: #e0f2e7; color: #1b7a46; }
+.hr-avatar-amber { background: #fbefd2; color: #8a5a08; }
+
+.hr-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hr-person-text {
+  display: grid;
+  min-width: 0;
+}
+
+.hr-person-text strong {
+  overflow: hidden;
+  color: var(--ink, #2b201b);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hr-person-text small {
+  overflow: hidden;
+  margin-top: 1px;
+  color: #85776d;
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Nut bam ---------- */
+#root .hr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line, #ebe2da);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  color: var(--ink, #2b201b);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+#root .hr-btn:hover:not(:disabled) {
+  border-color: #dcc8b9;
+  background: #fbf7f4;
+}
+
+#root .hr-btn-primary {
+  border-color: var(--brand, #a83b12);
+  background: var(--brand, #a83b12);
+  color: #fff;
+}
+
+#root .hr-btn-primary:hover:not(:disabled) {
+  border-color: #8c300e;
+  background: #8c300e;
+}
+
+#root .hr-btn-danger {
+  color: #b4352d;
+}
+
+#root .hr-btn-danger:hover:not(:disabled) {
+  border-color: #f0c2bd;
+  background: #fdf1ef;
+}
+
+#root .hr-btn-success {
+  color: #1b7a46;
+}
+
+#root .hr-btn-success:hover:not(:disabled) {
+  border-color: #b8e0c7;
+  background: #eef8f1;
+}
+
+#root .hr-btn-sm {
+  min-height: 32px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+#root .hr-btn-icon {
+  width: 38px;
+  padding: 0;
+}
+
+#root .hr-btn-block {
+  width: 100%;
+}
+
+#root .hr-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- O nhap lieu ---------- */
+.hr-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink, #2b201b);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hr-field > span small {
+  color: #85776d;
+  font-weight: 400;
+}
+
+.hr-field :is(input, select, textarea),
+.hr-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid #e2d6cc;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink, #2b201b);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.hr-field textarea {
+  resize: vertical;
+}
+
+.hr-field :is(input, select, textarea):focus,
+.hr-control:focus {
+  border-color: #c9764a;
+  outline: 3px solid #a83b1222;
+  outline-offset: 0;
+}
+
+.hr-field :is(input, select, textarea):disabled {
+  background: #faf7f4;
+}
+
+.hr-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e2d6cc;
+  border-radius: 8px;
+  background: #fff;
+  color: #9c8e84;
+}
+
+.hr-search:focus-within {
+  border-color: #c9764a;
+  outline: 3px solid #a83b1222;
+}
+
+.hr-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink, #2b201b);
+  font-size: 14px;
+}
+
+#root .hr-search input:focus-visible {
+  outline: none;
+}
+
+/* ---------- Tieu de trang ---------- */
+.hr-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hr-head h1 {
+  margin: 0 0 6px;
+}
+
+.hr-head p {
+  margin: 0;
+  color: var(--ink-soft, #5d5049);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.hr-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Bang ---------- */
+.hr-table-wrap {
+  overflow-x: auto;
+}
+
+.hr-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.dashboard-content .hr-table thead {
+  background: #faf6f2;
+}
+
+.hr-table th {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line, #ebe2da);
+  white-space: nowrap;
+}
+
+.hr-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #f2ebe5;
+  color: var(--ink, #2b201b);
+  vertical-align: middle;
+}
+
+.hr-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.dashboard-content .hr-table tbody tr:hover {
+  background: #fcf9f6;
+}
+
+.hr-table .hr-cell-sub {
+  display: block;
+  margin-top: 2px;
+  color: #85776d;
+  font-size: 12.5px;
+}
+
+.hr-table .hr-cell-strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hr-nowrap {
+  white-space: nowrap;
+}
+
+.hr-right {
+  text-align: right;
+}
+
+/* ---------- Trang thai rong / thong bao ---------- */
+.hr-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 48px 20px;
+  color: #85776d;
+  font-size: 14px;
+  text-align: center;
+}
+
+.hr-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  background: #f5eee8;
+  color: #a08f83;
+}
+
+.hr-empty strong {
+  color: var(--ink, #2b201b);
+  font-size: 15px;
+}
+
+.hr-empty p {
+  max-width: 44ch;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.hr-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.hr-alert-success {
+  border-color: #c4e6d1;
+  background: #eef8f2;
+  color: #1b6a3e;
+}
+
+.hr-alert-error {
+  border-color: #f3cbc6;
+  background: #fdf1ef;
+  color: #a2302a;
+}
+
+.hr-muted {
+  color: #85776d;
+}
+
+@media (max-width: 640px) {
+  .hr-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hr-table th,
+  .hr-table td {
+    padding-inline: 12px;
+  }
+}

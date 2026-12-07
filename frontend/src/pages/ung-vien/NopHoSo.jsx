@@ -6,9 +6,14 @@ import {
   Upload,
   Send,
   CheckCircle2,
+  Building2,
+  Clock3,
+  Wallet,
 } from "lucide-react";
 import { api } from "../../services/apiClient";
 import { useAuth } from "../../contexts/useAuth";
+import { conLai, dateTime, ngay, salary, workTypes } from "../../utils/format";
+import { Loading } from "../../components/common/Feedback";
 import "./UngTuyen.css";
 
 export default function NopHoSo() {
@@ -122,7 +127,11 @@ export default function NopHoSo() {
   }
 
   if (dangTai) {
-    return <section className="ut-page">Đang tải thông tin...</section>;
+    return (
+      <section className="ut-page">
+        <Loading text="Đang tải thông tin..." />
+      </section>
+    );
   }
 
   if (!tin) {
@@ -164,10 +173,28 @@ export default function NopHoSo() {
           <div className="ut-position-icon">
             <BriefcaseBusiness size={28} />
           </div>
-          <div>
+          <div className="ut-position-body">
             <h3>{tin.tieuDe}</h3>
-            <p>{tin.tenPhongBan}</p>
-            <span><MapPin size={14} /> {tin.diaDiem}</span>
+            <div className="ut-position-meta">
+              {tin.tenPhongBan && (
+                <span><Building2 size={14} /> {tin.tenPhongBan}</span>
+              )}
+              <span><MapPin size={14} /> {tin.diaDiem}</span>
+              <span><Wallet size={14} /> {salary(tin)}</span>
+              {tin.hinhThucLamViec && (
+                <span>
+                  <BriefcaseBusiness size={14} />
+                  {workTypes[tin.hinhThucLamViec] || tin.hinhThucLamViec}
+                </span>
+              )}
+              {tin.hanNopHoSo && (
+                <span>
+                  <Clock3 size={14} /> Hạn nộp {dateTime(tin.hanNopHoSo)}
+                  {" · "}
+                  {conLai(tin.hanNopHoSo)}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
@@ -184,6 +211,7 @@ export default function NopHoSo() {
                 {cvs.map((cv) => (
                   <option key={cv.idCv} value={cv.idCv}>
                     {cv.tenTepGoc}
+                    {cv.ngayTao ? ` · ${ngay(cv.ngayTao)}` : ""}
                   </option>
                 ))}
               </select>

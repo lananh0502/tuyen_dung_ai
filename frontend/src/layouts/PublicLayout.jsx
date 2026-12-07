@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "../components/navigation/Header";
+import Footer from "../components/navigation/Footer";
 export default function PublicLayout() {
   const { pathname } = useLocation();
 
@@ -9,16 +10,12 @@ export default function PublicLayout() {
   }, [pathname]);
 
   return (
-    <>
+    <div className="public-shell">
       <Header />
       <main>
         <Outlet />
       </main>
-      <footer className="footer">
-        <div className="container">
-          AT <span>Kết nối cơ hội · Đồng hành cùng ứng viên</span>
-        </div>
-      </footer>
-    </>
+      <Footer />
+    </div>
   );
 }

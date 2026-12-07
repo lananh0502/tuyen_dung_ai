@@ -7,12 +7,63 @@ import {
   Clock3,
   ArrowLeft,
   Send,
+  BriefcaseBusiness,
+  Users,
+  CalendarDays,
+  FileText,
+  ListChecks,
+  Gift,
+  CheckCircle2,
 } from "lucide-react";
 import { layChiTietTin } from "../../services/tinTuyenDungService";
 import { api } from "../../services/apiClient";
 import { useAuth } from "../../contexts/useAuth";
-import { salary, workTypes, dateTime, kyHieuPhongBan } from "../../utils/format";
+import {
+  salary,
+  workTypes,
+  dateTime,
+  ngay,
+  conLai,
+  kyHieuPhongBan,
+} from "../../utils/format";
 import { Loading, ErrorBox } from "../../components/common/Feedback";
+import "./CongKhai.css";
+
+// Muc do gap cua han nop: "het" (da qua han), "gap" (<= 3 ngay), "" (binh thuong)
+function mucHan(han, now) {
+  const t = han ? new Date(han).getTime() : NaN;
+  if (Number.isNaN(t)) return "";
+  const soNgay = Math.ceil((t - now) / 86400000);
+  if (soNgay < 0) return "het";
+  return soNgay <= 3 ? "gap" : "";
+}
+
+// Hien thi van ban nhieu dong: dong bat dau bang "-" hoac "•" thanh danh sach
+function NoiDung({ text }) {
+  const dong = (text || "").split(/\r?\n/).map((d) => d.trim()).filter(Boolean);
+  const khoi = [];
+  dong.forEach((d) => {
+    const m = d.match(/^[-•*+]\s*(.*)$/);
+    const cuoi = khoi[khoi.length - 1];
+    if (m) {
+      if (cuoi?.loai === "ds") cuoi.muc.push(m[1]);
+      else khoi.push({ loai: "ds", muc: [m[1]] });
+    } else {
+      khoi.push({ loai: "p", text: d });
+    }
+  });
+  return khoi.map((k, i) =>
+    k.loai === "ds" ? (
+      <ul key={i}>
+        {k.muc.map((m, j) => (
+          <li key={j}>{m}</li>
+        ))}
+      </ul>
+    ) : (
+      <p key={i}>{k.text}</p>
+    ),
+  );
+}
 export default function ChiTietTin() {
   const { id } = useParams(),
     { user } = useAuth();
@@ -27,6 +78,7 @@ export default function ChiTietTin() {
     [sendError, setSendError] = useState(""),
     [busy, setBusy] = useState(false),
     [done, setDone] = useState(false);
+  const [now] = useState(() => Date.now());
   useEffect(() => {
     const c = new AbortController();
     let active = true;
@@ -109,46 +161,80 @@ export default function ChiTietTin() {
         <Loading />
       </div>
     );
+  const muc = mucHan(job.hanNopHoSo, now);
+  const hinhThuc = workTypes[job.hinhThucLamViec] || job.hinhThucLamViec;
   return (
-    <div className="container page">
-      <Link className="back-link" to="/viec-lam">
+    <div className="container ck-detail">
+      <Link className="ck-back" to="/viec-lam">
         <ArrowLeft size={16} />
-        Việc làm
+        Tất cả việc làm
       </Link>
-      <div className="detail-grid job-detail-layout">
-        <div>
-          <section className="panel detail-head">
-            <div className="department-logo">
-              {kyHieuPhongBan(job.tenPhongBan)}
-            </div>
-            <div>
-              <h1>{job.tieuDe}</h1>
-              <div className="job-meta">
-                <span>
-                  <Building2 size={16} />
-                  {job.tenPhongBan}
-                </span>
-                <span>
-                  <MapPin size={16} />
-                  {job.diaDiem}
-                </span>
-              </div>
-            </div>
-          </section>
-          <section className="panel prose">
-            <h2>Mô tả công việc</h2>
-            <p>{job.moTa}</p>
-            <h2>Yêu cầu ứng viên</h2>
-            <p>{job.yeuCau}</p>
-            <h2>Quyền lợi</h2>
-            <p>
-              {job.quyenLoi ||
-                "Thông tin sẽ được trao đổi trong quá trình tuyển dụng."}
-            </p>
+      <section className="ck-card ck-detail-hero">
+        <div className="ck-job-logo ck-detail-logo" aria-hidden="true">
+          {kyHieuPhongBan(job.tenPhongBan)}
+        </div>
+        <div className="ck-detail-hero-main">
+          <p className="ck-detail-dept">
+            <Building2 size={15} />
+            {job.tenPhongBan}
+          </p>
+          <h1>{job.tieuDe}</h1>
+          <div className="ck-chips">
+            <span className="ck-chip ck-chip-salary">
+              <Wallet size={14} />
+              {salary(job)}
+            </span>
+            <span className="ck-chip">
+              <MapPin size={14} />
+              {job.diaDiem}
+            </span>
+            <span className="ck-chip">
+              <BriefcaseBusiness size={14} />
+              {hinhThuc}
+            </span>
+            <span className="ck-chip">
+              <Users size={14} />
+              Tuyển {job.soLuongTuyen} người
+            </span>
+          </div>
+        </div>
+      </section>
+      <div className="ck-detail-grid">
+        <div className="ck-detail-main">
+          <section className="ck-card ck-prose">
+            <h2>
+              <span className="ck-sec-icon">
+                <FileText size={17} />
+              </span>
+              Mô tả công việc
+            </h2>
+            <NoiDung text={job.moTa} />
+            <h2>
+              <span className="ck-sec-icon">
+                <ListChecks size={17} />
+              </span>
+              Yêu cầu ứng viên
+            </h2>
+            <NoiDung text={job.yeuCau} />
+            <h2>
+              <span className="ck-sec-icon">
+                <Gift size={17} />
+              </span>
+              Quyền lợi
+            </h2>
+            <NoiDung
+              text={
+                job.quyenLoi ||
+                "Thông tin sẽ được trao đổi trong quá trình tuyển dụng."
+              }
+            />
           </section>
           {user?.maVaiTro === "UNG_VIEN" && (
-            <section className="panel apply-panel" id="ung-tuyen">
+            <section className="ck-card ck-apply-form" id="ung-tuyen">
               <h2>Nộp hồ sơ ứng tuyển</h2>
+              <p className="ck-apply-note">
+                Chọn CV đã tải lên và viết vài dòng giới thiệu về bạn.
+              </p>
               {done ? (
                 <div className="success-box">
                   Ứng tuyển thành công. Bạn có thể theo dõi hồ sơ trong khu vực
@@ -200,19 +286,39 @@ export default function ChiTietTin() {
             </section>
           )}
         </div>
-        <aside className="detail-aside">
-          <section className="panel">
+        <aside className="ck-detail-aside">
+          <section className="ck-card ck-apply-card">
+            <span className="ck-apply-label">Hạn nộp hồ sơ</span>
+            <div className="ck-apply-due">
+              <strong>{dateTime(job.hanNopHoSo)}</strong>
+              {job.hanNopHoSo && (
+                <span className={`ck-due ${muc ? `ck-due-${muc}` : ""}`}>
+                  <Clock3 size={13} />
+                  {conLai(job.hanNopHoSo)}
+                </span>
+              )}
+            </div>
             {!user ? (
-              <Link
-                className="btn primary full"
-                to="/dang-nhap"
-                state={{ from: `/tin/${id}` }}
-              >
-                <Send size={17} />
-                Đăng nhập để ứng tuyển
-              </Link>
+              <>
+                <Link
+                  className="btn primary full"
+                  to="/dang-nhap"
+                  state={{ from: `/tin/${id}` }}
+                >
+                  <Send size={17} />
+                  Đăng nhập để ứng tuyển
+                </Link>
+                <p className="ck-apply-hint">
+                  Chưa có tài khoản? <Link to="/dang-ky">Đăng ký ứng viên</Link>
+                </p>
+              </>
             ) : user.maVaiTro === "UNG_VIEN" ? (
-              cvReady && !done && (cvError || cvs.length === 0) && (
+              done ? (
+                <p className="ck-apply-done">
+                  <CheckCircle2 size={17} />
+                  Bạn đã gửi hồ sơ cho vị trí này.
+                </p>
+              ) : cvReady && (cvError || cvs.length === 0) ? (
                 <Link
                   className="btn primary full"
                   to={`/ung-vien/nop-ho-so/${id}`}
@@ -220,33 +326,65 @@ export default function ChiTietTin() {
                   <Send size={17} />
                   Ứng tuyển ngay
                 </Link>
-              )
+              ) : cvReady ? (
+                <a className="btn primary full" href="#ung-tuyen">
+                  <Send size={17} />
+                  Điền thông tin ứng tuyển
+                </a>
+              ) : null
             ) : (
-              <p className="muted">
+              <p className="muted ck-apply-hint">
                 Bạn đang xem tin với tài khoản tuyển dụng.
               </p>
             )}
-            <p className="deadline">
-              <Clock3 size={15} />
-              Hạn nộp: {dateTime(job.hanNopHoSo)}
-            </p>
           </section>
-          <section className="panel general-info">
+          <section className="ck-card ck-info">
             <h2>Thông tin chung</h2>
             <dl>
-              <dt>Phòng ban</dt>
-              <dd>{job.tenPhongBan}</dd>
-              <dt>Địa điểm</dt>
-              <dd>{job.diaDiem}</dd>
-              <dt>Mức lương</dt>
-              <dd>
-                <Wallet size={15} />
-                {salary(job)}
-              </dd>
-              <dt>Hình thức</dt>
-              <dd>{workTypes[job.hinhThucLamViec]}</dd>
-              <dt>Số lượng tuyển</dt>
-              <dd>{job.soLuongTuyen} người</dd>
+              <div>
+                <dt>
+                  <Building2 size={16} />
+                  Phòng ban
+                </dt>
+                <dd>{job.tenPhongBan}</dd>
+              </div>
+              <div>
+                <dt>
+                  <MapPin size={16} />
+                  Địa điểm
+                </dt>
+                <dd>{job.diaDiem}</dd>
+              </div>
+              <div>
+                <dt>
+                  <Wallet size={16} />
+                  Mức lương
+                </dt>
+                <dd>{salary(job)}</dd>
+              </div>
+              <div>
+                <dt>
+                  <BriefcaseBusiness size={16} />
+                  Hình thức
+                </dt>
+                <dd>{workTypes[job.hinhThucLamViec]}</dd>
+              </div>
+              <div>
+                <dt>
+                  <Users size={16} />
+                  Số lượng tuyển
+                </dt>
+                <dd>{job.soLuongTuyen} người</dd>
+              </div>
+              {job.ngayDang && (
+                <div>
+                  <dt>
+                    <CalendarDays size={16} />
+                    Ngày đăng
+                  </dt>
+                  <dd>{ngay(job.ngayDang)}</dd>
+                </div>
+              )}
             </dl>
           </section>
         </aside>

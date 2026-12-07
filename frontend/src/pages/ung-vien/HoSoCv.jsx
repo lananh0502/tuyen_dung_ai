@@ -2,8 +2,24 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../../services/apiClient";
 import { useAuth } from "../../contexts/useAuth";
-import { dateTime } from "../../utils/format";
+import { dateTime, ngay } from "../../utils/format";
 import { Loading } from "../../components/common/Feedback";
+import usePhanTrang from "../../utils/usePhanTrang";
+import PhanTrang from "../../components/common/PhanTrang";
+import {
+  Camera,
+  Download,
+  Eye,
+  EyeOff,
+  FileText,
+  KeyRound,
+  Mail,
+  MapPin,
+  Phone,
+  UploadCloud,
+  UserRound,
+} from "lucide-react";
+import "./HoSoCv.css";
 
 const truongHoSo = [
   ["hoTen", "Họ và tên", 150],
@@ -67,6 +83,8 @@ export default function HoSoCv() {
   const formAnh = useRef(null);
   const formCv = useRef(null);
   const dialog = useRef(null);
+
+  const ptCv = usePhanTrang(cvs, 5);
 
   const hienAnh = useCallback((blob) => {
     if (!conHienThi.current) return;
@@ -379,8 +397,17 @@ export default function HoSoCv() {
     );
   }
 
+  const daDien = hoSo
+    ? truongHoSo.filter(([key]) => String(hoSo[key] || "").trim()).length +
+      (ngaySinh ? 1 : 0) +
+      (anhUrl ? 1 : 0) +
+      (cvs.length ? 1 : 0)
+    : 0;
+  const tongMuc = truongHoSo.length + 3;
+  const phanTram = Math.round((daDien / tongMuc) * 100);
+
   return (
-    <>
+    <div className="hscv-page">
       <header className="workspace-intro profile-intro">
         <h1>Hồ sơ & CV</h1>
         <p className="muted">
@@ -414,240 +441,322 @@ export default function HoSoCv() {
         </button>
       ) : (
         <>
-          <div className="profile-grid">
-            <section className="panel">
-              <h2>Thông tin cá nhân</h2>
+          <section className="hscv-summary">
+            <div className="hscv-avatar">
+              {anhUrl ? (
+                <img src={anhUrl} alt="Ảnh đại diện của bạn" />
+              ) : (
+                <span>{user.hoTen?.slice(0, 1)}</span>
+              )}
+            </div>
 
-              <div className="profile-avatar">
-                {anhUrl ? (
-                  <img src={anhUrl} alt="Ảnh đại diện của bạn" />
-                ) : (
-                  <span>{user.hoTen?.slice(0, 1)}</span>
-                )}
-              </div>
-
-              <form ref={formAnh} onSubmit={taiAnh}>
-                <label className="field">
-                  Ảnh đại diện
-                  <input
-                    type="file"
-                    accept="image/jpeg,image/png"
-                    required
-                    disabled={!!busy}
-                    onChange={(e) =>
-                      setTepAnh(e.target.files[0] || null)
-                    }
-                  />
-                  <small>JPG/PNG, tối đa 2 MB.</small>
-                </label>
-
-                <button
-                  className="btn outline"
-                  disabled={!!busy || !tepAnh}
-                >
-                  {busy === "anh" ? "Đang tải…" : "Lưu ảnh"}
-                </button>
-              </form>
-
-              <form onSubmit={luuNgaySinh}>
-                <label className="field">
-                  Ngày sinh
-                  <input
-                    type="date"
-                    max={ngayHienTai()}
-                    value={ngaySinh}
-                    disabled={!!busy}
-                    onChange={(e) => setNgaySinh(e.target.value)}
-                  />
-                </label>
-
-                <button className="btn outline" disabled={!!busy}>
-                  {busy === "ngay-sinh"
-                    ? "Đang lưu…"
-                    : "Lưu ngày sinh"}
-                </button>
-              </form>
-
-              <label className="field">
-                Email
-                <input value={user.thuDienTu || ""} readOnly />
-              </label>
-            </section>
-
-            <section className="panel">
-              <h2>Hồ sơ nghề nghiệp</h2>
-
-              <form onSubmit={luuHoSo}>
-                {truongHoSo.map(([key, label, max], index) => (
-                  <label className="field" key={key}>
-                    {label}
-
-                    {index < 4 ? (
-                      <input
-                        type={
-                          key === "soDienThoai" ? "tel" : "text"
-                        }
-                        required={key === "hoTen"}
-                        maxLength={max}
-                        value={hoSo[key]}
-                        disabled={!!busy}
-                        onChange={(e) =>
-                          setHoSo({
-                            ...hoSo,
-                            [key]: e.target.value,
-                          })
-                        }
-                      />
-                    ) : (
-                      <textarea
-                        rows={3}
-                        maxLength={max}
-                        value={hoSo[key]}
-                        disabled={!!busy}
-                        onChange={(e) =>
-                          setHoSo({
-                            ...hoSo,
-                            [key]: e.target.value,
-                          })
-                        }
-                      />
-                    )}
-                  </label>
-                ))}
-
-                <button className="btn primary" disabled={!!busy}>
-                  {busy === "ho-so" ? "Đang lưu…" : "Lưu hồ sơ"}
-                </button>
-              </form>
-            </section>
-
-            <section className="panel">
-              <h2>Đổi mật khẩu</h2>
-              <p className="muted">
-                Sau khi đổi, bạn cần đăng nhập lại.
+            <div className="hscv-summary-info">
+              <h2>{hoSo.hoTen || user.hoTen}</h2>
+              <p className="hscv-headline">
+                {hoSo.tieuDeHoSo || "Chưa có tiêu đề hồ sơ"}
               </p>
+              <ul>
+                <li>
+                  <Mail size={14} /> {user.thuDienTu || "Chưa cập nhật"}
+                </li>
+                <li>
+                  <Phone size={14} /> {hoSo.soDienThoai || "Chưa cập nhật"}
+                </li>
+                <li>
+                  <MapPin size={14} /> {hoSo.diaChi || "Chưa cập nhật"}
+                </li>
+                {ngaySinh && (
+                  <li>
+                    <UserRound size={14} /> Sinh ngày {ngay(ngaySinh)}
+                  </li>
+                )}
+              </ul>
+            </div>
 
-              <form onSubmit={doiMatKhau}>
-                {[
-                  ["hienTai", "Mật khẩu hiện tại"],
-                  ["moi", "Mật khẩu mới"],
-                  ["xacNhan", "Xác nhận mật khẩu mới"],
-                ].map(([key, label]) => (
-                  <label className="field" key={key}>
-                    {label}
+            <div className="hscv-progress">
+              <div className="hscv-progress-head">
+                <span>Mức hoàn thiện hồ sơ</span>
+                <strong>{phanTram}%</strong>
+              </div>
+              <div className="hscv-progress-bar">
+                <span style={{ width: `${phanTram}%` }} />
+              </div>
+              <small>
+                Đã điền {daDien}/{tongMuc} mục (thông tin, ảnh, ngày sinh, CV).
+              </small>
+            </div>
+          </section>
+
+          <div className="hscv-grid">
+            <div className="hscv-col">
+              <section className="hscv-card">
+                <h2 className="hscv-card-title">
+                  <Camera size={18} /> Ảnh & thông tin tài khoản
+                </h2>
+
+                <form ref={formAnh} onSubmit={taiAnh}>
+                  <label className="field">
+                    Ảnh đại diện
+                    <span className="hscv-file">
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png"
+                        required
+                        disabled={!!busy}
+                        onChange={(e) =>
+                          setTepAnh(e.target.files[0] || null)
+                        }
+                      />
+                      <span className="hscv-file-btn">Chọn ảnh</span>
+                      <span className="hscv-file-name">
+                        {tepAnh?.name || "Chưa chọn tệp"}
+                      </span>
+                    </span>
+                    <small>JPG/PNG, tối đa 2 MB.</small>
+                  </label>
+
+                  <button
+                    className="btn outline"
+                    disabled={!!busy || !tepAnh}
+                  >
+                    {busy === "anh" ? "Đang tải…" : "Lưu ảnh"}
+                  </button>
+                </form>
+
+                <form onSubmit={luuNgaySinh} className="hscv-divider">
+                  <label className="field">
+                    Ngày sinh
                     <input
-                      type="password"
-                      required
-                      minLength={key === "hienTai" ? 1 : 8}
-                      maxLength={64}
-                      autoComplete={
-                        key === "hienTai"
-                          ? "current-password"
-                          : "new-password"
-                      }
-                      value={matKhau[key]}
+                      type="date"
+                      lang="vi"
+                      max={ngayHienTai()}
+                      value={ngaySinh}
                       disabled={!!busy}
-                      onChange={(e) =>
-                        setMatKhau({
-                          ...matKhau,
-                          [key]: e.target.value,
-                        })
-                      }
+                      onChange={(e) => setNgaySinh(e.target.value)}
                     />
                   </label>
-                ))}
 
-                <button className="btn primary" disabled={!!busy}>
-                  {busy === "mat-khau"
-                    ? "Đang đổi…"
-                    : "Đổi mật khẩu"}
-                </button>
-              </form>
-            </section>
+                  <button className="btn outline" disabled={!!busy}>
+                    {busy === "ngay-sinh"
+                      ? "Đang lưu…"
+                      : "Lưu ngày sinh"}
+                  </button>
+                </form>
+
+                <label className="field hscv-divider">
+                  Email đăng nhập
+                  <input value={user.thuDienTu || ""} readOnly />
+                </label>
+              </section>
+
+              <section className="hscv-card">
+                <h2 className="hscv-card-title">
+                  <KeyRound size={18} /> Đổi mật khẩu
+                </h2>
+                <p className="muted hscv-card-desc">
+                  Sau khi đổi, bạn cần đăng nhập lại.
+                </p>
+
+                <form onSubmit={doiMatKhau}>
+                  {[
+                    ["hienTai", "Mật khẩu hiện tại"],
+                    ["moi", "Mật khẩu mới"],
+                    ["xacNhan", "Xác nhận mật khẩu mới"],
+                  ].map(([key, label]) => (
+                    <label className="field" key={key}>
+                      {label}
+                      <input
+                        type="password"
+                        required
+                        minLength={key === "hienTai" ? 1 : 8}
+                        maxLength={64}
+                        autoComplete={
+                          key === "hienTai"
+                            ? "current-password"
+                            : "new-password"
+                        }
+                        value={matKhau[key]}
+                        disabled={!!busy}
+                        onChange={(e) =>
+                          setMatKhau({
+                            ...matKhau,
+                            [key]: e.target.value,
+                          })
+                        }
+                      />
+                    </label>
+                  ))}
+
+                  <button className="btn primary" disabled={!!busy}>
+                    {busy === "mat-khau"
+                      ? "Đang đổi…"
+                      : "Đổi mật khẩu"}
+                  </button>
+                </form>
+              </section>
+            </div>
+
+            <div className="hscv-col">
+              <section className="hscv-card">
+                <h2 className="hscv-card-title">
+                  <FileText size={18} /> CV của tôi
+                </h2>
+                <p className="muted hscv-card-desc">
+                  CV đã ẩn không xuất hiện trong danh sách này.
+                  Hồ sơ đã nộp vẫn giữ CV đã chọn.
+                </p>
+
+                <form
+                  ref={formCv}
+                  onSubmit={taiCv}
+                  className="hscv-upload"
+                >
+                  <span className="hscv-upload-icon">
+                    <UploadCloud size={22} />
+                  </span>
+                  <label className="field">
+                    Tải CV mới
+                    <span className="hscv-file">
+                      <input
+                        type="file"
+                        accept="application/pdf,.pdf"
+                        required
+                        disabled={!!busy}
+                        onChange={(e) =>
+                          setTepCv(e.target.files[0] || null)
+                        }
+                      />
+                      <span className="hscv-file-btn">Chọn tệp PDF</span>
+                      <span className="hscv-file-name">
+                        {tepCv?.name || "Chưa chọn tệp"}
+                      </span>
+                    </span>
+                    <small>PDF, tối đa 5 MB.</small>
+                  </label>
+
+                  <button
+                    className="btn primary"
+                    disabled={!!busy || !tepCv}
+                  >
+                    {busy === "cv" ? "Đang tải CV…" : "Tải CV lên"}
+                  </button>
+                </form>
+
+                {!cvs.length ? (
+                  <div className="hscv-empty">
+                    <FileText size={22} />
+                    <p>Bạn chưa có CV đang sử dụng. Tải CV dạng PDF để bắt đầu ứng tuyển.</p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="hscv-cv-list">
+                      {ptCv.phanTu.map((cv) => (
+                        <article className="hscv-cv" key={cv.idCv}>
+                          <span className="hscv-pdf">PDF</span>
+                          <div className="hscv-cv-info">
+                            <strong>{cv.tenTepGoc}</strong>
+                            <small>
+                              {dungLuong(cv.kichThuocByte)} · Tải lên{" "}
+                              {dateTime(cv.ngayTao)}
+                            </small>
+                          </div>
+
+                          <div className="hscv-cv-actions">
+                            <button
+                              type="button"
+                              className="btn outline"
+                              disabled={!!busy}
+                              onClick={() => moCv(cv, false)}
+                            >
+                              <Eye size={15} /> Xem
+                            </button>
+
+                            <button
+                              type="button"
+                              className="btn outline"
+                              disabled={!!busy}
+                              onClick={() => moCv(cv, true)}
+                            >
+                              <Download size={15} /> Tải xuống
+                            </button>
+
+                            <button
+                              type="button"
+                              className="btn danger-outline"
+                              disabled={!!busy}
+                              onClick={() => anCv(cv)}
+                            >
+                              <EyeOff size={15} /> Ẩn CV
+                            </button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                    <PhanTrang {...ptCv} donVi="CV" />
+                  </>
+                )}
+              </section>
+
+              <section className="hscv-card">
+                <h2 className="hscv-card-title">
+                  <UserRound size={18} /> Hồ sơ nghề nghiệp
+                </h2>
+                <p className="muted hscv-card-desc">
+                  Thông tin này giúp nhà tuyển dụng hiểu rõ hơn về bạn.
+                </p>
+
+                <form onSubmit={luuHoSo}>
+                  <div className="hscv-form-grid">
+                    {truongHoSo.map(([key, label, max], index) => (
+                      <label
+                        className={`field${index < 4 ? "" : " hscv-wide"}`}
+                        key={key}
+                      >
+                        {label}
+
+                        {index < 4 ? (
+                          <input
+                            type={
+                              key === "soDienThoai" ? "tel" : "text"
+                            }
+                            required={key === "hoTen"}
+                            maxLength={max}
+                            value={hoSo[key]}
+                            disabled={!!busy}
+                            onChange={(e) =>
+                              setHoSo({
+                                ...hoSo,
+                                [key]: e.target.value,
+                              })
+                            }
+                          />
+                        ) : (
+                          <textarea
+                            rows={3}
+                            maxLength={max}
+                            value={hoSo[key]}
+                            disabled={!!busy}
+                            onChange={(e) =>
+                              setHoSo({
+                                ...hoSo,
+                                [key]: e.target.value,
+                              })
+                            }
+                          />
+                        )}
+                      </label>
+                    ))}
+                  </div>
+
+                  <div className="hscv-form-foot">
+                    <button className="btn primary" disabled={!!busy}>
+                      {busy === "ho-so" ? "Đang lưu…" : "Lưu hồ sơ"}
+                    </button>
+                  </div>
+                </form>
+              </section>
+            </div>
           </div>
-
-          <section className="panel">
-            <h2>CV của tôi</h2>
-
-            <p className="muted">
-              CV đã ẩn không xuất hiện trong danh sách này.
-              Hồ sơ đã nộp vẫn giữ CV đã chọn.
-            </p>
-
-            <form
-              ref={formCv}
-              onSubmit={taiCv}
-              className="cv-upload-form"
-            >
-              <label className="field">
-                Tải CV mới
-                <input
-                  type="file"
-                  accept="application/pdf,.pdf"
-                  required
-                  disabled={!!busy}
-                  onChange={(e) =>
-                    setTepCv(e.target.files[0] || null)
-                  }
-                />
-                <small>PDF, tối đa 5 MB.</small>
-              </label>
-
-              <button
-                className="btn primary"
-                disabled={!!busy || !tepCv}
-              >
-                {busy === "cv" ? "Đang tải CV…" : "Tải CV lên"}
-              </button>
-            </form>
-
-            {!cvs.length ? (
-              <p>Bạn chưa có CV đang sử dụng.</p>
-            ) : (
-              <div className="cv-list">
-                {cvs.map((cv) => (
-                  <article className="cv-item" key={cv.idCv}>
-                    <div>
-                      <strong>{cv.tenTepGoc}</strong>
-                      <small>
-                        {dungLuong(cv.kichThuocByte)} ·{" "}
-                        {dateTime(cv.ngayTao)}
-                      </small>
-                    </div>
-
-                    <div className="cv-actions">
-                      <button
-                        type="button"
-                        className="btn outline"
-                        disabled={!!busy}
-                        onClick={() => moCv(cv, false)}
-                      >
-                        Xem
-                      </button>
-
-                      <button
-                        type="button"
-                        className="btn outline"
-                        disabled={!!busy}
-                        onClick={() => moCv(cv, true)}
-                      >
-                        Tải xuống
-                      </button>
-
-                      <button
-                        type="button"
-                        className="btn danger-outline"
-                        disabled={!!busy}
-                        onClick={() => anCv(cv)}
-                      >
-                        Ẩn CV
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
         </>
       )}
 
@@ -680,6 +789,6 @@ export default function HoSoCv() {
           và dùng nút Tải xuống.
         </p>
       </dialog>
-    </>
+    </div>
   );
 }

@@ -1,0 +1,1289 @@
+/* ==========================================================================
+   Trang cong khai: thanh dieu huong, danh sach viec lam, chi tiet tin,
+   dang nhap / dang ky. Tien to lop: ck-
+   ========================================================================== */
+
+/* ---------- Thanh dieu huong ---------- */
+.public-header.ck-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #ffffffd9;
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid var(--line, #ebe2da);
+}
+
+.ck-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 68px;
+}
+
+.ck-header .logo.ck-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ck-header .logo.ck-logo img {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+.ck-wordmark {
+  color: var(--ink, #2b201b);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.ck-wordmark span {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.ck-header-menu {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 24px;
+}
+
+.ck-header-menu nav {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ck-header-menu nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--ink-soft, #5d5049);
+  font-size: 14.5px;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ck-header-menu nav a:hover {
+  background: #f6efe9;
+  color: var(--ink, #2b201b);
+}
+
+.ck-header-menu nav a.active {
+  background: var(--brand-soft, #fff1e7);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.ck-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.ck-header-actions .btn {
+  min-height: 40px;
+  padding: 8px 16px;
+}
+
+.ck-menu-toggle {
+  display: none;
+  margin-left: auto;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line, #ebe2da);
+  background: white;
+  color: var(--ink, #2b201b);
+}
+
+@media (max-width: 719px) {
+  .ck-header-inner {
+    position: relative;
+    min-height: 60px;
+    gap: 12px;
+  }
+
+  .ck-menu-toggle {
+    display: inline-flex;
+  }
+
+  .ck-header-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 12px 16px 18px;
+    background: white;
+    border-bottom: 1px solid var(--line, #ebe2da);
+    box-shadow: 0 16px 30px #3a221418;
+  }
+
+  .ck-menu-open .ck-header-menu {
+    display: flex;
+  }
+
+  .ck-header-menu nav {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ck-header-menu nav a {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+
+  .ck-header-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 14px;
+    border-top: 1px solid var(--line, #ebe2da);
+  }
+
+  .ck-header-actions .btn {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Thanh phan dung chung ---------- */
+.ck-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #ebe2da);
+  border-radius: var(--radius-card, 16px);
+  box-shadow: var(--shadow-card, 0 1px 2px #3a22140d);
+}
+
+.ck-eyebrow {
+  display: inline-flex;
+  margin: 0 0 10px;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ck-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ck-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #f5f0ec;
+  color: var(--ink-soft, #5d5049);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ck-chip svg {
+  flex-shrink: 0;
+  color: #9a8a7f;
+}
+
+.ck-chip.ck-chip-salary {
+  background: var(--brand-soft, #fff1e7);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.ck-chip.ck-chip-salary svg {
+  color: var(--brand);
+}
+
+.ck-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e9f6ef;
+  color: #1f7a4a;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ck-due.ck-due-gap {
+  background: #fdeceb;
+  color: #b42318;
+}
+
+.ck-due.ck-due-het {
+  background: #efeceb;
+  color: #7a6d66;
+}
+
+.ck-job-logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--brand-soft, #fff1e7);
+  color: var(--brand);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ck-job-logo.ck-tone-1 {
+  background: #e8f3ef;
+  color: #1f6f55;
+}
+
+.ck-job-logo.ck-tone-2 {
+  background: #eeedf8;
+  color: #4a4699;
+}
+
+/* ---------- Trang viec lam ---------- */
+.ck-jobs {
+  padding-bottom: 8px;
+}
+
+.ck-jobs-hero {
+  padding: 44px 0 40px;
+  background:
+    radial-gradient(circle at 92% 0%, #fde6d6 0, transparent 38%),
+    linear-gradient(180deg, #fbf6f2, #f7f1ec);
+  border-bottom: 1px solid var(--line, #ebe2da);
+}
+
+h1.ck-jobs-title {
+  margin: 0 0 8px;
+  color: var(--ink, #2b201b);
+  font-size: clamp(28px, 3.4vw, 40px);
+  letter-spacing: -0.03em;
+}
+
+.ck-jobs-sub {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  color: var(--ink-soft, #5d5049);
+  font-size: 15px;
+}
+
+.jobs-page.ck-jobs .search-form {
+  display: flex;
+  align-items: stretch;
+  max-width: 880px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line, #ebe2da);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 10px 30px #5a2e1414;
+}
+
+.jobs-page.ck-jobs .search-form label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 14px;
+  color: #9a8a7f;
+}
+
+.jobs-page.ck-jobs .search-form label + label {
+  border-left: 1px solid var(--line, #ebe2da);
+}
+
+.jobs-page.ck-jobs .search-form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink, #2b201b);
+  font-size: 15px;
+}
+
+.jobs-page.ck-jobs .search-form .btn {
+  min-height: 48px;
+  padding-inline: 24px;
+  font-size: 15px;
+}
+
+.container.ck-jobs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+  padding-top: 32px;
+}
+
+.results.ck-results {
+  padding: 0;
+}
+
+.ck-results-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ck-results-head h2 {
+  margin: 0 0 2px;
+  color: var(--ink, #2b201b);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.ck-results-head p {
+  margin: 0;
+  color: var(--ink-soft, #5d5049);
+  font-size: 14px;
+}
+
+.ck-results-head p strong {
+  color: var(--brand);
+}
+
+.ck-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line, #ebe2da);
+  border-radius: 999px;
+  background: white;
+  color: var(--ink-soft, #5d5049);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ck-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0 16px;
+}
+
+.ck-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 12px;
+  border: 1px solid #f0cfb8;
+  border-radius: 999px;
+  background: var(--brand-soft, #fff1e7);
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#root .ck-filter-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft, #5d5049);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#root .ck-filter-clear:hover {
+  color: var(--brand);
+}
+
+.ck-job-list {
+  display: grid;
+  gap: 14px;
+}
+
+.ck-job {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  padding: 22px 24px;
+  background: white;
+  border: 1px solid var(--line, #ebe2da);
+  border-radius: var(--radius-card, 16px);
+  box-shadow: var(--shadow-card, 0 1px 2px #3a22140d);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.ck-job:hover {
+  border-color: #e7c2a7;
+  box-shadow: 0 10px 28px #5a2e1414;
+  transform: translateY(-1px);
+}
+
+.ck-job-body {
+  min-width: 0;
+}
+
+.ck-job-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ck-job-title {
+  color: var(--ink, #2b201b);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.ck-job-title:hover {
+  color: var(--brand);
+}
+
+.ck-job-dept {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  color: var(--ink-soft, #5d5049);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ck-job-dept svg {
+  color: #9a8a7f;
+}
+
+.ck-job-posted {
+  color: #8c7d73;
+  font-weight: 400;
+}
+
+.ck-job-excerpt {
+  display: -webkit-box;
+  margin: 10px 0 14px;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: #6b5d54;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.ck-job-body > .ck-chips {
+  margin-top: 12px;
+}
+
+.ck-job-excerpt + .ck-chips {
+  margin-top: 0;
+}
+
+/* Cot ben phai: badge con lai nam o tieu de, o day hien han + nut */
+.ck-job-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-left: 20px;
+  border-left: 1px dashed var(--line, #ebe2da);
+}
+
+.ck-job-deadline {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+
+.ck-job-deadline span {
+  color: #8c7d73;
+  font-size: 12px;
+}
+
+.ck-job-deadline strong {
+  color: var(--ink, #2b201b);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ck-job .ck-job-btn {
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.ck-results .phan-trang {
+  margin-top: 20px;
+}
+
+.ck-jobs-aside {
+  position: sticky;
+  top: 92px;
+}
+
+.ck-steps {
+  padding: 22px;
+}
+
+.ck-steps h3 {
+  margin: 0 0 16px;
+  color: var(--ink, #2b201b);
+  font-size: 16px;
+}
+
+.ck-steps ol {
+  display: grid;
+  gap: 0;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.ck-steps li {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.ck-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 2px;
+  left: 15px;
+  width: 2px;
+  background: #f1e2d7;
+}
+
+.ck-step-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-soft, #fff1e7);
+  color: var(--brand);
+}
+
+.ck-steps strong {
+  display: block;
+  color: var(--ink, #2b201b);
+  font-size: 14px;
+}
+
+.ck-steps li p {
+  margin: 2px 0 0;
+  color: #7a6b62;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ck-steps li:last-child {
+  padding-bottom: 0;
+}
+
+@media (max-width: 980px) {
+  .container.ck-jobs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ck-jobs-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .ck-job {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .ck-job-side {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 0 0;
+    border-left: 0;
+    border-top: 1px dashed var(--line, #ebe2da);
+  }
+
+  .ck-job-deadline {
+    justify-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .ck-jobs-hero {
+    padding: 28px 0;
+  }
+
+  .jobs-page.ck-jobs .search-form {
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .jobs-page.ck-jobs .search-form label {
+    padding: 12px 10px;
+  }
+
+  .jobs-page.ck-jobs .search-form label + label {
+    border-left: 0;
+    border-top: 1px solid var(--line, #ebe2da);
+  }
+
+  .container.ck-jobs-grid {
+    padding-top: 24px;
+  }
+
+  .ck-job {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ck-job .ck-job-logo,
+  .ck-job-posted {
+    display: none;
+  }
+
+  .ck-job-top {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ck-job-title {
+    font-size: 16.5px;
+  }
+
+  .ck-job-side .ck-job-btn {
+    padding-inline: 14px;
+  }
+
+  .ck-sort {
+    display: none;
+  }
+}
+
+/* ---------- Chi tiet tin ---------- */
+.container.ck-detail {
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+
+.ck-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+  color: var(--ink-soft, #5d5049);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ck-back:hover {
+  color: var(--brand);
+}
+
+.ck-detail-hero {
+  position: relative;
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  padding: 30px 32px;
+  overflow: hidden;
+}
+
+.ck-detail-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand), #e08a55);
+}
+
+.ck-detail-logo.ck-job-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  font-size: 20px;
+}
+
+.ck-detail-hero-main {
+  min-width: 0;
+}
+
+.ck-detail-dept {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  color: var(--ink-soft, #5d5049);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ck-detail-hero h1 {
+  margin: 0 0 16px;
+  color: var(--ink, #2b201b);
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.ck-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.ck-detail-main {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.ck-prose {
+  padding: 30px 32px;
+}
+
+.ck-prose h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 30px 0 12px;
+  padding-top: 26px;
+  border-top: 1px solid #f2ebe5;
+  color: var(--ink, #2b201b);
+  font-size: 18px;
+}
+
+.ck-prose h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ck-sec-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--brand-soft, #fff1e7);
+  color: var(--brand);
+}
+
+.ck-prose p,
+.ck-prose li {
+  color: #4f433c;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.ck-prose p {
+  margin: 0 0 10px;
+}
+
+.ck-prose ul {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.ck-prose li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.ck-prose li::before {
+  content: "";
+  position: absolute;
+  top: 0.68em;
+  left: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e0a27a;
+}
+
+.ck-apply-form {
+  padding: 28px 32px;
+}
+
+.ck-apply-form h2 {
+  margin: 0 0 4px;
+  color: var(--ink, #2b201b);
+  font-size: 19px;
+}
+
+.ck-apply-note {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.ck-detail-aside {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 20px;
+}
+
+.ck-apply-card {
+  padding: 22px;
+  border-color: #efcdb5;
+  box-shadow: 0 12px 30px #5a2e1414;
+}
+
+.ck-apply-label {
+  color: #8c7d73;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ck-apply-due {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 4px 0 18px;
+}
+
+.ck-apply-due strong {
+  color: var(--ink, #2b201b);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.ck-apply-card .btn {
+  min-height: 46px;
+}
+
+.ck-apply-hint {
+  margin: 12px 0 0;
+  color: var(--ink-soft, #5d5049);
+  font-size: 13px;
+  text-align: center;
+}
+
+.ck-apply-hint a {
+  font-weight: 600;
+}
+
+.ck-apply-done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #e9f6ef;
+  color: #1f7a4a;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ck-info {
+  padding: 22px;
+}
+
+.ck-info h2 {
+  margin: 0 0 6px;
+  color: var(--ink, #2b201b);
+  font-size: 16px;
+}
+
+.ck-info dl {
+  margin: 0;
+}
+
+.ck-info dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f2ebe5;
+}
+
+.ck-info dl > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ck-info dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: #7a6b62;
+  font-size: 13.5px;
+}
+
+.ck-info dt svg {
+  color: #b29e91;
+}
+
+.ck-info dd {
+  margin: 0;
+  color: var(--ink, #2b201b);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .ck-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Man hinh hep: the ung tuyen len truoc, thong tin chung xuong cuoi */
+  .ck-detail-aside {
+    display: contents;
+  }
+
+  .ck-apply-card {
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .ck-detail-hero {
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 18px;
+  }
+
+  .ck-detail-logo.ck-job-logo {
+    width: 52px;
+    height: 52px;
+    font-size: 17px;
+  }
+
+  .ck-prose,
+  .ck-apply-form {
+    padding: 22px 18px;
+  }
+
+  .ck-prose p,
+  .ck-prose li {
+    font-size: 14.5px;
+  }
+}
+
+/* ---------- Dang nhap / dang ky ---------- */
+.ck-auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  width: min(1080px, calc(100% - 48px));
+  margin: 40px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--line, #ebe2da);
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 20px 50px #5a2e141a;
+}
+
+.ck-auth-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+  padding: 44px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 100% 0%, #d8693a 0, transparent 45%),
+    radial-gradient(circle at 0% 100%, #7d2a0b 0, transparent 50%),
+    var(--brand);
+  color: white;
+}
+
+.ck-auth-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ck-auth-brand-mark img {
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #ffffff40;
+}
+
+.ck-auth-brand h2 {
+  max-width: 18ch;
+  margin: 32px 0 20px;
+  color: white;
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.ck-auth-brand ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ck-auth-brand li {
+  display: flex;
+  gap: 10px;
+  color: #ffe9dc;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.ck-auth-brand li svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #ffc49c;
+}
+
+/* Mo phong the ho so ung tuyen (minh hoa san pham, khong phai du lieu that) */
+.ck-mock {
+  padding: 18px;
+  border: 1px solid #ffffff38;
+  border-radius: 16px;
+  background: #ffffff1f;
+  backdrop-filter: blur(4px);
+}
+
+.ck-mock-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ck-mock-avatar {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd5b8, #f3a171);
+}
+
+.ck-mock-lines {
+  display: grid;
+  flex: 1;
+  gap: 7px;
+}
+
+.ck-mock-lines span {
+  height: 8px;
+  border-radius: 99px;
+  background: #ffffff8c;
+}
+
+.ck-mock-lines span:last-child {
+  width: 60%;
+  background: #ffffff4d;
+}
+
+.ck-mock-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: white;
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ck-mock-bar {
+  height: 6px;
+  margin: 16px 0 14px;
+  border-radius: 99px;
+  background: #ffffff33;
+}
+
+.ck-mock-bar span {
+  display: block;
+  width: 70%;
+  height: 100%;
+  border-radius: inherit;
+  background: #ffd0b0;
+}
+
+.ck-mock-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ck-mock-steps li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #ffd9c4;
+  font-size: 11.5px;
+  text-align: center;
+}
+
+.ck-mock-steps li span {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #ffffff80;
+  border-radius: 50%;
+}
+
+.ck-mock-steps li.xong {
+  color: white;
+  font-weight: 600;
+}
+
+.ck-mock-steps li.xong span {
+  border-color: white;
+  background: white;
+}
+
+.ck-auth-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px clamp(28px, 4vw, 56px);
+}
+
+.ck-auth-card h1 {
+  margin: 0 0 6px;
+  color: var(--ink, #2b201b);
+  font-size: 28px;
+  letter-spacing: -0.025em;
+}
+
+.ck-auth-card > .muted {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+}
+
+.ck-auth-card .success-box {
+  margin: 14px 0 0;
+}
+
+.ck-auth-card .field {
+  margin: 16px 0;
+  color: var(--ink, #2b201b);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.ck-auth-card .field input {
+  min-height: 46px;
+  border-color: #e2d8d0;
+  border-radius: 10px;
+  color: var(--ink, #2b201b);
+  font-weight: 400;
+}
+
+.ck-auth-card .field input:focus {
+  border-color: #d28a5e;
+  box-shadow: 0 0 0 3px #a83b1220;
+}
+
+.ck-auth-card .password-field button {
+  top: 3px;
+}
+
+.ck-auth-card .btn.primary {
+  min-height: 48px;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.ck-auth-card .auth-bottom {
+  margin-top: 22px;
+  color: var(--ink-soft, #5d5049);
+  font-size: 14px;
+}
+
+.ck-auth-card .auth-bottom a {
+  font-weight: 600;
+}
+
+.ck-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 14px;
+  align-items: start;
+  margin: 16px 0;
+}
+
+.ck-auth-card .ck-field-row .field {
+  margin: 0;
+}
+
+.ck-auth-register {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+@media (max-width: 860px) {
+  .ck-auth,
+  .ck-auth-register {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(520px, calc(100% - 32px));
+    margin-top: 24px;
+  }
+
+  .ck-auth-brand {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .ck-auth,
+  .ck-auth-register {
+    border-radius: 18px;
+  }
+
+  .ck-auth-card {
+    padding: 28px 20px 30px;
+  }
+
+  .ck-auth-card h1 {
+    font-size: 24px;
+  }
+
+  .ck-field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -6,9 +6,14 @@ import {
   Pencil,
   RefreshCw,
   X,
+  SearchX,
+  CircleCheck,
+  CirclePause,
 } from "lucide-react";
 
 import { api } from "../../services/apiClient";
+import usePhanTrang from "../../utils/usePhanTrang";
+import PhanTrang from "../../components/common/PhanTrang";
 import "./QuanLyPhongBan.css";
 
 const TRANG_THAI = {
@@ -87,6 +92,18 @@ export default function QuanLyPhongBan() {
       (!trangThaiLoc || item.trangThai === trangThaiLoc)
     );
   });
+
+  const pt = usePhanTrang(danhSachLoc, 10);
+  const dangLoc = Boolean(tuKhoa.trim() || trangThaiLoc);
+  const soHoatDong = danhSach.filter(
+    (item) => item.trangThai === "HOAT_DONG"
+  ).length;
+
+  function xoaBoLoc() {
+    setTuKhoa("");
+    setTrangThaiLoc("");
+    pt.setTrang(0);
+  }
 
   function themPhongBan() {
     if (khoa.current) return;
@@ -222,12 +239,19 @@ export default function QuanLyPhongBan() {
     <div className="qlpb-page">
       <div className="qlpb-heading">
         <div>
-          <div className="qlpb-breadcrumb">
-            Phòng ban <span>›</span> Quản lý phòng ban
-          </div>
           <h1>Quản lý phòng ban</h1>
           <p>Quản lý danh sách phòng ban trong hệ thống.</p>
         </div>
+
+        <button
+          type="button"
+          className="qlpb-btn primary"
+          disabled={dangLuu}
+          onClick={themPhongBan}
+        >
+          <Plus size={17} />
+          Thêm phòng ban
+        </button>
       </div>
 
       {loi && (
@@ -242,6 +266,32 @@ export default function QuanLyPhongBan() {
         </p>
       )}
 
+      {!dangTai && (
+        <div className="qlpb-summary">
+          <div>
+            <span className="qlpb-summary-icon" aria-hidden="true">
+              <Building2 size={18} />
+            </span>
+            <strong>{danhSach.length}</strong>
+            <span>phòng ban</span>
+          </div>
+          <div>
+            <span className="qlpb-summary-icon active" aria-hidden="true">
+              <CircleCheck size={18} />
+            </span>
+            <strong>{soHoatDong}</strong>
+            <span>đang hoạt động</span>
+          </div>
+          <div>
+            <span className="qlpb-summary-icon paused" aria-hidden="true">
+              <CirclePause size={18} />
+            </span>
+            <strong>{danhSach.length - soHoatDong}</strong>
+            <span>ngừng hoạt động</span>
+          </div>
+        </div>
+      )}
+
       <div className={`qlpb-layout ${moForm ? "has-form" : ""}`}>
         <section className="qlpb-panel">
           <div className="qlpb-toolbar">
@@ -251,14 +301,20 @@ export default function QuanLyPhongBan() {
                 aria-label="Tìm phòng ban"
                 placeholder="Tìm mã hoặc tên phòng ban..."
                 value={tuKhoa}
-                onChange={(event) => setTuKhoa(event.target.value)}
+                onChange={(event) => {
+                  setTuKhoa(event.target.value);
+                  pt.setTrang(0);
+                }}
               />
             </div>
 
             <select
               aria-label="Lọc trạng thái"
               value={trangThaiLoc}
-              onChange={(event) => setTrangThaiLoc(event.target.value)}
+              onChange={(event) => {
+                setTrangThaiLoc(event.target.value);
+                pt.setTrang(0);
+              }}
             >
               <option value="">Tất cả trạng thái</option>
               {Object.entries(TRANG_THAI).map(([ma, ten]) => (
@@ -268,7 +324,7 @@ export default function QuanLyPhongBan() {
 
             <button
               type="button"
-              className="qlpb-btn outline"
+              className="qlpb-btn outline icon"
               title="Làm mới danh sách"
               aria-label="Làm mới danh sách"
               disabled={dangTai || dangLuu}
@@ -276,37 +332,53 @@ export default function QuanLyPhongBan() {
             >
               <RefreshCw size={17} />
             </button>
-
-            <button
-              type="button"
-              className="qlpb-btn primary"
-              disabled={dangLuu}
-              onClick={themPhongBan}
-            >
-              <Plus size={17} />
-              Thêm phòng ban
-            </button>
           </div>
 
           {dangTai ? (
-            <p className="qlpb-empty">Đang tải phòng ban...</p>
+            <div className="qlpb-empty">
+              <span className="qlpb-spinner" aria-hidden="true" />
+              Đang tải phòng ban...
+            </div>
+          ) : danhSachLoc.length === 0 ? (
+            <div className="qlpb-empty">
+              <span className="qlpb-empty-icon" aria-hidden="true">
+                <SearchX size={22} />
+              </span>
+              <strong>
+                {danhSach.length === 0
+                  ? "Chưa có phòng ban nào"
+                  : "Không có phòng ban phù hợp"}
+              </strong>
+              <span>
+                {danhSach.length === 0
+                  ? "Bấm “Thêm phòng ban” để tạo phòng ban đầu tiên."
+                  : "Thử đổi từ khóa hoặc trạng thái cần lọc."}
+              </span>
+              {dangLoc && (
+                <button
+                  type="button"
+                  className="qlpb-btn outline"
+                  onClick={xoaBoLoc}
+                >
+                  Xóa bộ lọc
+                </button>
+              )}
+            </div>
           ) : (
             <>
               <div className="qlpb-table-wrap">
                 <table className="qlpb-table">
                   <thead>
                     <tr>
-                      <th>#</th>
-                      <th>Mã phòng ban</th>
-                      <th>Tên phòng ban</th>
+                      <th>Phòng ban</th>
                       <th>Mô tả</th>
                       <th>Trạng thái</th>
-                      <th>Thao tác</th>
+                      <th className="qlpb-col-action">Thao tác</th>
                     </tr>
                   </thead>
 
                   <tbody>
-                    {danhSachLoc.map((item, index) => (
+                    {pt.phanTu.map((item) => (
                       <tr
                         key={item.idPhongBan}
                         className={
@@ -315,12 +387,20 @@ export default function QuanLyPhongBan() {
                             : ""
                         }
                       >
-                        <td>{index + 1}</td>
-                        <td className="qlpb-code">{item.maPhongBan}</td>
-                        <td>{item.tenPhongBan}</td>
                         <td>
+                          <div className="qlpb-name">
+                            <span
+                              className={`qlpb-code ${item.trangThai}`}
+                              title={`Mã phòng ban: ${item.maPhongBan}`}
+                            >
+                              {item.maPhongBan}
+                            </span>
+                            <strong>{item.tenPhongBan}</strong>
+                          </div>
+                        </td>
+                        <td className="qlpb-col-desc">
                           <div className="qlpb-description">
-                            {item.moTa || "—"}
+                            {item.moTa || "Chưa có mô tả"}
                           </div>
                         </td>
                         <td>
@@ -329,7 +409,7 @@ export default function QuanLyPhongBan() {
                             {TRANG_THAI[item.trangThai] || item.trangThai}
                           </span>
                         </td>
-                        <td>
+                        <td className="qlpb-col-action">
                           <button
                             type="button"
                             className="qlpb-btn edit"
@@ -342,20 +422,18 @@ export default function QuanLyPhongBan() {
                         </td>
                       </tr>
                     ))}
-
-                    {danhSachLoc.length === 0 && (
-                      <tr>
-                        <td colSpan={6} className="qlpb-empty">
-                          Không có phòng ban phù hợp.
-                        </td>
-                      </tr>
-                    )}
                   </tbody>
                 </table>
               </div>
 
               <div className="qlpb-footer">
-                Hiển thị {danhSachLoc.length}/{danhSach.length} phòng ban
+                {pt.soTrang > 1 ? (
+                  <PhanTrang {...pt} donVi="phòng ban" />
+                ) : (
+                  <span>
+                    Hiển thị {danhSachLoc.length}/{danhSach.length} phòng ban
+                  </span>
+                )}
               </div>
             </>
           )}
@@ -364,10 +442,19 @@ export default function QuanLyPhongBan() {
         {moForm && (
           <aside className="qlpb-editor" aria-labelledby="qlpb-form-title">
             <div className="qlpb-editor-heading">
-              <h2 id="qlpb-form-title">
-                <Building2 size={19} />
-                {idSua === null ? "Thêm phòng ban" : "Cập nhật phòng ban"}
-              </h2>
+              <span className="qlpb-editor-icon" aria-hidden="true">
+                <Building2 size={18} />
+              </span>
+              <div>
+                <h2 id="qlpb-form-title">
+                  {idSua === null ? "Thêm phòng ban" : "Cập nhật phòng ban"}
+                </h2>
+                <p className="qlpb-muted">
+                  {idSua === null
+                    ? "Tạo mới phòng ban trong hệ thống."
+                    : "Chỉnh sửa thông tin phòng ban."}
+                </p>
+              </div>
 
               <button
                 type="button"
@@ -380,12 +467,6 @@ export default function QuanLyPhongBan() {
               </button>
             </div>
 
-            <p className="qlpb-muted">
-              {idSua === null
-                ? "Tạo mới phòng ban trong hệ thống."
-                : "Chỉnh sửa thông tin phòng ban."}
-            </p>
-
             {loiForm && (
               <p className="qlpb-message error" role="alert">
                 {loiForm}
@@ -394,18 +475,34 @@ export default function QuanLyPhongBan() {
 
             <form onSubmit={luuPhongBan}>
               <fieldset disabled={dangLuu}>
-                <label>
-                  Mã phòng ban *
-                  <input
-                    autoFocus
-                    required
-                    name="maPhongBan"
-                    maxLength={30}
-                    value={form.maPhongBan}
-                    onChange={capNhatForm}
-                    placeholder="Ví dụ: CNTT"
-                  />
-                </label>
+                <div className="qlpb-form-row">
+                  <label>
+                    Mã phòng ban *
+                    <input
+                      autoFocus
+                      required
+                      name="maPhongBan"
+                      maxLength={30}
+                      value={form.maPhongBan}
+                      onChange={capNhatForm}
+                      placeholder="Ví dụ: CNTT"
+                    />
+                  </label>
+
+                  <label>
+                    Trạng thái *
+                    <select
+                      required
+                      name="trangThai"
+                      value={form.trangThai}
+                      onChange={capNhatForm}
+                    >
+                      {Object.entries(TRANG_THAI).map(([ma, ten]) => (
+                        <option key={ma} value={ma}>{ten}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
 
                 <label>
                   Tên phòng ban *
@@ -429,20 +526,6 @@ export default function QuanLyPhongBan() {
                     onChange={capNhatForm}
                     placeholder="Chức năng, nhiệm vụ của phòng ban..."
                   />
-                </label>
-
-                <label>
-                  Trạng thái *
-                  <select
-                    required
-                    name="trangThai"
-                    value={form.trangThai}
-                    onChange={capNhatForm}
-                  >
-                    {Object.entries(TRANG_THAI).map(([ma, ten]) => (
-                      <option key={ma} value={ma}>{ten}</option>
-                    ))}
-                  </select>
                 </label>
 
                 <div className="qlpb-form-actions">

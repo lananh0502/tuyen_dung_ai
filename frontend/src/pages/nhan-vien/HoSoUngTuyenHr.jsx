@@ -1,17 +1,24 @@
 import { useEffect, useState } from "react";
-import { Search, RefreshCw, Download, X } from "lucide-react";
+import {
+    Search,
+    RefreshCw,
+    Download,
+    X,
+    Mail,
+    Phone,
+    MapPin,
+    CalendarDays,
+    ChevronRight,
+    Inbox,
+} from "lucide-react";
 import { api } from "../../services/apiClient";
-import "./HoSoUngTuyenHr.css";
+import { dateTime } from "../../utils/format";
+import usePhanTrang from "../../utils/usePhanTrang";
+import PhanTrang from "../../components/common/PhanTrang";
 import DanhGiaAiHoSo from "../../components/hr/DanhGiaAiHoSo";
-const TEN_TRANG_THAI = {
-    DA_NOP: "Đã nộp",
-    SANG_LOC: "Sàng lọc",
-    PHONG_VAN: "Phỏng vấn",
-    DE_NGHI_TUYEN: "Đề nghị tuyển",
-    TRUNG_TUYEN: "Trúng tuyển",
-    TU_CHOI: "Từ chối",
-    DA_RUT: "Đã rút",
-};
+import { TEN_TRANG_THAI_HO_SO as TEN_TRANG_THAI } from "../../components/hr/hrHangSo";
+import { AnhDaiDien, NguoiUngTuyen, TheTrangThai } from "../../components/hr/HrChung";
+import "./HoSoUngTuyenHr.css";
 
 // Khop quy tac chuyen trang thai trong backend.
 const CHUYEN_TRANG_THAI = {
@@ -24,27 +31,11 @@ const CHUYEN_TRANG_THAI = {
     DA_RUT: [],
 };
 
-function ngayGio(value) {
-    if (!value) return "—";
-
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "—";
-
-    return date.toLocaleString("vi-VN", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    });
-}
+// Thu tu cac buoc chinh cua quy trinh, dung cho thanh tien do.
+const CAC_BUOC = ["DA_NOP", "SANG_LOC", "PHONG_VAN", "DE_NGHI_TUYEN", "TRUNG_TUYEN"];
 
 function NhanTrangThai({ value }) {
-    return (
-        <span className={`hrhs-status hrhs-status-${value}`}>
-            {TEN_TRANG_THAI[value] || value}
-        </span>
-    );
+    return <TheTrangThai ma={value} ten={TEN_TRANG_THAI[value]} />;
 }
 
 export default function HoSoUngTuyenHr() {
@@ -173,6 +164,8 @@ export default function HoSoUngTuyenHr() {
         );
     });
 
+    const pt = usePhanTrang(danhSachLoc, 10);
+
     function moChiTiet(hoSo) {
         setIdChon(hoSo.idHoSoUngTuyen);
         setTrangThaiMoi("");
@@ -259,9 +252,11 @@ export default function HoSoUngTuyenHr() {
         ? CHUYEN_TRANG_THAI[hoSoChon.trangThai] || []
         : [];
 
+    const buocHienTai = hoSoChon ? CAC_BUOC.indexOf(hoSoChon.trangThai) : -1;
+
     return (
         <div className="hrhs-page">
-            <div className="hrhs-heading">
+            <div className="hrhs-heading hr-head">
                 <div>
                     <h1>Hồ sơ ứng tuyển</h1>
                     <p>Quản lý ứng viên thuộc các tin tuyển dụng bạn phụ trách.</p>
@@ -269,49 +264,51 @@ export default function HoSoUngTuyenHr() {
 
                 <button
                     type="button"
-                    className="hrhs-button hrhs-outline"
+                    className="hr-btn"
                     disabled={dangTai || dangLuu || dangTaiCv}
                     onClick={() => setLanTai((value) => value + 1)}
                 >
-                    <RefreshCw size={17} />
+                    <RefreshCw size={16} />
                     Làm mới
                 </button>
             </div>
 
             {thongBao && (
-                <div className="hrhs-message hrhs-success" role="status">
+                <div className="hr-alert hr-alert-success hrhs-message" role="status">
                     {thongBao}
                 </div>
             )}
 
             {loi && (
-                <div className="hrhs-message hrhs-error" role="alert">
+                <div className="hr-alert hr-alert-error hrhs-message" role="alert">
                     {loi}
                 </div>
             )}
 
             <div className={`hrhs-grid ${hoSoChon ? "has-detail" : ""}`}>
-                <section className="hrhs-panel">
-                    <div className="hrhs-panel-title">
-                        <h2>Danh sách ứng tuyển</h2>
-                        <span>{danhSachLoc.length} hồ sơ</span>
-                    </div>
-
+                <section className="hrhs-panel hrhs-list">
                     <div className="hrhs-filters">
-                        <label className="hrhs-search">
-                            <Search size={18} />
+                        <label className="hr-search hrhs-search">
+                            <Search size={17} />
                             <input
                                 aria-label="Tìm hồ sơ"
                                 placeholder="Tìm tên, email, điện thoại hoặc vị trí..."
                                 value={tuKhoa}
-                                onChange={(event) => setTuKhoa(event.target.value)}
+                                onChange={(event) => {
+                                    setTuKhoa(event.target.value);
+                                    pt.setTrang(0);
+                                }}
                             />
                         </label>
 
                         <select
+                            className="hr-control"
                             aria-label="Lọc theo tin tuyển dụng"
                             value={idTin}
-                            onChange={(event) => setIdTin(event.target.value)}
+                            onChange={(event) => {
+                                setIdTin(event.target.value);
+                                pt.setTrang(0);
+                            }}
                         >
                             <option value="">Tất cả tin tuyển dụng</option>
                             {cacTin.map((tin) => (
@@ -322,9 +319,13 @@ export default function HoSoUngTuyenHr() {
                         </select>
 
                         <select
+                            className="hr-control"
                             aria-label="Lọc theo trạng thái"
                             value={boLocTrangThai}
-                            onChange={(event) => setBoLocTrangThai(event.target.value)}
+                            onChange={(event) => {
+                                setBoLocTrangThai(event.target.value);
+                                pt.setTrang(0);
+                            }}
                         >
                             <option value="">Tất cả trạng thái</option>
                             {Object.entries(TEN_TRANG_THAI).map(([value, ten]) => (
@@ -335,134 +336,180 @@ export default function HoSoUngTuyenHr() {
                         </select>
                     </div>
 
-                    {dangTai ? (
-                        <div className="hrhs-empty">Đang tải hồ sơ...</div>
+                    <div className="hrhs-count">
+                        <strong>{danhSachLoc.length}</strong> hồ sơ
+                        {danhSachLoc.length !== danhSach.length &&
+                            ` (lọc từ ${danhSach.length})`}
+                    </div>
+
+                    {dangTai && danhSach.length === 0 ? (
+                        <div className="hr-empty">Đang tải hồ sơ...</div>
                     ) : loi ? (
-                        <div className="hrhs-empty">
-                            Không tải được dữ liệu. Bấm Làm mới để thử lại.
+                        <div className="hr-empty">
+                            <strong>Không tải được dữ liệu</strong>
+                            <p>Bấm Làm mới để thử lại.</p>
                         </div>
                     ) : danhSachLoc.length === 0 ? (
-                        <div className="hrhs-empty">
-                            Không có hồ sơ phù hợp.
+                        <div className="hr-empty">
+                            <span className="hr-empty-icon">
+                                <Inbox size={22} />
+                            </span>
+                            <strong>Không có hồ sơ phù hợp</strong>
+                            <p>Thử đổi từ khóa hoặc bộ lọc.</p>
                         </div>
                     ) : (
-                        <div className="hrhs-table-wrap">
-                            <table className="hrhs-table">
-                                <thead>
-                                    <tr>
-                                        <th>Ứng viên</th>
-                                        <th>Vị trí ứng tuyển</th>
-                                        <th>Ngày nộp</th>
-                                        <th>Trạng thái</th>
-                                        <th>Thao tác</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-                                    {danhSachLoc.map((hoSo) => (
-                                        <tr
-                                            key={hoSo.idHoSoUngTuyen}
-                                            className={
-                                                idChon === hoSo.idHoSoUngTuyen
-                                                    ? "hrhs-selected"
-                                                    : ""
-                                            }
-                                        >
-                                            <td>
-                                                <strong>
-                                                    {hoSo.hoTen || `Ứng viên #${hoSo.idUngVien}`}
-                                                </strong>
-                                                <small>{hoSo.thuDienTu || "Chưa có email"}</small>
-                                                <small>Hồ sơ #{hoSo.idHoSoUngTuyen}</small>
-                                            </td>
-                                            <td>
-                                                <strong>{hoSo.tieuDeTin}</strong>
-                                                <small>Tin tuyển dụng #{hoSo.idTinTuyenDung}</small>
-                                            </td>
-                                            <td>{ngayGio(hoSo.ngayNop)}</td>
-                                            <td>
-                                                <NhanTrangThai value={hoSo.trangThai} />
-                                            </td>
-                                            <td>
-                                                <button
-                                                    type="button"
-                                                    className="hrhs-button hrhs-outline hrhs-small"
-                                                    disabled={dangLuu || dangTaiCv}
-                                                    onClick={() => moChiTiet(hoSo)}
-                                                >
-                                                    Xem hồ sơ
-                                                </button>
-                                            </td>
+                        <>
+                            <div className="hr-table-wrap">
+                                <table className="hr-table hrhs-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ứng viên</th>
+                                            <th>Vị trí ứng tuyển</th>
+                                            <th className="hrhs-col-date">Ngày nộp</th>
+                                            <th>Trạng thái</th>
+                                            <th className="hr-right">
+                                                <span className="hrhs-sr">Thao tác</span>
+                                            </th>
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
+                                    </thead>
+
+                                    <tbody>
+                                        {pt.phanTu.map((hoSo) => (
+                                            <tr
+                                                key={hoSo.idHoSoUngTuyen}
+                                                className={
+                                                    idChon === hoSo.idHoSoUngTuyen
+                                                        ? "hrhs-selected"
+                                                        : ""
+                                                }
+                                            >
+                                                <td>
+                                                    <NguoiUngTuyen
+                                                        hoTen={hoSo.hoTen || `Ứng viên #${hoSo.idUngVien}`}
+                                                        phu={hoSo.thuDienTu || "Chưa có email"}
+                                                    />
+                                                </td>
+                                                <td>
+                                                    <span className="hr-cell-strong">{hoSo.tieuDeTin}</span>
+                                                    <span className="hr-cell-sub">
+                                                        Hồ sơ #{hoSo.idHoSoUngTuyen} · Tin #{hoSo.idTinTuyenDung}
+                                                    </span>
+                                                </td>
+                                                <td className="hr-nowrap hrhs-col-date">
+                                                    {dateTime(hoSo.ngayNop)}
+                                                </td>
+                                                <td>
+                                                    <NhanTrangThai value={hoSo.trangThai} />
+                                                </td>
+                                                <td className="hr-right">
+                                                    <button
+                                                        type="button"
+                                                        className="hr-btn hr-btn-sm"
+                                                        disabled={dangLuu || dangTaiCv}
+                                                        onClick={() => moChiTiet(hoSo)}
+                                                    >
+                                                        Xem
+                                                        <ChevronRight size={14} />
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div className="hrhs-paging">
+                                <PhanTrang {...pt} donVi="hồ sơ" />
+                            </div>
+                        </>
                     )}
                 </section>
 
                 {hoSoChon && (
-                    <aside className="hrhs-panel hrhs-detail">
-                        <div className="hrhs-panel-title">
-                            <h2>Chi tiết hồ sơ</h2>
+                    <aside className="hrhs-panel hrhs-detail" aria-label="Chi tiết hồ sơ">
+                        <div className="hrhs-detail-top">
+                            <AnhDaiDien
+                                hoTen={hoSoChon.hoTen || `Ứng viên #${hoSoChon.idUngVien}`}
+                                lon
+                            />
+                            <div className="hrhs-detail-name">
+                                <h2>
+                                    {hoSoChon.hoTen || `Ứng viên #${hoSoChon.idUngVien}`}
+                                </h2>
+                                <p>{hoSoChon.tieuDeTin}</p>
+                                <NhanTrangThai value={hoSoChon.trangThai} />
+                            </div>
                             <button
                                 type="button"
-                                className="hrhs-close"
+                                className="hr-btn hr-btn-icon hrhs-close"
                                 aria-label="Đóng chi tiết"
                                 disabled={dangLuu || dangTaiCv}
                                 onClick={() => setIdChon(null)}
                             >
-                                <X size={20} />
+                                <X size={18} />
                             </button>
                         </div>
 
-                        <div className="hrhs-person">
-                            <div className="hrhs-person-icon">
-                                #{hoSoChon.idUngVien}
-                            </div>
-                            <h3>
-                                {hoSoChon.hoTen || `Ứng viên #${hoSoChon.idUngVien}`}
-                            </h3>
-                        </div>
+                        <ol className="hrhs-steps" aria-label="Tiến độ hồ sơ">
+                            {CAC_BUOC.map((buoc, index) => (
+                                <li
+                                    key={buoc}
+                                    className={
+                                        buocHienTai < 0
+                                            ? ""
+                                            : index < buocHienTai
+                                              ? "done"
+                                              : index === buocHienTai
+                                                ? "current"
+                                                : ""
+                                    }
+                                >
+                                    <span />
+                                    <small>{TEN_TRANG_THAI[buoc]}</small>
+                                </li>
+                            ))}
+                        </ol>
+                        {buocHienTai < 0 && (
+                            <p className="hrhs-ended">
+                                Hồ sơ đã kết thúc ở trạng thái “{TEN_TRANG_THAI[hoSoChon.trangThai]}”.
+                            </p>
+                        )}
 
                         <dl className="hrhs-info">
                             <div>
-                                <dt>Email</dt>
+                                <dt><Mail size={15} /><span>Email</span></dt>
                                 <dd>{hoSoChon.thuDienTu || "Chưa cập nhật"}</dd>
                             </div>
-
                             <div>
-                                <dt>Điện thoại</dt>
+                                <dt><Phone size={15} /><span>Điện thoại</span></dt>
                                 <dd>{hoSoChon.soDienThoai || "Chưa cập nhật"}</dd>
                             </div>
-
                             <div>
-                                <dt>Địa chỉ</dt>
+                                <dt><MapPin size={15} /><span>Địa chỉ</span></dt>
                                 <dd>{hoSoChon.diaChi || "Chưa cập nhật"}</dd>
                             </div>
                             <div>
-                                <dt>Mã hồ sơ</dt>
-                                <dd>#{hoSoChon.idHoSoUngTuyen}</dd>
-                            </div>
-                            <div>
-                                <dt>Ngày nộp</dt>
-                                <dd>{ngayGio(hoSoChon.ngayNop)}</dd>
-                            </div>
-                            <div>
-                                <dt>Trạng thái</dt>
-                                <dd><NhanTrangThai value={hoSoChon.trangThai} /></dd>
+                                <dt><CalendarDays size={15} /><span>Ngày nộp</span></dt>
+                                <dd>
+                                    {dateTime(hoSoChon.ngayNop)}
+                                    <small> · Hồ sơ #{hoSoChon.idHoSoUngTuyen}</small>
+                                </dd>
                             </div>
                         </dl>
 
                         <button
                             type="button"
-                            className="hrhs-button hrhs-outline hrhs-full"
+                            className="hr-btn hr-btn-block"
                             disabled={dangTaiCv || dangLuu}
                             onClick={taiCv}
                         >
-                            <Download size={17} />
+                            <Download size={16} />
                             {dangTaiCv ? "Đang tải CV..." : "Tải CV đã nộp"}
                         </button>
+
+                        <DanhGiaAiHoSo
+                            key={hoSoChon.idHoSoUngTuyen}
+                            idHoSo={hoSoChon.idHoSoUngTuyen}
+                        />
 
                         <div className="hrhs-section">
                             <h3>Thư giới thiệu</h3>
@@ -472,7 +519,7 @@ export default function HoSoUngTuyenHr() {
                         </div>
 
                         {loiChiTiet && (
-                            <div className="hrhs-message hrhs-error" role="alert">
+                            <div className="hr-alert hr-alert-error hrhs-detail-error" role="alert">
                                 {loiChiTiet}
                             </div>
                         )}
@@ -481,13 +528,13 @@ export default function HoSoUngTuyenHr() {
                             <h3>Cập nhật trạng thái</h3>
 
                             {luaChonTrangThai.length === 0 ? (
-                                <p className="hrhs-muted">
+                                <p className="hr-muted hrhs-small">
                                     Hồ sơ đã kết thúc quy trình, không thể chuyển trạng thái.
                                 </p>
                             ) : (
                                 <fieldset disabled={dangLuu || dangTai || dangTaiCv}>
-                                    <label>
-                                        Trạng thái mới
+                                    <label className="hr-field">
+                                        <span>Trạng thái mới</span>
                                         <select
                                             required
                                             value={trangThaiMoi}
@@ -504,8 +551,8 @@ export default function HoSoUngTuyenHr() {
                                         </select>
                                     </label>
 
-                                    <label>
-                                        Lý do / ghi chú
+                                    <label className="hr-field">
+                                        <span>Lý do / ghi chú</span>
                                         <textarea
                                             rows={3}
                                             maxLength={2000}
@@ -517,7 +564,7 @@ export default function HoSoUngTuyenHr() {
 
                                     <button
                                         type="submit"
-                                        className="hrhs-button hrhs-primary hrhs-full"
+                                        className="hr-btn hr-btn-primary hr-btn-block"
                                         disabled={!trangThaiMoi}
                                     >
                                         {dangLuu ? "Đang lưu..." : "Lưu thay đổi"}
@@ -530,11 +577,11 @@ export default function HoSoUngTuyenHr() {
                             <h3>Lịch sử trạng thái</h3>
 
                             {dangTaiLichSu ? (
-                                <p className="hrhs-muted">Đang tải lịch sử...</p>
+                                <p className="hr-muted hrhs-small">Đang tải lịch sử...</p>
                             ) : loiLichSu ? (
                                 <p className="hrhs-error-text">{loiLichSu}</p>
                             ) : lichSu.length === 0 ? (
-                                <p className="hrhs-muted">Chưa có lịch sử thay đổi.</p>
+                                <p className="hr-muted hrhs-small">Chưa có lịch sử thay đổi.</p>
                             ) : (
                                 <ul className="hrhs-history">
                                     {lichSu.map((item) => (
@@ -546,7 +593,7 @@ export default function HoSoUngTuyenHr() {
                                                     item.trangThaiMoi}
                                             </strong>
                                             <small>
-                                                {ngayGio(item.ngayTao)}
+                                                {dateTime(item.ngayTao)}
                                                 {" · Người thay đổi #"}
                                                 {item.idNguoiThayDoi}
                                             </small>
@@ -556,13 +603,9 @@ export default function HoSoUngTuyenHr() {
                                 </ul>
                             )}
                         </div>
-                        <DanhGiaAiHoSo
-                            key={hoSoChon.idHoSoUngTuyen}
-                            idHoSo={hoSoChon.idHoSoUngTuyen}
-                        />
                     </aside>
                 )}
+            </div>
         </div>
-        </div >
     );
 }

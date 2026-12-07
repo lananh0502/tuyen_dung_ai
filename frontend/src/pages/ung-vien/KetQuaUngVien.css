@@ -1,0 +1,209 @@
+/* Ket qua phong van - phia ung vien */
+.kquv-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kquv-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.kquv-summary > div > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.kquv-summary small {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.kquv-summary strong {
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.kquv-summary-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.kquv-summary-icon.kquv-ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.kquv-summary-icon.kquv-neutral {
+  background: #e8f0fe;
+  color: #1d4ed8;
+}
+
+.kquv-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.kquv-filter > span {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kquv-filter .ut-select {
+  width: min(100%, 460px);
+}
+
+.kquv-list {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+
+.kquv-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid #d8cbc1;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.kquv-card-DAT { border-inline-start-color: #16a34a; }
+.kquv-card-KHONG_DAT { border-inline-start-color: #dc2626; }
+.kquv-card-CAN_CAN_NHAC { border-inline-start-color: #d97706; }
+
+.kquv-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.kquv-card-head h2 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.kquv-card-head p {
+  margin: 0;
+  color: #85766c;
+  font-size: 13px;
+}
+
+.kquv-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f1ece8;
+  color: #5d5049;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kquv-badge-DAT { background: #dcfce7; color: #15803d; }
+.kquv-badge-KHONG_DAT { background: #fee2e2; color: #b91c1c; }
+.kquv-badge-CAN_CAN_NHAC { background: #fef3c7; color: #b45309; }
+
+.kquv-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 12px;
+}
+
+.kquv-meta span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.kquv-meta svg { color: #a2948a; }
+
+.kquv-message {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #faf6f2;
+}
+
+.kquv-message h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.kquv-message p {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.kquv-page .phan-trang {
+  padding: 0 20px 16px;
+}
+
+@media (max-width: 640px) {
+  .kquv-summary { gap: 8px; }
+
+  .kquv-summary > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .kquv-summary-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .kquv-summary small { font-size: 12px; }
+
+  .kquv-filter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .kquv-filter .ut-select { width: 100%; }
+
+  .kquv-list { padding: 12px; }
+
+  .kquv-card { padding: 16px; }
+
+  .kquv-card-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
